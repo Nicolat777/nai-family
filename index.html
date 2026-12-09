@@ -42,7 +42,7 @@
       <aside class="profile" id="profile-card" aria-label="所选成员档案">
         <div class="profile-heading"><h2><i data-icon="profile"></i>成员档案</h2><span id="counter"></span></div>
         <div id="profile-content" aria-live="polite">
-          <div class="portrait-stage"><div class="orbit"></div><img id="portrait" alt=""><span class="spark s1">✦</span><span class="spark s2">✧</span></div>
+          <button class="portrait-stage" id="enlarge" type="button" title="查看角色大图"><span class="orbit"></span><img id="portrait" alt=""><span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✧</span><i class="enlarge-icon" data-icon="fit" aria-hidden="true"></i></button>
           <div class="identity"><h3 id="member-name">奶蛙</h3><span id="kind"></span></div>
           <p id="description"></p>
           <a class="source" id="source" target="_blank" rel="noopener" hidden>查看图像出处</a>
@@ -52,6 +52,6 @@
       </aside>
     </div>
   </main>
-  <dialog id="reference-dialog"><header><h2>族谱原图</h2><button id="close" type="button" aria-label="关闭原图"><i data-icon="close"></i></button></header><img src="assets/family-reference.jpg" alt="奶家族十三位成员的参考图"></dialog>
+  <dialog id="reference-dialog" aria-labelledby="image-title"><header><h2 id="image-title">族谱原图</h2><button id="close" type="button" aria-label="关闭大图"><i data-icon="close"></i></button></header><img id="full-image" alt=""></dialog>
 </body>
 </html>

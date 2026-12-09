@@ -6,7 +6,7 @@ const entries = [
   ["little","小奶蛙","家族成员","张开双臂，抬起一只脚，像要蹦进对话框。许多人用它的表情包。"],
   ["mouse","奶鼠","家族成员","两只大圆耳朵，身后拖着细尾巴。奶鼠贪吃，和奶粉是一对欢喜冤家。"],
   ["bean","奶豆","家族成员","小小的一颗，圆身体下露出两只脚。"],
-  ["dog","奶狗","家族成员","黑耳朵垂在两边，总是咧嘴笑。乐观的奶狗爱去找奶屎。"],
+  ["dog","奶狗","家族成员","深色耳朵垂在两边，总是咧嘴笑。乐观的奶狗爱去找奶屎。"],
   ["pink","奶粉","家族成员","粉色的身体，双手叉腰。原图把奶粉和奶鼠称作欢喜冤家。"],
   ["hen","奶鸡","家族成员","红鸡冠，扇形尾羽。图里关于奶鸡的记载很直接：它可以生出奶蛋。"],
   ["cat","奶猫","家族成员","两只尖耳朵，安安静静地蹲着。原图形容奶猫冷门又可爱。"],
@@ -17,14 +17,21 @@ const entries = [
   ["sigma","西格玛奶娃","家族成员","也叫奶格玛。它托着下巴，圆脸下是一对格外宽厚的肩膀。"],
   ["bottle","奶瓶","家族成员","上窄下宽的黄色身体，肚皮是奶白色。奶史_ 的《选择奶瓶还是奶蛙？》封面里，它站在奶蛙左边。"]
 ];
-window.members = entries.map(([id,name,kind,description]) => ({
-  id,name,kind,description,portrait:"assets/portraits/" + id + ".jpg"
-}));
-const sources = {
-  sigma:"https://milkyfrog.com/",
-  pink:"https://milkyfrog.com/",
-  bottle:"https://www.bilibili.com/video/BV17vYT6MEdQ/"
+const sourcePages = {
+  founder: "https://naiwahub.com/zh/memes/ghn-nailongnaiwa-40dd4acd59d0",
+  bean: "https://naiwahub.com/zh/assets?character=bean",
+  soy: "https://naiwahub.com/zh/assets?character=soy",
+  rabbit: "https://naiwahub.com/zh/memes/dot-naiwa-1138",
+  bottle: "https://www.bilibili.com/video/BV17vYT6MEdQ/"
 };
+window.members = entries.map(([id,name,kind,description]) => {
+  const extension = ["founder", "rabbit", "bottle"].includes(id) ? "jpg" : "webp";
+  return {
+    id, name, kind, description,
+    portrait: "assets/portraits/" + id + "." + extension,
+    source: sourcePages[id] || "https://milkyfrog.com/"
+  };
+});
 const relationships = {
   egg:["hen","由奶鸡生出"],hen:["egg","可以生出奶蛋"],
   mouse:["pink","与奶粉是欢喜冤家"],pink:["mouse","与奶鼠是欢喜冤家"],
@@ -57,9 +64,9 @@ window.selectMember = function(id) {
   $("kind").textContent = member.kind;
   $("description").textContent = member.description;
   $("counter").textContent = String(index + 1).padStart(2,"0") + " / " + members.length;
-  const source = sources[id];
-  $("source").hidden = !source;
-  if (source) $("source").href = source;
+  $("source").hidden = false;
+  $("source").href = member.source;
+  $("enlarge").setAttribute("aria-label", "查看" + member.name + "大图");
   const related = relationships[id];
   $("relation-block").hidden = !related;
   if (related) $("relation").textContent = related[1];
@@ -128,7 +135,18 @@ document.addEventListener("keydown",event => {
     }
   }
 });
-$("reference").onclick = () => $("reference-dialog").showModal();
+function openImage(title, src, alt, mode) {
+  $("reference-dialog").dataset.view = mode;
+  $("image-title").textContent = title;
+  $("full-image").src = src;
+  $("full-image").alt = alt;
+  $("reference-dialog").showModal();
+}
+$("reference").onclick = () => openImage("族谱原图", "assets/family-reference.jpg", "奶家族十三位成员的参考图", "reference");
+$("enlarge").onclick = () => {
+  const member = members[selected];
+  openImage(member.name, member.portrait, member.name + "的肖像", "portrait");
+};
 $("close").onclick = () => $("reference-dialog").close();
 $("reference-dialog").onclick = event => {
   if (event.target === $("reference-dialog")) $("reference-dialog").close();

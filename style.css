@@ -348,6 +348,9 @@ h2 {
 }
 
 .portrait-stage {
+  width: 100%;
+  padding: 0;
+  cursor: zoom-in;
   height: clamp(155px,13.5vw,225px);
   position: relative;
   isolation: isolate;
@@ -364,6 +367,13 @@ h2 {
   height: 86%;
   object-fit: contain;
   mix-blend-mode: multiply;
+}
+
+.enlarge-icon {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  color: #7d6028;
 }
 
 .orbit,.orbit:before,.orbit:after {
@@ -686,4 +696,12 @@ dialog img {
   font-size: 14px;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+dialog[data-view="portrait"] img {
+  width: auto;
+  max-width: min(90vw, 828px);
+  max-height: calc(90svh - 60px);
+  margin-inline: auto;
+  object-fit: contain;
 }
