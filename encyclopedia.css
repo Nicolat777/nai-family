@@ -175,3 +175,20 @@ dialog p {padding:10px 16px;max-width:68ch;font-size:14px}
 @media(max-width:920px) {
   .branch-catalog {grid-template-columns:1fr}
 }
+
+.member-list small {
+  display:block;
+  color:var(--subtle);
+  font-size:12px;
+  line-height:1.4;
+}
+.classified-link {
+  display:inline-flex;
+  align-items:baseline;
+  gap:5px;
+}
+.classified-link small {
+  color:var(--subtle);
+  white-space:nowrap;
+  font-size:12px;
+}

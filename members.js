@@ -26,7 +26,7 @@ const sourcePages = {
 window.members = entries.map(([id,name,kind,description]) => {
   const extension = ["founder", "rabbit", "bottle"].includes(id) ? "jpg" : "webp";
   return {
-    id, name, kind, description,
+    id, name, kind, description, familyType: "家族角色",
     portrait: "assets/portraits/" + id + "." + extension,
     source: sourcePages[id] || "https://milkyfrog.com/"
   };

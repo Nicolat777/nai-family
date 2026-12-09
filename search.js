@@ -6,16 +6,17 @@
   const matches = document.getElementById("matches");
   const aliases = {founder:["奶娃"],little:["小奶娃"],sigma:["奶格玛","西格玛奶蛙"]};
   const branches = [{id:"family",name:"家族成员"}, ...window.worldBranches];
-  const branchNames = new Map(branches.map(branch => [branch.id, branch.name]));
-
   const catalog = [
     {name:"奶娃", aliases:["认识奶娃","奶娃专题"], kind:"专题", href:"wiki.html?view=naiwa", portrait:"assets/portraits/founder.jpg"},
     ...branches.map(branch => ({
       name:branch.name, aliases:[], kind:"导图分支", href:"index.html?branch="+branch.id+"#map-area",
       portrait:window.worldEntries.find(entry => entry.branch === branch.id)?.portrait || "assets/portraits/founder.jpg"
     })),
-    ...window.members.map(member => ({...member, aliases:aliases[member.id] || [], kind:"家族成员", href:"wiki.html?entry="+member.id})),
-    ...window.worldEntries.map(entry => ({...entry, kind:branchNames.get(entry.branch), href:"wiki.html?entry="+entry.id}))
+    ...window.familyEntries.map(entry => ({
+      ...entry, aliases:entry.aliases || aliases[entry.id] || [],
+      kind:entry.familyType, keywords:[...(entry.keywords || []),"家族成员",entry.familyType],
+      href:"wiki.html?entry="+entry.id
+    }))
   ];
 
   function rank(item, query) {
