@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fcfbf7">
+  <title>加入奶家村 · 奶神教</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="village.css">
+  <script defer src="village.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="31" height="31" alt="">奶神教</a>
+    <nav aria-label="站点导航"><a href="index.html#map-area">家族导图</a><a href="wiki.html">百科条目</a><a href="wiki.html?view=gallery">图像档案</a><a href="village.html" aria-current="page">加入奶家村</a></nav>
+  </header>
+  <main class="village">
+    <section class="registration">
+      <h1 id="village-title" tabindex="-1">加入奶家村</h1>
+      <p id="welcome">给自己取个村民昵称，领一张奶家村的村民证。</p>
+      <form id="join" hidden>
+        <label for="nickname">村民昵称</label>
+        <input id="nickname" autocomplete="nickname" maxlength="24" required placeholder="你想让大家怎么称呼你？">
+        <button type="submit">加入奶家村，成为奶家人 <span aria-hidden="true">→</span></button>
+      </form>
+      <div id="actions" hidden><a href="index.html#map-area">去逛家族导图 →</a><button id="edit" type="button">修改昵称</button></div>
+      <p class="storage-note" id="storage-note" role="status">村民证仅保存在当前浏览器中。</p>
+      <noscript>请启用 JavaScript 领取村民证。</noscript>
+    </section>
+    <section class="resident-card" aria-labelledby="card-title">
+      <header><h2 id="card-title">奶家村 · 村民证</h2><img src="assets/mark.svg" width="31" height="31" alt=""></header>
+      <div class="card-body">
+        <dl><dt>村民昵称</dt><dd id="card-name">待填写</dd><dt>入村日期</dt><dd id="card-date">待入村</dd></dl>
+        <img class="resident-portrait" src="assets/plates/04.jpg" alt="伸出手掌欢迎村民的奶蛙">
+      </div>
+      <footer><span>奶家村</span><span id="card-status">证件预览</span></footer>
+    </section>
+  </main>
+</body>
+</html>

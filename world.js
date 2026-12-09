@@ -65,7 +65,7 @@ const worldPlates = [
     details: ["白色背景里没有对手或其他道具，动作本身就是这张半身像的中心。"]
   },
   {
-    id: "framed-belly", familyType: "表情与姿态", branch: "expressions", name: "画框里的大肚奶蛙", aliases: ["画中奶蛙", "巨肚", "画框"],
+    id: "framed-belly", familyType: "表情与姿态", branch: "expressions", name: "mj奶娃", provisional: false, aliases: ["大肚奶娃", "画框里的大肚奶蛙", "画中奶蛙", "巨肚", "画框", "MJ奶娃"],
     caption: "小脑袋露在画框的上缘，一片圆肚皮占满前景。", description: "画面把浅色腹部夸张地放大，两条胳膊落在肚皮上方，身后才露出金色画框。",
     details: ["从原截图中央取出这幅小画，保留了框边与下方的深色小铭牌。铭牌上的字迹在来图中无法辨读。"]
   },

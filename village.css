@@ -1,0 +1,22 @@
+.village {width:min(1100px,100%);display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(26px,7vw,100px);align-items:center;padding:clamp(50px,11vh,135px) clamp(18px,4vw,48px)}
+.registration h1 {font-size:clamp(38px,4.6vw,64px)}
+.registration > p {margin-top:15px;color:var(--muted)}
+#join {margin-top:30px}
+#join label {display:block;margin-bottom:7px;font-weight:600;font-size:14px}
+#nickname {width:100%;padding:12px 15px;border:1px solid #cfc4ad;border-radius:8px;background:#fffefa;font:inherit}
+#join button,#actions a {display:inline-block;margin-top:14px;padding:12px 20px;border:0;border-radius:24px;background:#514324;color:white;font:inherit;cursor:pointer}
+#join button span {margin-left:6px}
+#actions button {border:none;background:transparent;color:#6c582a;text-decoration:underline;text-underline-offset:4px;padding:12px;cursor:pointer}
+.registration .storage-note {font-size:13px}
+.resident-card {overflow:hidden;border:1px solid #d7bb71;border-radius:17px;box-shadow:0 12px 32px #624a1912;background:linear-gradient(115deg,#fff9de,#f9e9a9);transform:rotate(1deg);color:#473719}
+.resident-card header,.resident-card footer {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:15px 23px}
+.resident-card header {border-bottom:1px solid #ddc88d}
+.resident-card h2 {font:700 clamp(19px,2vw,27px)/1.4 "Songti SC",serif;letter-spacing:.07em}
+.card-body {display:grid;grid-template-columns:minmax(0,1fr) 42%;align-items:center;padding:8px 21px}
+.card-body dl {margin:0}
+.card-body dt {font-size:12px;color:#766340;letter-spacing:.08em}
+.card-body dd {margin:3px 0 14px;font-size:17px;overflow-wrap:anywhere}
+#card-name {font-size:clamp(20px,2.6vw,32px);font-weight:650}
+.resident-portrait {width:100%;height:clamp(135px,18vw,205px);object-fit:contain;mix-blend-mode:multiply}
+.resident-card footer {border-top:1px dashed #c6ad6c;font-size:12px;color:#79653c}
+@media(max-width:750px){.village{max-width:550px;grid-template-columns:1fr;gap:30px;padding-top:34px}.mast nav{gap:clamp(9px,3vw,20px)}.resident-card{transform:none}}
