@@ -9,13 +9,13 @@
   background: var(--paper);
 }
 * {box-sizing:border-box}
-body,h1,p {margin:0}
+body,h1,h2,p {margin:0}
 button,input {font:inherit;color:inherit}
 button,a {touch-action:manipulation}
 a {color:inherit;text-decoration:none}
 :focus-visible {outline:3px solid #ab852a;outline-offset:3px}
 .mast {
-  display:flex;align-items:center;gap:clamp(24px,4vw,72px);
+  position:relative;z-index:4;display:flex;align-items:center;gap:clamp(24px,4vw,72px);
   min-height:68px;padding:0 clamp(18px,4.2vw,80px);
   border-bottom:1px solid var(--line);background:#fffefb;
 }
@@ -37,11 +37,28 @@ a {color:inherit;text-decoration:none}
 #matches a {display:flex;align-items:center;gap:12px;padding:4px 8px;border-radius:6px;font-size:15px}
 #matches a:hover,#matches a:focus {background:#faf3df}
 #matches img {width:35px;height:35px;object-fit:contain}
+#matches a small {margin-left:auto;flex:none;font-size:11px;color:#76694e}
 #matches p {padding:8px;font-size:14px}
-main {position:relative;max-width:2150px;margin:auto;padding:0 clamp(12px,2.4vw,56px)}
-.intro {display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(20px,3vh,34px) clamp(6px,1.8vw,25px) 6px}
-h1 {font-size:clamp(26px,2.45vw,38px);font-weight:640;line-height:1.35;letter-spacing:.035em}
-.intro p {margin-top:4px;font-size:14px;color:var(--muted)}
+main {position:relative;max-width:1780px;margin:auto;padding:0 clamp(12px,3.8vw,68px)}
+.welcome {display:grid;grid-template-columns:minmax(280px,.9fr) minmax(0,1.1fr);align-items:center;gap:6%;border-bottom:1px solid var(--line);padding:clamp(23px,3.6vw,55px) clamp(4px,1vw,18px)}
+.welcome-copy {max-width:34em}
+h1 {font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;color:#392f1f;font-size:clamp(48px,5.25vw,82px);font-weight:800;line-height:1.12;letter-spacing:.04em}
+.welcome-copy p {margin-top:14px;font-size:clamp(15px,1.15vw,19px);line-height:1.85;color:#625746}
+.welcome-links {display:flex;align-items:center;gap:24px;margin-top:19px;font-size:14px;font-weight:580}
+.welcome-links span {margin-left:6px}
+.read-first {display:inline-flex;align-items:center;padding:8px 15px;background:#504322;color:#fffefa;border-radius:30px}
+.read-first:hover {background:#6a5428}
+.jump-map {color:#67593d}
+.jump-map:hover,.cover-plates a:hover span {text-decoration:underline;text-underline-offset:4px}
+.cover-plates {display:grid;grid-template-columns:.76fr 1.3fr 1fr;align-items:end;gap:clamp(8px,1.6vw,32px);padding-inline:3%}
+.cover-plates a {display:flex;flex-direction:column;align-items:center;min-width:0;gap:12px;color:#73674e;font-size:13px}
+.cover-plates img {display:block;width:100%;height:clamp(95px,12.3vw,191px);object-fit:contain;mix-blend-mode:multiply}
+.cover-plates a:first-child img {object-position:50% 100%}
+.cover-plates a:nth-child(2) img {object-position:50% 86%}
+.atlas {scroll-margin-top:12px}
+.intro {display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 2px 12px}
+.intro h2 {font-size:clamp(24px,2.2vw,34px);font-weight:660;line-height:1.35;letter-spacing:.035em}
+#branch-description {font-size:14px;color:var(--muted);margin:9px 2px 12px;line-height:1.55}
 .book {display:inline-flex;align-items:center;gap:5px;font-size:14px;color:#756849;white-space:nowrap}
 .canvas-wrap {position:relative;height:clamp(530px,calc(100svh - 228px),1000px)}
 #viewport {position:absolute;inset:0;overflow:hidden;touch-action:none}
@@ -63,8 +80,15 @@ h1 {font-size:clamp(26px,2.45vw,38px);font-weight:640;line-height:1.35;letter-sp
   .mast nav a {padding:8px 0}
   .finder {width:auto;flex:1;min-width:120px}
   .finder kbd {display:none}
-  .intro {padding:18px 4px 0}
-  .intro p {font-size:13px}
+  #matches {left:auto;min-width:min(280px,calc(100vw - 32px))}
+  .welcome {grid-template-columns:1fr;gap:20px;padding:23px 4px 19px}
+  h1 {font-size:44px}
+  .welcome-copy p {margin-top:9px;font-size:14px;line-height:1.7}
+  .welcome-links {margin-top:12px;gap:20px}
+  .cover-plates {max-width:470px;width:100%;justify-self:center}
+  .cover-plates img {height:clamp(66px,17vw,95px)}
+  .cover-plates a {gap:4px;font-size:12px}
+  .intro {padding:18px 2px 8px}
   .book {font-size:13px}
   .canvas-wrap {height:clamp(600px,166vw,820px)}
   .legend {gap:8px;font-size:12px}

@@ -1,8 +1,8 @@
-# 奶家族百科与族谱
+# 奶神教 · 奶娃图鉴
 
-[打开家族关系图](https://nicolat777.github.io/nai-family/) · [阅读奶家族百科](https://nicolat777.github.io/nai-family/wiki.html) · [查看教材笔记](https://nicolat777.github.io/nai-family/wiki.html#textbook) · [浏览图像档案](https://nicolat777.github.io/nai-family/wiki.html?view=gallery)
+[逛奶神教](https://nicolat777.github.io/nai-family/) · [认识奶娃](https://nicolat777.github.io/nai-family/wiki.html?view=naiwa) · [查看教材笔记](https://nicolat777.github.io/nai-family/wiki.html#textbook) · [浏览图像档案](https://nicolat777.github.io/nai-family/wiki.html?view=gallery)
 
-百科收录 15 个成员词条，分别介绍形象、族谱记载及相关成员。图像档案将来图按姿态、生活场景和装扮编排，每幅附有图注并支持放大。
+奶神教是围绕奶娃形象整理的爱好者介绍站。导图保留 15 个家族成员词条，另设奇异生物、食物与器物、表情与姿态和文化图录四个分支，收录了 15 张创作图。可以从[食物与器物](https://nicolat777.github.io/nai-family/index.html?branch=objects#map-area)对照奶娃寿司、蛋包饭和咖啡杯。没有标注名字的作品采用外观暂称，每张图都附有图注和来源说明。
 
 首页可按名字或别名搜索，点选头像就能阅读该成员的词条。百科总览与奶蛙词条引用了《奶蛙学·必修第一册》，每段笔记都列有书页和对应的 PDF 页码。
 

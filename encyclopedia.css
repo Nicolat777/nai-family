@@ -36,6 +36,7 @@ button {cursor:pointer}
 .finder kbd {border:1px solid var(--line);border-radius:4px;padding:1px 6px;font:13px monospace}
 #matches {position:absolute;z-index:4;background:#fff;left:-1px;right:-1px;top:42px;max-height:310px;overflow-y:auto;border:1px solid var(--line);box-shadow:0 8px 24px #47351c20;border-radius:5px;padding:5px}
 #matches a {display:flex;align-items:center;gap:12px;padding:5px 8px;color:var(--ink)}
+#matches a small {margin-left:auto;font-size:11px;white-space:nowrap;color:var(--subtle)}
 #matches a:hover,#matches a:focus {background:#faf4e2}
 #matches img {width:32px;height:32px;object-fit:contain}
 #matches p {padding:8px}
@@ -106,6 +107,7 @@ dialog p {padding:10px 16px;max-width:68ch;font-size:14px}
   .emblem {width:32px;height:32px}
   .finder {width:auto;flex:1;min-width:105px}
   .finder kbd {display:none}
+  #matches {left:auto;right:-1px;width:min(350px,calc(100vw - 28px))}
   .masthead nav {order:2;width:100%;gap:24px}
   .masthead nav a {padding:6px 0}
   .layout {display:flex;flex-direction:column;gap:16px;padding:15px 14px 40px}
@@ -139,3 +141,37 @@ dialog p {padding:10px 16px;max-width:68ch;font-size:14px}
 }
 
 .book-ref {color:var(--subtle);font-size:.85em}
+
+.branch-catalog {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+.branch-group {
+  padding:14px 16px;
+  border:1px solid var(--line);
+  background:#fffdf7;
+  scroll-margin-top:16px;
+}
+.branch-group h3 {
+  font:650 20px/1.5 var(--serif);
+}
+.branch-group p {
+  margin:4px 0 9px;
+  color:var(--subtle);
+  font-size:14px;
+}
+.branch-group .see {
+  gap:4px 15px;
+}
+.plate[id] {
+  scroll-margin-top:18px;
+}
+.plate strong a {
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+
+@media(max-width:920px) {
+  .branch-catalog {grid-template-columns:1fr}
+}

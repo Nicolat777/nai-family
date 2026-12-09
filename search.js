@@ -1,33 +1,93 @@
 "use strict";
 
-const finder=document.querySelector(".finder"), input=document.getElementById("find"), matches=document.getElementById("matches");
-const searchAliases = {founder:["奶娃"],little:["小奶娃"],sigma:["奶格玛","西格玛奶蛙"]};
-function searchEntries() {
-  const query=input.value.trim();
-  const items=members.filter(member=>
-    [member.name,...(searchAliases[member.id] || [])].some(name=>name.includes(query))
-  );
-  matches.innerHTML=items.map(m=>'<a href="wiki.html?entry='+m.id+'"><img alt="" src="'+m.portrait+'">'+m.name+'</a>').join("") || '<p>没有找到这个条目</p>';
-  matches.hidden=false;
-}
-input.addEventListener("focus",searchEntries);
-input.addEventListener("input",searchEntries);
-input.addEventListener("click",searchEntries);
-finder.addEventListener("focusout",e=>{if (!finder.contains(e.relatedTarget)) matches.hidden=true;});
-document.addEventListener("pointerdown",e=>{if(!finder.contains(e.target)) matches.hidden=true;});
-document.addEventListener("keydown",e=>{
-  if(e.isComposing || document.querySelector("dialog[open]")) return;
-  if(e.key==="/" && e.target!==input && !e.metaKey && !e.ctrlKey && !e.altKey) {
-    e.preventDefault();input.focus();input.select();return;
+(() => {
+  const finder = document.querySelector(".finder");
+  const input = document.getElementById("find");
+  const matches = document.getElementById("matches");
+  const aliases = {founder:["奶娃"],little:["小奶娃"],sigma:["奶格玛","西格玛奶蛙"]};
+  const branches = [{id:"family",name:"家族成员"}, ...window.worldBranches];
+  const branchNames = new Map(branches.map(branch => [branch.id, branch.name]));
+
+  const catalog = [
+    {name:"奶娃", aliases:["认识奶娃","奶娃专题"], kind:"专题", href:"wiki.html?view=naiwa", portrait:"assets/portraits/founder.jpg"},
+    ...branches.map(branch => ({
+      name:branch.name, aliases:[], kind:"导图分支", href:"index.html?branch="+branch.id+"#map-area",
+      portrait:window.worldEntries.find(entry => entry.branch === branch.id)?.portrait || "assets/portraits/founder.jpg"
+    })),
+    ...window.members.map(member => ({...member, aliases:aliases[member.id] || [], kind:"家族成员", href:"wiki.html?entry="+member.id})),
+    ...window.worldEntries.map(entry => ({...entry, kind:branchNames.get(entry.branch), href:"wiki.html?entry="+entry.id}))
+  ];
+
+  function rank(item, query) {
+    if (!query || item.name === query) return 0;
+    if (item.aliases.includes(query)) return 1;
+    if (item.name.includes(query)) return 2;
+    if (item.aliases.some(name => name.includes(query))) return 3;
+    const spelling = query.replaceAll("奶娃","奶蛙");
+    if (spelling !== query && [item.name,...item.aliases].some(name => name.includes(spelling))) return 4;
+    if (item.keywords?.some(word => word.includes(query))) return 5;
+    return -1;
   }
-  if(matches.hidden || !finder.contains(e.target)) return;
-  const items=[...matches.querySelectorAll("a")];
-  if(e.key==="Escape") {e.preventDefault();input.focus();matches.hidden=true;}
-  if(e.key==="Enter" && e.target===input && items.length) {e.preventDefault();items[0].click();}
-  if(["ArrowDown","ArrowUp"].includes(e.key) && items.length) {
-    e.preventDefault();
-    const index=items.indexOf(document.activeElement);
-    const next=e.key==="ArrowDown"?index+1:index<0?items.length-1:index-1;
-    items[(next+items.length)%items.length].focus();
+
+  function showResults() {
+    const query = input.value.trim();
+    const results = catalog.map(item => ({item, score:rank(item, query)}))
+      .filter(result => result.score >= 0).sort((a,b) => a.score - b.score);
+    matches.replaceChildren();
+    for (const {item} of results) {
+      const link = document.createElement("a");
+      link.href = item.href;
+      const image = document.createElement("img");
+      image.src = item.portrait;
+      image.loading = "lazy";
+      image.alt = "";
+      const kind = document.createElement("small");
+      kind.textContent = item.kind;
+      link.append(image, document.createTextNode(item.name), kind);
+      matches.append(link);
+    }
+    if (!results.length) {
+      const empty = document.createElement("p");
+      empty.textContent = "没有找到这个条目";
+      matches.append(empty);
+    }
+    matches.hidden = false;
+    matches.scrollTop = 0;
   }
-});
+
+  input.addEventListener("focus", showResults);
+  input.addEventListener("input", showResults);
+  input.addEventListener("click", showResults);
+  finder.addEventListener("focusout", e => {
+    if (!finder.contains(e.relatedTarget)) matches.hidden = true;
+  });
+  document.addEventListener("pointerdown", e => {
+    if (!finder.contains(e.target)) matches.hidden = true;
+  });
+  document.addEventListener("keydown", e => {
+    if (e.isComposing || document.querySelector("dialog[open]")) return;
+    if (e.key === "/" && e.target !== input && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      e.preventDefault();
+      input.focus();
+      input.select();
+      return;
+    }
+    if (matches.hidden || !finder.contains(e.target)) return;
+    const items = [...matches.querySelectorAll("a")];
+    if (e.key === "Escape") {
+      e.preventDefault();
+      input.focus();
+      matches.hidden = true;
+    }
+    if (e.key === "Enter" && e.target === input && items.length) {
+      e.preventDefault();
+      items[0].click();
+    }
+    if (["ArrowDown","ArrowUp"].includes(e.key) && items.length) {
+      e.preventDefault();
+      const index = items.indexOf(document.activeElement);
+      const next = e.key === "ArrowDown" ? index+1 : index < 0 ? items.length-1 : index-1;
+      items[(next+items.length)%items.length].focus();
+    }
+  });
+})();

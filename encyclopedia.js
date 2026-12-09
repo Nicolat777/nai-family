@@ -17,16 +17,33 @@ const plates = [
 ].map(([id,title,caption,group]) => ({id,title,caption,group,src:"assets/plates/"+id+".jpg"}));
 
 const byId = new Map(members.map(member => [member.id,member]));
+const worldById = new Map(window.worldEntries.map(entry => [entry.id, entry]));
 const params = new URLSearchParams(location.search);
 const current = byId.get(params.get("entry"));
+const worldEntry = worldById.get(params.get("entry"));
 const gallery = params.get("view") === "gallery";
-const home = !current && !gallery;
+const topic = params.get("view") === "naiwa" || params.get("entry") === "naiwa";
 const article = document.getElementById("article");
-const title = gallery ? "图像档案" : current?.name || "奶家族";
-document.title = title + " · 奶家族百科";
+const title = gallery ? "图像档案" : topic ? "奶娃专题" : current?.name || worldEntry?.name || "奶神教";
+document.title = title === "奶神教" ? "奶神教 · 百科总览" : title + " · 奶神教";
 document.getElementById(gallery ? "tab-gallery" : "tab-entry").setAttribute("aria-current","page");
 const link = id => '<a href="?entry='+id+'">'+byId.get(id).name+'</a>';
 const cite = n => '<sup><a href="#src-'+n+'" aria-label="来源 '+n+'">['+n+']</a></sup>';
+function escapeText(value) {
+  return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"}[c]));
+}
+function worldLink(entry) {
+  return '<a href="wiki.html?entry='+encodeURIComponent(entry.id)+'">'+escapeText(entry.name)+'</a>';
+}
+function branchItems(branchId) {
+  return window.worldEntries.filter(entry => entry.branch === branchId);
+}
+function branchCatalog() {
+  return window.worldBranches.map(branch => {
+    const items = branchItems(branch.id).map(worldLink).join("");
+    return '<section class="branch-group" id="branch-'+escapeText(branch.id)+'"><h3>'+escapeText(branch.name)+'</h3><p>'+escapeText(branch.description)+'</p><div class="see">'+items+'</div></section>';
+  }).join("");
+}
 function section(id, heading, body) {
   return '<section class="chapter" id="'+id+'"><h2>'+heading+'</h2>'+body+'</section>';
 }
@@ -53,9 +70,10 @@ function textbookNotes(notes, citation) {
 }
 const bookSource = '《'+window.textbook.title+'》，页码标注见各段教材笔记。';
 function renderHome() {
-  return infobox("奶家族","assets/plates/05.jpg","奶蛙 · 扶肚全身像",[
-    ["开创者",link("founder")],["收录成员",'<a href="#members">15 位</a>'],["图像资料",'<a href="?view=gallery">角色图版</a>'],["关系索引",'<a href="index.html">互动族谱</a>']
-  ])+'<div class="lead"><p><b>奶家族</b>是以'+link("founder")+'为开创者的一组角色的合称。《奶家族谱》将奶蛙列在最上方，随后并列介绍奶蛋、小奶蛙、奶鼠等成员，留下了它们的外形、性格和相互往来。'+cite(1)+'</p><p>这部百科收录十五位成员。除了圆身、短脚的黄色形象，家族里还有粉色的'+link("pink")+'、垂耳的'+link("dog")+'，以及黑色短发的人形角色'+link("soy")+'。</p></div>'+
+  return infobox("奶娃主题百科","assets/plates/05.jpg","奶蛙 · 扶肚全身像",[
+    ["主题",'<a href="?view=naiwa">奶娃专题</a>'],["奶家族",'<a href="#members">15 位成员</a>'],["图片",'<a href="?view=gallery">图像档案</a>'],["导览",'<a href="index.html">主题导图</a>']
+  ])+'<div class="lead"><p><b>奶神教</b>是爱好者整理的<a href="wiki.html?view=naiwa">奶娃</a>主题介绍站。收藏中有一张虚构的<a href="?entry=kingdom-card">奶蛙王国证件</a>，照片栏里是托着腮的奶蛙。另一幅<a href="?entry=art-styles">十六格风格图</a>给同一张绿眼小脸换了十六种画法，从穿长袍的形象一直画到只剩色块与眼睛的轮廓。</p><p>在餐桌造型里，海苔把<a href="?entry=sushi">趴着的奶蛙和米饭</a>包在一起，<a href="?entry=omurice">蛋包饭</a>的金黄蛋皮上淋着番茄酱，连<a href="?entry=mug">咖啡杯</a>也长出了扶肚的小手。这些图像和族谱一起收在站内，可按<a href="#branches">主题分支</a>逐项翻看。</p><p>《奶家族谱》将开创者'+link("founder")+'列在最上方，随后并列介绍奶蛋、小奶蛙、奶鼠等成员。在这些黄色形象之外，族谱中还有粉色的'+link("pink")+'和黑色短发的人形角色'+link("soy")+'。'+cite(1)+'</p></div>'+
+  section("branches","主题分支",'<div class="branch-catalog">'+branchCatalog()+'</div>')+
   section("features","形象特征",'<p>在奶蛙的侧身像里，头部和躯干连成一条弧线，腹部颜色较浅，手指和脚趾的末端较深。扶肚近景突出眼睛与双手，全身像则保留了两脚分开的站姿。'+cite(2)+'</p><p>其他成员有各自的辨认线索。'+link("mouse")+'有圆耳和细尾，'+link("rabbit")+'的双耳细长而直立，'+link("hen")+'则有红色鸡冠和扇形尾羽。名称相近的'+link("bean")+'和'+link("soy")+'，在体态上也很容易区分。</p>')+
   section("relations","家族关系",'<p>族谱中明确写出的关系有三组。浏览关系导图时，可以沿带文字的连线查看它们。'+cite(1)+'</p><ul class="relations"><li>'+link("hen")+'可以生出'+link("egg")+'。</li><li>'+link("mouse")+'与'+link("pink")+'是一对欢喜冤家。</li><li>总在笑的'+link("dog")+'爱去找'+link("poo")+'。</li></ul>')+
   textbookNotes(window.textbook.overview,4)+
@@ -68,7 +86,7 @@ function renderMember(m) {
   const related = relationships[m.id];
   const hero = m.id === "founder" ? "assets/plates/05.jpg" : m.portrait;
   const figure = infobox(m.name,hero,m.name+'的形象图',[
-    ["族谱身份",m.kind],["所属家族",'<a href="wiki.html">奶家族</a>'],
+    ["族谱身份",m.kind],["所属家族",'<a href="wiki.html#members">奶家族</a>'],
     ...(related ? [["关联成员",link(related[0])]] : []),
     ...(m.id === "sigma" ? [["别名","奶格玛"]] : []),
     ["关系导图",'<a href="index.html?member='+m.id+'">在图中定位</a>']
@@ -80,21 +98,72 @@ function renderMember(m) {
   if (provided) references.push(gallerySource);
   const note = window.textbook.members[m.id];
   if (note) references.push(bookSource);
-  return figure+'<div class="lead"><p><b>'+m.name+'</b>是<a href="wiki.html">奶家族</a>的'+m.kind+'。'+m.description+'</p></div>'+
+  return figure+'<div class="lead"><p><b>'+m.name+'</b>是<a href="wiki.html#members">奶家族</a>的'+m.kind+'。'+m.description+'</p></div>'+
     section("features","形象特征",'<p>'+info.appearance+cite(provided?3:2)+'</p>')+
     section("record","族谱记载",'<p>'+info.notes+notesReferences+'</p>'+(related?'<p>另见'+link(related[0])+'条目。</p>':''))+
     textbookNotes(note ? [note] : [],references.length)+
     (provided?section("illustrations","动作图版",'<div class="plates selected">'+[plates[0],plates[2],plates[3]].map(plateFigure).join("")+'</div><a class="more" href="?view=gallery">更多角色图像</a>'):'')+
     section("related","参见",'<div class="see"><a href="wiki.html#members">奶家族成员名录</a><a href="index.html?member='+m.id+'">家族关系导图</a><a href="?view=gallery">图像档案</a></div>')+sources(references);
 }
+function renderWorldEntry(entry) {
+  const branch = window.worldBranches.find(item => item.id === entry.branch);
+  const branchLink = '<a href="wiki.html#branch-'+escapeText(branch.id)+'">'+escapeText(branch.name)+'</a>';
+  const otherEntries = branchItems(branch.id).filter(item => item.id !== entry.id);
+  const facts = [["所属分支", branchLink]];
+  if (entry.aliases.length) facts.push(["检索别名", entry.aliases.map(escapeText).join("、")]);
+  if (entry.provisional) facts.push(["名称", "依图暂称"]);
+  facts.push(["主题导图", '<a href="index.html?member='+encodeURIComponent(entry.id)+'">在图中定位</a>']);
+  const source = /^https?:\/\/\S+$/.test(entry.source)
+    ? '<a href="'+escapeText(entry.source)+'">查看图像来源</a>' : escapeText(entry.source);
+  const naming = entry.provisional
+    ? section("name","名称说明",'<p>本站按图中可辨认的特征，暂称这幅图为“'+escapeText(entry.name)+'”，便于在导图和图像档案中查找。'+cite(1)+'</p>')
+    : "";
+  const figure = infobox(escapeText(entry.name),escapeText(entry.portrait),escapeText(entry.caption),facts);
+  const details = entry.details.map(line => '<p>'+escapeText(line)+'</p>').join("");
+  return figure+'<div class="lead"><p>'+escapeText(entry.description)+cite(1)+'</p></div>'+
+    section("features","图像解读", details)+naming+
+    section("related","同分支条目",'<div class="see">'+otherEntries.map(worldLink).join("")+branchLink+'</div>')+
+    sources([source+' · <a href="?view=gallery#plate-'+escapeText(entry.id)+'">在图像档案中查看</a>']);
+}
+function renderTopic() {
+  return infobox("奶娃专题","assets/plates/01.jpg","奶蛙 · 侧身扶肚",[
+    ["人物",'<a href="wiki.html#members">奶家族成员</a>'],
+    ["图像",'<a href="?view=gallery">图像档案</a>'],
+    ["阅读",'<a href="wiki.html#textbook">《奶蛙学》笔记</a>']
+  ])+'<div class="lead"><p>奶娃是本站围绕的主题。从《奶家族谱》里'+link("founder")+'扶着肚子的侧身像，到生活场景、物件和表情，爱好者可以在这里对照图像与名字，查看各自的记载。</p></div>'+
+    section("family","从族谱认角色",'<p>原图称'+link("founder")+'为开创者。其他成员也可以从轮廓辨认。'+link("mouse")+'有圆耳和尾巴，'+link("hen")+'有鸡冠和尾羽，'+link("bean")+'像一颗长着两只小脚的黄豆。'+cite(1)+'</p><a href="wiki.html#members">查看十五位家族成员</a>')+
+    section("illustrations","从图版看变化",'<div class="plates selected">'+[plates[0],plates[7],plates[9]].map(plateFigure).join("")+'</div><a class="more" href="?view=gallery">浏览图像档案</a>')+
+    section("branches","按主题继续阅读",'<div class="branch-catalog">'+branchCatalog()+'</div>')+
+    sources([posterSource,gallerySource]);
+}
+function worldFigure(entry) {
+  return '<figure class="plate" id="plate-'+escapeText(entry.id)+'"><button type="button" data-world="'+escapeText(entry.id)+'" aria-label="放大'+escapeText(entry.name)+'图像"><img loading="lazy" src="'+escapeText(entry.portrait)+'" alt="'+escapeText(entry.caption)+'"></button><figcaption><strong>'+worldLink(entry)+'</strong><p>'+escapeText(entry.caption)+'</p></figcaption></figure>';
+}
 function renderGallery() {
   const groups = [["poses","姿态","动作与站姿"],["scenes","场景","生活场景"],["costume","装扮","服饰与配件"]];
-  return '<div class="lead"><p>本档案按动作、场景和装扮收录随族谱提供的图片。点选图版可查看大图，比较眼神、手势和身体轮廓。</p></div>'+
+  return '<div class="lead"><p>档案收录十三幅动作、场景及装扮图版，以及十五份主题条目图像。点选图片可放大查看，点击图像下方的条目名称可阅读介绍。</p></div>'+
     groups.map(([id,group,name])=>section(id,name,'<div class="plates">'+plates.filter(p=>p.group===group).map(plateFigure).join("")+'</div>')).join("")+
+    window.worldBranches.map(branch=>section("branch-"+escapeText(branch.id),escapeText(branch.name),'<div class="plates">'+branchItems(branch.id).map(worldFigure).join("")+'</div>')).join("")+
     section("notes","图版说明",'<p>来图中两张“栏杆旁的身影”画面相同，在此合并展出。图题描述画面中可见的特征；没有标明名字的造型，按姿态或装扮收录。</p><p>向右伸掌与扶肚全身像采用相同姿势的较大图源，按来图构图裁切。两图分别见 <a href="https://naiwahub.com/zh/memes/dot-naiwa-0204">《奶问》</a>和<a href="https://naiwahub.com/zh/memes/ghn-nailongnaiwa-40dd4acd59d0">《奶蛙侧身双手扶肚站立》</a>。其余十一幅使用 AI 辅助修复。蓝色蝴蝶结书包、眨眼举拳两幅已清理右下角水印。放大时看到的细小纹理可能包含重建细节。</p>');
 }
-article.innerHTML = '<div class="crumb"><a href="wiki.html">百科首页</a><span>／</span>'+ (gallery?'图像资料':home?'家族总览':'角色条目')+'</div><h1 id="top">'+title+'</h1>'+
-  (gallery?renderGallery():current?renderMember(current):renderHome());
+let content, sectionName;
+if (gallery) {
+  content = renderGallery();
+  sectionName = "图像资料";
+} else if (topic) {
+  content = renderTopic();
+  sectionName = "主题阅读";
+} else if (worldEntry) {
+  content = renderWorldEntry(worldEntry);
+  sectionName = "主题条目";
+} else if (current) {
+  content = renderMember(current);
+  sectionName = "家族成员";
+} else {
+  content = renderHome();
+  sectionName = "站点总览";
+}
+article.innerHTML = '<div class="crumb"><a href="wiki.html">百科首页</a><span>／</span>'+sectionName+'</div><h1 id="top">'+escapeText(title)+'</h1>'+content;
 
 const sections = [...article.querySelectorAll("section.chapter")];
 const toc = document.getElementById("toc");
@@ -125,6 +194,9 @@ article.addEventListener("click",e=>{
   if (button.dataset.plate) {
     const plate=plates.find(p=>p.id===button.dataset.plate);
     openView(plate.title,plate.src,plate.caption);
+  } else if (button.dataset.world) {
+    const entry = worldById.get(button.dataset.world);
+    openView(entry.name, entry.portrait, entry.caption);
   } else if (button.id==="hero-image") {
     const img=button.querySelector("img");
     openView(img.alt,img.src,button.nextElementSibling.textContent);
