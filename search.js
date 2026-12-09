@@ -15,7 +15,7 @@
       ...pose, kind:"奶娃图版", href:"wiki.html?view=naiwa#pose-"+pose.id
     })),
     ...branches.map(branch => ({
-      name:branch.name, aliases:[], kind:"导图分支", href:"index.html?branch="+branch.id+"#map-area",
+      name:branch.name, aliases:[], kind:"导图分支", href:"map.html?branch="+branch.id+"#map-area",
       portrait:window.worldEntries.find(entry => entry.branch === branch.id)?.portrait || "assets/portraits/founder.jpg"
     })),
     ...window.familyEntries.map(entry => ({
@@ -39,6 +39,11 @@
 
   function showResults() {
     const query = input.value.trim();
+    if (!query) {
+      matches.replaceChildren();
+      matches.hidden = true;
+      return;
+    }
     const results = catalog.map(item => ({item, score:rank(item, query)}))
       .filter(result => result.score >= 0).sort((a,b) => a.score - b.score);
     matches.replaceChildren();

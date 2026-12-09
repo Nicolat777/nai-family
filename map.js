@@ -35,7 +35,7 @@
   let currentBranch = "", branchEntries = [];
   const style = document.createElement("style");
   style.textContent = `
-    #viewport{overflow:clip;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background-color:#fffcf4;background-image:radial-gradient(rgba(169,144,83,.21) .75px,transparent .85px),radial-gradient(ellipse at 50% 47%,#fff4d6 0%,#fff9e9 37%,#fffdf7 85%);background-size:24px 24px,100% 100%}
+    #viewport{overflow:clip;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:#fffdf7}
     #viewport.map-dragging,#viewport.map-dragging .map-chip{cursor:grabbing}
     .map-world{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
     .map-lines{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}

@@ -8,61 +8,50 @@
   <title>奶神教 · 奶娃图鉴</title>
   <link rel="icon" href="assets/mark.svg">
   <script>
-    const oldLink = new URLSearchParams(location.search);
-    if (oldLink.has("entry") || oldLink.has("view") || ["#members","#relations","#features","#illustrations","#sources","#top"].includes(location.hash)) {
-      location.replace("wiki.html" + location.search + location.hash);
+    function followBookmark() {
+      const query = new URLSearchParams(location.search);
+      const wikiAnchors = ["#members","#relations","#features","#illustrations","#sources","#top","#textbook"];
+      if (query.has("entry") || query.has("view") || wikiAnchors.includes(location.hash)) {
+        location.replace("wiki.html" + location.search + location.hash);
+      } else if (query.has("branch") || query.has("member") || location.hash === "#map-area") {
+        location.replace("map.html" + location.search + location.hash);
+      }
     }
+    followBookmark();
+    addEventListener("hashchange",followBookmark);
   </script>
   <link rel="stylesheet" href="style.css">
   <script defer src="members.js"></script>
   <script defer src="world.js"></script>
   <script defer src="search.js"></script>
-  <script defer src="map.js"></script>
 </head>
 <body>
   <header class="mast">
     <a class="brand" href="index.html"><img src="assets/mark.svg" width="31" height="31" alt="">奶神教</a>
     <nav aria-label="站点导航">
-      <a href="#map-area" aria-current="page">家族导图</a>
-      <a href="wiki.html">百科条目</a>
+      <a href="map.html">家族导图</a>
+      <a href="wiki.html">百科</a>
       <a href="wiki.html?view=gallery">图像档案</a>
-      <a href="village.html">加入奶家村</a>
+      <a href="village.html">奶家村</a>
     </nav>
+
+  </header>
+  <main class="cover">
+    <div class="cover-copy">
+      <h1>奶娃图鉴</h1>
+      <p>从一只扶着肚子的奶蛙，认识整个奶家族。</p>
     <div class="finder" role="search">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
       <input type="search" id="find" placeholder="搜索奶娃、造型或分支" aria-label="搜索奶娃、造型或分支" autocomplete="off" aria-controls="matches"><kbd>/</kbd><div id="matches" hidden></div>
     </div>
-  </header>
-  <main>
-    <section class="welcome" aria-labelledby="site-title">
-      <div class="welcome-copy">
-        <h1 id="site-title">奶神教</h1>
-        <p>一本关于奶娃的爱好者图鉴。从双手扶肚的奶蛙出发，认识它的家族，看看同一张圆脸怎样变成一份蛋包饭、一只咖啡杯。</p>
-        <div class="welcome-links"><a class="read-first" href="wiki.html?view=naiwa">认识奶娃 <span aria-hidden="true">↗</span></a><a class="jump-map" href="#map-area">探索导图 <span aria-hidden="true">↓</span></a></div>
-      </div>
-      <div class="cover-plates" aria-label="从站姿到餐桌的三幅奶娃形象">
-        <a href="wiki.html?entry=founder"><img src="assets/portraits/founder.jpg" alt="侧身扶肚的奶蛙"><span>奶蛙</span></a>
-        <a href="wiki.html?entry=omurice"><img src="assets/world/omurice.webp" alt="蛋皮捏出奶娃轮廓的奶蛋包饭"><span>奶蛋包饭</span></a>
-        <a href="wiki.html?entry=mug"><img src="assets/world/mug.webp" alt="杯身带着奶娃五官的咖啡杯"><span>咖啡杯</span></a>
-      </div>
-    </section>
-    <section class="atlas" id="map-area" aria-labelledby="atlas-title">
-    <div class="intro"><div><h2 id="atlas-title">家族导图</h2></div>
-      <a class="book" href="wiki.html#textbook"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/></svg>《奶蛙学》笔记</a>
+      <div class="cover-links"><a class="read-first" href="map.html">打开家族导图 <span aria-hidden="true">→</span></a><a href="wiki.html?view=naiwa#history">读奶娃的历史</a></div>
     </div>
-    <nav id="branch-nav" aria-label="选择导图分支"></nav>
-    <p id="branch-description" aria-live="polite"></p>
-    <div class="canvas-wrap">
-      <div id="viewport" aria-label="移动画布或点选角色"></div>
-    </div>
-    <div class="map-footer">
-      <div class="legend" id="map-legend"><span>家族成员</span><span>已知关系</span></div>
-      <div class="tools" role="group" aria-label="画布缩放">
-        <button id="zoom-out" aria-label="缩小" title="缩小">−</button><output id="zoom-readout" aria-label="缩放比例">100%</output><button id="zoom-in" aria-label="放大" title="放大">+</button><button id="fit" aria-label="显示全图" title="显示全图"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button>
-      </div>
-    </div>
-    </section>
+    <a class="cover-portrait" href="wiki.html?entry=founder" aria-label="阅读奶蛙词条">
+      <img src="assets/portraits/founder.jpg" alt="奶蛙侧身站立，双手扶着肚子">
+      <span>奶蛙 · 家族开创者 ↗</span>
+    </a>
   </main>
+  <footer class="cover-foot"><a href="wiki.html#members">全部成员</a><a href="wiki.html#textbook">《奶蛙学》笔记</a></footer>
   <noscript>请启用 JavaScript 以使用互动导图和百科搜索。</noscript>
 </body>
 </html>

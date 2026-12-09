@@ -13,7 +13,13 @@
 <body>
   <header class="mast">
     <a class="brand" href="index.html"><img src="assets/mark.svg" width="31" height="31" alt="">奶神教</a>
-    <nav aria-label="站点导航"><a href="index.html#map-area">家族导图</a><a href="wiki.html">百科条目</a><a href="wiki.html?view=gallery">图像档案</a><a href="village.html" aria-current="page">加入奶家村</a></nav>
+    <nav aria-label="站点导航">
+      <a href="map.html">家族导图</a>
+      <a href="wiki.html">百科</a>
+      <a href="wiki.html?view=gallery">图像档案</a>
+      <a href="village.html" aria-current="page">奶家村</a>
+    </nav>
+
   </header>
   <main class="village">
     <section class="registration">
@@ -24,7 +30,7 @@
         <input id="nickname" autocomplete="nickname" maxlength="24" required placeholder="你想让大家怎么称呼你？">
         <button type="submit">加入奶家村，成为奶家人 <span aria-hidden="true">→</span></button>
       </form>
-      <div id="actions" hidden><a href="index.html#map-area">去逛家族导图 →</a><button id="edit" type="button">修改昵称</button></div>
+      <div id="actions" hidden><a href="map.html">去逛家族导图 →</a><button id="edit" type="button">修改昵称</button></div>
       <p class="storage-note" id="storage-note" role="status">村民证仅保存在当前浏览器中。</p>
       <noscript>请启用 JavaScript 领取村民证。</noscript>
     </section>

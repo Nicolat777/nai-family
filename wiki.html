@@ -18,18 +18,20 @@
 <body>
   <a class="skip" href="#article">跳到条目正文</a>
   <header class="masthead">
-    <a class="wordmark" href="index.html" aria-label="奶神教导图首页">
-      <svg class="emblem" width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="11" fill="#f4ce69"/><g stroke="#50351d" stroke-width="1.8" stroke-linejoin="round"><path d="M6 15q9-4 18 3 9-7 18-3v21q-9-4-18 2-9-6-18-2z" fill="#ffedb5"/><path d="M24 18v19M10 20q5-1 10 2m-10 3q5-1 10 2m8-5q5-3 10-2m-10 7q5-3 10-2"/></g></svg>
-      <b>奶神教</b>
-    </a>
-    <nav aria-label="站点导航"><a id="tab-entry" href="wiki.html">百科条目</a><a id="tab-gallery" href="?view=gallery">图像档案</a><a href="index.html">主题导图</a><a href="village.html">加入奶家村</a></nav>
-    <div class="finder">
-      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6.3"/><path d="m15 15 6 6"/></svg>
-      <input type="search" id="find" aria-label="搜索百科条目" placeholder="搜索百科条目…" autocomplete="off" aria-controls="matches"><kbd>/</kbd><div id="matches" hidden></div>
+    <a class="wordmark" href="index.html"><img src="assets/mark.svg" width="31" height="31" alt=""><b>奶神教</b></a>
+    <nav aria-label="站点导航">
+      <a href="map.html">家族导图</a>
+      <a id="tab-entry" href="wiki.html">百科</a>
+      <a id="tab-gallery" href="wiki.html?view=gallery">图像档案</a>
+      <a href="village.html">奶家村</a>
+    </nav>
+    <div class="finder" role="search">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+      <input type="search" id="find" placeholder="搜索奶娃、造型或分支" aria-label="搜索奶娃、造型或分支" autocomplete="off" aria-controls="matches"><kbd>/</kbd><div id="matches" hidden></div>
     </div>
   </header>
   <div class="layout">
-    <aside class="contents"><div class="sticky"><h2>本文目录</h2><nav aria-label="本文目录" id="toc"></nav><div class="directory-link"><a href="wiki.html?view=naiwa">奶娃专题</a><a href="wiki.html#members">家族名录</a><a href="index.html">浏览主题导图</a></div></div></aside>
+    <aside class="contents"><details class="sticky" id="article-menu" open><summary>本文目录</summary><nav aria-label="本文目录" id="toc"></nav></details></aside>
     <main id="article" tabindex="-1"></main>
   </div>
   <footer><span>奶神教</span><a href="https://github.com/Nicolat777/nai-family">GitHub 仓库</a></footer>

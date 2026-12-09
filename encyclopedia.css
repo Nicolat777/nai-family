@@ -21,12 +21,12 @@ button {cursor:pointer}
 .skip:focus {top:8px}
 .masthead {
   display:flex;align-items:center;gap:clamp(24px,4vw,74px);
-  padding:0 max(3.8vw,18px);min-height:82px;
-  background:#fffefb;border-top:4px solid #533e27;border-bottom:1px solid var(--line);
+  padding:0 max(3.8vw,18px);min-height:68px;
+  background:#fffefb;border-bottom:1px solid var(--line);
 }
 .wordmark {display:inline-flex;align-items:center;gap:12px;color:#302b20;white-space:nowrap}
 .wordmark:hover {text-decoration:none}
-.wordmark b {font:700 clamp(22px,2vw,31px)/1.2 var(--serif);letter-spacing:.07em}
+.wordmark b {font:680 20px/1.3 system-ui,sans-serif;letter-spacing:.07em}
 .masthead nav {display:flex;align-self:stretch;align-items:stretch;gap:28px}
 .masthead nav a {display:flex;align-items:center;font-size:15px;color:#605b4e;white-space:nowrap;border-bottom:3px solid transparent;padding-top:3px}
 .masthead nav a[aria-current] {color:#75531e;border-bottom-color:#ae852c;font-weight:650}
@@ -40,7 +40,7 @@ button {cursor:pointer}
 #matches a:hover,#matches a:focus {background:#faf4e2}
 #matches img {width:32px;height:32px;object-fit:contain}
 #matches p {padding:8px}
-.layout {width:min(1460px,100%);margin:auto;display:grid;grid-template-columns:clamp(150px,15vw,208px) minmax(0,1fr);gap:clamp(32px,4vw,68px);padding:34px clamp(20px,3.8vw,64px) 60px}
+.layout {width:min(1180px,100%);margin:auto;display:grid;grid-template-columns:clamp(150px,15vw,208px) minmax(0,1fr);gap:clamp(32px,4vw,68px);padding:34px clamp(20px,3.8vw,64px) 60px}
 .contents {border-right:1px solid var(--line);padding-right:24px}
 .sticky {position:sticky;top:24px}
 .contents h2 {font-size:16px;font-weight:650;letter-spacing:.08em;border-bottom:1px solid var(--line);padding-bottom:9px}
@@ -53,7 +53,7 @@ button {cursor:pointer}
 main {min-width:0;display:flow-root}
 .crumb {display:flex;gap:8px;align-items:center;font-size:13px;color:var(--subtle)}
 .crumb a {color:#776b55}
-h1 {font:700 clamp(38px,4vw,60px)/1.25 var(--serif);letter-spacing:.03em;border-bottom:2px solid #827254;margin:6px 0 23px;padding-bottom:13px}
+h1 {font:700 clamp(38px,4vw,60px)/1.25 var(--serif);letter-spacing:.03em;border-bottom:1px solid var(--line);margin:6px 0 23px;padding-bottom:13px}
 .lead p,.chapter>p {line-height:1.95;margin-bottom:.85em}
 .lead p {font-size:17px}
 sup {line-height:0;margin-left:2px;font:10px/0 system-ui;vertical-align:super}
@@ -189,4 +189,13 @@ dialog p {padding:10px 16px;max-width:68ch;font-size:14px}
   .pose-studies img {height:clamp(180px,54vw,250px)}
   .pose-studies figcaption {padding:8px}
   .pose-studies figcaption p {font-size:14px}
+}
+
+#article-menu summary {cursor:pointer;color:var(--ink);font-weight:620;padding:8px 0}
+#history {clear:both}
+#history h3 {font-family:var(--serif);font-size:20px;margin:1.65em 0 .6em}
+#history p {max-width:45em}
+@media(max-width:720px){
+  #article-menu {border-block:1px solid var(--line)}
+  #article-menu nav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding-bottom:8px;border:none}
 }

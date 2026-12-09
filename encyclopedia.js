@@ -86,7 +86,7 @@ function memberList() {
   ).join("")+'</div>';
 }
 function familyMapLink(entry) {
-  return 'index.html?branch=family&amp;member='+encodeURIComponent(entry.id);
+  return 'map.html?branch=family&amp;member='+encodeURIComponent(entry.id);
 }
 function sources(items) {
   return section("sources","资料来源",'<ol class="sources">'+items.map((item,index)=>'<li id="src-'+(index+1)+'">'+item+'</li>').join("")+'</ol>');
@@ -103,7 +103,7 @@ function textbookNotes(notes, citation) {
 const bookSource = '《'+window.textbook.title+'》，页码标注见各段教材笔记。';
 function renderHome() {
   return infobox("奶娃主题百科","assets/plates/05.jpg","奶蛙 · 扶肚全身像",[
-    ["主题",'<a href="?view=naiwa">奶娃专题</a>'],["奶家族",'<a href="#members">'+window.familyEntries.length+' 个条目</a>'],["图片",'<a href="?view=gallery">图像档案</a>'],["导览",'<a href="index.html">主题导图</a>']
+    ["主题",'<a href="?view=naiwa">奶娃专题</a>'],["奶家族",'<a href="#members">'+window.familyEntries.length+' 个条目</a>'],["图片",'<a href="?view=gallery">图像档案</a>'],["导览",'<a href="map.html">家族导图</a>']
   ])+'<div class="lead"><p><b>奶神教</b>是爱好者整理的<a href="wiki.html?view=naiwa">奶娃</a>主题介绍站。收藏中有一张虚构的<a href="?entry=kingdom-card">奶蛙王国证件</a>，照片栏里是托着腮的奶蛙。另一幅<a href="?entry=art-styles">十六格风格图</a>给同一张绿眼小脸换了十六种画法，从穿长袍的形象一直画到只剩色块与眼睛的轮廓。</p><p>'+worldLink(worldById.get("sushi"))+'用海苔把趴着的奶蛙和米饭包在一起，'+worldLink(worldById.get("omurice"))+'的金黄蛋皮上淋着番茄酱，连'+worldLink(worldById.get("mug"))+'也长出了扶肚的小手。<a href="?view=naiwa#expressions">奶娃的表情与姿态</a>里，还能看到皱起眉头和低头握拳的奶娃。</p><p>《奶家族谱》将开创者'+link("founder")+'列在最上方，随后并列介绍奶蛋、小奶蛙、奶鼠等成员。在这些黄色形象之外，族谱中还有粉色的'+link("pink")+'和黑色短发的人形角色'+link("soy")+'。'+cite(1)+'</p></div>'+
   section("branches","主题索引",'<div class="branch-catalog">'+branchCatalog()+'</div>')+
   section("features","形象特征",'<p>在奶蛙的侧身像里，头部和躯干连成一条弧线，腹部颜色较浅，手指和脚趾的末端较深。扶肚近景突出眼睛与双手，全身像则保留了两脚分开的站姿。'+cite(2)+'</p><p>其他成员有各自的辨认线索。'+link("mouse")+'有圆耳和细尾，'+link("rabbit")+'的双耳细长而直立，'+link("hen")+'则有红色鸡冠和扇形尾羽。名称相近的'+link("bean")+'和'+link("soy")+'，在体态上也很容易区分。</p>')+
@@ -236,6 +236,14 @@ article.innerHTML = '<div class="crumb"><a href="wiki.html">百科首页</a><spa
 
 const sections = [...article.querySelectorAll("section.chapter")];
 const toc = document.getElementById("toc");
+const menu = document.getElementById("article-menu");
+const mobileMenu = matchMedia("(max-width:720px)");
+function sizeMenu() { menu.open = !mobileMenu.matches; }
+sizeMenu();
+mobileMenu.addEventListener("change",sizeMenu);
+toc.addEventListener("click",event => {
+  if (mobileMenu.matches && event.target.closest("a")) menu.open = false;
+});
 toc.innerHTML = [['top',gallery?'档案概览':'条目概述'],...sections.map(s=>[s.id,s.querySelector("h2").textContent])].map(([id,name])=>'<a href="#'+id+'">'+name+'</a>').join("");
 function markSection() {
   let active = "top";

@@ -2,8 +2,47 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <title>奶家族导图</title>
-  <script>location.replace("index.html"+location.search+location.hash);</script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fcfbf7">
+  <meta name="description" content="奶神教是介绍奶娃的爱好者图鉴。逛家族总图、认识新成员，在奶娃词条里翻看表情与姿态。">
+  <title>家族导图 · 奶神教</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="members.js"></script>
+  <script defer src="world.js"></script>
+  <script defer src="search.js"></script>
+  <script defer src="map.js"></script>
 </head>
-<body><a href="index.html">打开家族关系图</a></body>
+<body>
+  <header class="mast">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="31" height="31" alt="">奶神教</a>
+    <nav aria-label="站点导航">
+      <a href="map.html" aria-current="page">家族导图</a>
+      <a href="wiki.html">百科</a>
+      <a href="wiki.html?view=gallery">图像档案</a>
+      <a href="village.html">奶家村</a>
+    </nav>
+    <div class="finder" role="search">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+      <input type="search" id="find" placeholder="搜索奶娃、造型或分支" aria-label="搜索奶娃、造型或分支" autocomplete="off" aria-controls="matches"><kbd>/</kbd><div id="matches" hidden></div>
+    </div>
+  </header>
+  <main class="map-page">
+    <section class="atlas" id="map-area" aria-labelledby="atlas-title">
+    <div class="intro"><h1 id="atlas-title">家族导图</h1></div>
+    <nav id="branch-nav" aria-label="选择导图分支"></nav>
+    <p id="branch-description" aria-live="polite"></p>
+    <div class="canvas-wrap">
+      <div id="viewport" aria-label="移动画布或点选角色"></div>
+    </div>
+    <div class="map-footer">
+      <div class="legend" id="map-legend"><span>家族成员</span><span>已知关系</span></div>
+      <div class="tools" role="group" aria-label="画布缩放">
+        <button id="zoom-out" aria-label="缩小" title="缩小">−</button><output id="zoom-readout" aria-label="缩放比例">100%</output><button id="zoom-in" aria-label="放大" title="放大">+</button><button id="fit" aria-label="显示全图" title="显示全图"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button>
+      </div>
+    </div>
+    </section>
+  </main>
+  <noscript>请启用 JavaScript 以使用互动导图和百科搜索。</noscript>
+</body>
 </html>
