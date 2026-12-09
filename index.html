@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f7f6fc">
-  <meta name="description" content="探索奶家族的十三位成员，沿着导图查看角色肖像、档案和家族关系。">
+  <meta name="theme-color" content="#fcfaf4">
+  <meta name="description" content="探索奶家族的成员，沿着导图查看角色肖像、档案和家族关系。">
   <title>家族关系导图 · 奶家族族谱</title>
   <link rel="icon" href="assets/mark.svg">
   <link rel="stylesheet" href="style.css">
@@ -27,7 +27,7 @@
     </div>
     <div class="workspace">
       <section class="board" id="map-area" aria-label="互动族谱">
-        <div class="board-heading"><h2><i data-icon="network"></i>族谱画布</h2><span>13 位成员</span><a class="mobile-profile" id="mobile-profile" href="#profile-card">奶蛙档案</a></div>
+        <div class="board-heading"><h2><i data-icon="network"></i>族谱画布</h2><span id="member-count"></span><a class="mobile-profile" id="mobile-profile" href="#profile-card">奶蛙档案</a></div>
         <div class="canvas-wrap">
           <div id="viewport" aria-label="族谱关系图，可拖动平移、缩放"></div>
           <div class="legend"><span>家族成员</span><span>已知关系</span></div>
@@ -45,6 +45,7 @@
           <div class="portrait-stage"><div class="orbit"></div><img id="portrait" alt=""><span class="spark s1">✦</span><span class="spark s2">✧</span></div>
           <div class="identity"><h3 id="member-name">奶蛙</h3><span id="kind"></span></div>
           <p id="description"></p>
+          <a class="source" id="source" target="_blank" rel="noopener" hidden>查看图像出处</a>
           <section id="relation-block" hidden><h4>关联成员</h4><button id="relation" type="button"></button></section>
         </div>
         <div class="stepper"><button id="prev" type="button"><i data-icon="left"></i>上一位</button><button id="next" type="button">下一位<i data-icon="right"></i></button></div>

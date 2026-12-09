@@ -1,10 +1,10 @@
 :root {
   color-scheme: light;
-  --ink: #2b2639;
-  --muted: #706b7c;
-  --purple: #65499f;
-  --line: #e3dfeb;
-  --paper: #faf9fc;
+  --ink: #372b18;
+  --muted: #72634e;
+  --honey: #805210;
+  --line: #e7dfcd;
+  --paper: #fcfaf4;
   font-family: system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
   color: var(--ink);
   background: var(--paper);
@@ -37,12 +37,12 @@ a {
 }
 
 button:focus-visible,a:focus-visible,input:focus-visible {
-  outline: 3px solid #8764c8;
+  outline: 3px solid #b78932;
   outline-offset: 3px;
 }
 
 button:hover,.github:hover {
-  color: var(--purple);
+  color: var(--honey);
 }
 
 i[data-icon] {
@@ -101,7 +101,7 @@ i svg {
 }
 
 .mast nav a {
-  color: var(--purple);
+  color: var(--honey);
 }
 
 .mast nav a:after {
@@ -110,13 +110,13 @@ i svg {
   bottom: 0;
   left: 4px;
   right: 4px;
-  background: #8063b6;
+  background: #cc9a36;
   height: 3px;
   border-radius: 3px 3px 0 0;
 }
 
 .mast nav button {
-  color: #736e7b;
+  color: #746750;
 }
 
 main {
@@ -160,11 +160,11 @@ h1 {
   padding: 0 13px;
   height: 44px;
   width: 245px;
-  color: #81788e;
+  color: #817255;
 }
 
 .search:focus-within {
-  border-color: #9d85c6;
+  border-color: #bc9546;
 }
 
 .search input {
@@ -192,7 +192,7 @@ h1 {
   top: 49px;
   border: 1px solid var(--line);
   background: white;
-  box-shadow: 0 8px 30px #30234418;
+  box-shadow: 0 8px 30px #60451918;
   border-radius: 12px;
   padding: 6px;
   max-height: 340px;
@@ -210,7 +210,7 @@ h1 {
 }
 
 .search #results button:hover,.search #results button:focus {
-  background: #f1edf9;
+  background: #fbf1cf;
 }
 
 .search #results img {
@@ -236,7 +236,7 @@ h1 {
   background: white;
   border: 1px solid var(--line);
   border-radius: 18px;
-  box-shadow: 0 3px 9px #372b4a05;
+  box-shadow: 0 3px 9px #50371609;
   overflow: hidden;
 }
 
@@ -261,18 +261,18 @@ h2 {
 }
 
 .board-heading i,.profile-heading i {
-  color: #785d9d;
+  color: #896918;
 }
 
 .board-heading>span,.profile-heading>span {
   font-size: 13px;
-  color: #766e83;
+  color: #736447;
 }
 
 .board-heading>span {
   padding: 3px 9px;
   border-radius: 20px;
-  background: #f4f1f8;
+  background: #faf1d7;
 }
 
 .profile-heading>span {
@@ -284,7 +284,7 @@ h2 {
   position: relative;
   flex: 1;
   min-height: clamp(490px,calc(100svh - 266px),860px);
-  background: #f9f7fc;
+  background: #fdfaf2;
 }
 
 #viewport {
@@ -301,9 +301,9 @@ h2 {
   display: flex;
   align-items: center;
   background: white;
-  border: 1px solid #ddd7e7;
+  border: 1px solid #e7dcc3;
   border-radius: 10px;
-  box-shadow: 0 2px 8px #392a5110;
+  box-shadow: 0 2px 8px #62411915;
   padding: 3px;
 }
 
@@ -321,7 +321,7 @@ h2 {
 }
 
 .tools button:hover,.stepper button:hover,#close:hover {
-  background: #f1eef7;
+  background: #f9f1da;
 }
 
 .tools output {
@@ -355,7 +355,7 @@ h2 {
   place-items: center;
   overflow: hidden;
   border-radius: 13px;
-  background: #f2eef9;
+  background: #fff4cf;
 }
 
 .portrait-stage img {
@@ -371,12 +371,12 @@ h2 {
   border-radius: 50%;
   width: 136px;
   height: 136px;
-  border: 1px solid #d7cce8;
+  border: 1px solid #e7d393;
   transform: rotate(-11deg);
 }
 
 .orbit {
-  background: #ece5f5;
+  background: #f8e6ac;
 }
 
 .orbit:before,.orbit:after {
@@ -398,7 +398,7 @@ h2 {
 
 .spark {
   position: absolute;
-  color: #a78bbd;
+  color: #c49338;
 }
 
 .s1 {
@@ -430,12 +430,12 @@ h2 {
   padding: 3px 9px;
   font-size: 13px;
   font-weight: 550;
-  background: #f3ecfc;
-  color: #795399;
+  background: #fff0bf;
+  color: #745316;
 }
 
 #description {
-  color: #61596e;
+  color: #61533f;
   line-height: 1.9;
   font-size: 16px;
 }
@@ -454,10 +454,10 @@ h4 {
 #relation {
   width: 100%;
   border-radius: 9px;
-  background: #f6f3fa;
+  background: #fcf5e1;
   padding: 8px 12px;
   text-align: left;
-  color: #594379;
+  color: #68471a;
   font-size: 15px;
 }
 
@@ -470,7 +470,7 @@ h4 {
 
 .stepper button {
   font-size: 14px;
-  color: #675c78;
+  color: #67573e;
   padding: 8px 4px;
   border-radius: 6px;
 }
@@ -485,7 +485,7 @@ dialog {
 }
 
 dialog::backdrop {
-  background: #1f193880;
+  background: #33260f80;
 }
 
 dialog header {
@@ -632,9 +632,9 @@ dialog img {
   .mobile-profile {
     display: inline-flex;
     font-size: 14px;
-    color: var(--purple);
+    color: var(--honey);
     padding: 5px 10px;
-    background: #f3eef8;
+    background: #fcf1cc;
     border-radius: 8px;
   }
   #profile-card {
@@ -649,7 +649,7 @@ dialog img {
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #6c6078;
+  color: #6e5e40;
   font-size: 13px;
   pointer-events: none;
 }
@@ -664,7 +664,7 @@ dialog img {
   content: "";
   width: 17px;
   height: 3px;
-  background: #c1afd6;
+  background: #cdb581;
   border-radius: 2px;
 }
 
@@ -677,4 +677,13 @@ dialog img {
   .legend span { gap: 3px; }
   .legend span::before { width: 9px; }
   .tools { left: 8px; }
+}
+
+.source:not([hidden]) {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--honey);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }

@@ -4,42 +4,44 @@
   const viewport = document.getElementById("viewport");
   const founder = "founder";
   const couples = [
-    { from: "hen", to: "egg", label: "生出", color: "#996b34", fill: "#fbefdd", directed: true },
-    { from: "mouse", to: "pink", label: "欢喜冤家", color: "#9a587e", fill: "#faecf3", directed: false },
-    { from: "dog", to: "poo", label: "爱找", color: "#448273", fill: "#e9f4ee", directed: true }
+    { from: "hen", to: "egg", label: "生出", color: "#8a571b", fill: "#f9e8bf", directed: true },
+    { from: "mouse", to: "pink", label: "欢喜冤家", color: "#914f40", fill: "#fae7d8", directed: false },
+    { from: "dog", to: "poo", label: "爱找", color: "#6e642e", fill: "#f2efce", directed: true }
   ];
   const wide = {
-    founder:[446,225], hen:[265,65], egg:[70,65], little:[154,172], bean:[170,276],
-    mouse:[265,391], pink:[70,391], dog:[627,65], poo:[822,65], cat:[740,147],
-    soy:[755,226], rabbit:[730,306], fish:[628,391]
+    founder:[446,250], hen:[265,53], egg:[70,53], little:[176,150], bean:[176,346],
+    mouse:[265,449], pink:[70,449], dog:[627,53], poo:[822,53], cat:[711,133],
+    soy:[760,211], rabbit:[760,289], fish:[711,367], sigma:[132,250], bottle:[628,449]
   };
   const narrow = { founder:[190,60] };
-  const mobileRows = [["hen","egg"],["dog","poo"],["mouse","pink"],["little","bean"],["cat","soy"],["rabbit","fish"]];
+  const mobileRows = [["hen","egg"],["dog","poo"],["mouse","pink"],["little","bean"],["cat","soy"],["rabbit","fish"],["sigma","bottle"]];
   mobileRows.forEach(([a,b],i) => {
-    narrow[a] = [79,165 + i*64];
-    narrow[b] = [301,165 + i*64];
+    narrow[a] = [a === "sigma" ? 97 : 79,148 + i*59];
+    narrow[b] = [301,148 + i*59];
   });
 
   const style = document.createElement("style");
   style.textContent = `
-    #viewport{overflow:clip;background-color:#f8f6fc;background-image:radial-gradient(#d7d1e5 .92px,transparent .96px);background-size:19px 19px;cursor:grab;user-select:none;-webkit-user-select:none}
+    #viewport{overflow:clip;background-color:#fffbef;background-image:radial-gradient(#e4d7b3 .92px,transparent .96px);background-size:19px 19px;cursor:grab;user-select:none;-webkit-user-select:none}
     #viewport.map-dragging,#viewport.map-dragging .map-chip{cursor:grabbing}
     .map-world{position:absolute;top:0;left:0;transform-origin:0 0;width:0;height:0}
     .map-lines{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
-    .map-chip{position:absolute;display:flex;align-items:center;justify-content:flex-start;gap:8px;width:116px;height:58px;padding:5px 9px 5px 6px;transform:translate(-50%,-50%);white-space:nowrap;isolation:isolate;border:1.6px solid var(--chip-line,#c9c0df);border-radius:17px;background:white;color:#393044;box-shadow:0 3px 0 #3c29590b;font:650 19px/1.1 system-ui,-apple-system,"PingFang SC",sans-serif;letter-spacing:.01em;transition:box-shadow .15s,border-color .15s;touch-action:none}
+    .map-chip{position:absolute;display:flex;align-items:center;justify-content:flex-start;gap:8px;width:116px;height:58px;padding:5px 9px 5px 6px;transform:translate(-50%,-50%);white-space:nowrap;isolation:isolate;border:1.6px solid var(--chip-line,#d4be8d);border-radius:17px;background:#fffdf6;color:#40321e;box-shadow:0 3px 0 #6944120d;font:650 19px/1.1 system-ui,-apple-system,"PingFang SC",sans-serif;letter-spacing:.01em;transition:box-shadow .15s,border-color .15s;touch-action:none}
     .map-chip[data-member="little"]{width:132px}
-    .map-chip:hover{border-color:#9474b5;color:#583981;box-shadow:0 3px 9px #50386c21}
-    .map-chip[aria-pressed="true"]{border-color:#764ca8;box-shadow:0 0 0 3px #baa3d773,0 3px 8px #4c2a6717}
-    .map-chip:focus-visible{outline:3px solid #65399e;outline-offset:4px}
-    .map-face{width:42px;height:44px;border-radius:11px;background:var(--chip-fill,#f2eef8);display:grid;place-items:center;flex:none;overflow:hidden}
+    .map-chip[data-member="sigma"]{width:180px}
+    .map-chip:hover{border-color:#a87524;color:#654010;box-shadow:0 3px 9px #6e4c1921}
+    .map-chip[aria-pressed="true"]{border-color:#945a0a;box-shadow:0 0 0 3px #e6b75f85,0 3px 8px #70501d17}
+    .map-chip:focus-visible{outline:3px solid #81500c;outline-offset:4px}
+    .map-face{width:42px;height:44px;border-radius:11px;background:var(--chip-fill,#faf0d3);display:grid;place-items:center;flex:none;overflow:hidden}
     .map-face img{width:92%;height:92%;object-fit:contain;mix-blend-mode:multiply;pointer-events:none}
-    .map-chief{flex-direction:column;justify-content:center;gap:4px;width:114px;height:142px;padding:8px;border-radius:24px;background:#7958a4;color:#fff;border-color:#65428f}
-    .map-chief:hover{color:white;background:#73519f}.map-chief[aria-pressed="true"]{border-color:#65428f;box-shadow:0 0 0 5px #baa3d737,0 5px 12px #4c2a671f}
-    .map-chief .map-face{width:80px;height:78px;border-radius:18px;background:#f4eff8}
-    .map-chief strong{font-size:23px}.map-chief small{font-size:13px;font-weight:500;color:#fbf6ff;letter-spacing:.08em}
+    .map-chief{flex-direction:column;justify-content:center;gap:4px;width:114px;height:142px;padding:8px;border-radius:24px;background:#f8cc64;color:#433016;border-color:#ad7825}
+    .map-chief:hover{color:#432e12;background:#f3c353}.map-chief[aria-pressed="true"]{border-color:#a66c18;box-shadow:0 0 0 5px #e6b95c58,0 5px 12px #60401a26}
+    .map-chief .map-face{width:80px;height:78px;border-radius:18px;background:#fff7df}
+    .map-chief strong{font-size:23px}.map-chief small{font-size:13px;font-weight:500;color:#533c1a;letter-spacing:.08em}
     .map-chip strong{font-weight:inherit}
     #viewport.map-narrow .map-chip:not(.map-chief){width:109px;height:48px;border-radius:14px;font-size:18px}
     #viewport.map-narrow .map-chip[data-member="little"]{width:120px}
+    #viewport.map-narrow .map-chip[data-member="sigma"]{width:164px}
     #viewport.map-narrow .map-chip:not(.map-chief) .map-face{width:36px;height:36px}
     #viewport.map-narrow .map-chief{width:109px;height:108px;gap:2px;border-radius:18px}
     #viewport.map-narrow .map-chief .map-face{width:65px;height:53px;border-radius:12px}
@@ -133,10 +135,11 @@
       button.style.left = cx+"px";
       button.style.top = cy+"px";
     }
-    const branchColor = "#c1afd6";
+    const branchColor = "#cdb581";
     if (compact) {
       const trunk = 190;
-      path(`M ${trunk} 108 V 460`,branchColor);
+      const lastRowY = narrow[mobileRows[mobileRows.length-1][0]][1];
+      path(`M ${trunk} 108 V ${lastRowY-28}`,branchColor);
       mobileRows.forEach(([left,right]) => {
         const rowY = coordinates[left][1];
         for (const id of [left,right]) {
@@ -165,7 +168,7 @@
     readout.textContent = Math.round(scale*100)+"%";
   }
   function fit() {
-    const w = compact ? 380 : 892, h = compact ? 530 : 455;
+    const w = compact ? 380 : 892, h = compact ? 534 : 504;
     const pad = compact ? 6 : 18;
     const bottom = compact ? 48 : 44;
     scale = Math.max(.25, Math.min((viewport.clientWidth-2*pad)/w,(viewport.clientHeight-bottom-pad)/h,1.45));
@@ -186,7 +189,7 @@
   function focusMember(id) {
     if (!chips.has(id)) return;
     const [cx,cy] = (compact ? narrow : wide)[id];
-    const marginX = Math.min(viewport.clientWidth/2, 68*scale+10);
+    const marginX = Math.min(viewport.clientWidth/2, chips.get(id).offsetWidth*scale/2+10);
     const marginY = Math.min((viewport.clientHeight-44)/2, (id===founder ? 72 : 32)*scale+12);
     const px = cx*scale+x, py = cy*scale+y;
     const dx = Math.max(marginX,Math.min(px,viewport.clientWidth-marginX))-px;

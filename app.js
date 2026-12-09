@@ -7,17 +7,24 @@ const entries = [
   ["mouse","奶鼠","家族成员","两只大圆耳朵，身后拖着细尾巴。奶鼠贪吃，和奶粉是一对欢喜冤家。"],
   ["bean","奶豆","家族成员","小小的一颗，圆身体下露出两只脚。"],
   ["dog","奶狗","家族成员","黑耳朵垂在两边，总是咧嘴笑。乐观的奶狗爱去找奶屎。"],
-  ["pink","奶粉","家族成员","粉色的身体，站姿和奶蛙很像。原图把奶粉和奶鼠称作欢喜冤家。"],
+  ["pink","奶粉","家族成员","粉色的身体，双手叉腰。原图把奶粉和奶鼠称作欢喜冤家。"],
   ["hen","奶鸡","家族成员","红鸡冠，扇形尾羽。图里关于奶鸡的记载很直接：它可以生出奶蛋。"],
   ["cat","奶猫","家族成员","两只尖耳朵，安安静静地蹲着。原图形容奶猫冷门又可爱。"],
   ["poo","奶屎","家族成员","金黄色的身体一圈圈盘起，顶端有个小尖。喜欢它的人虽少，却很喜欢它。"],
   ["soy","豆奶","家族成员","黑色短发，人形。原图称豆奶为“混血品种”，双亲没有注明。"],
   ["rabbit","奶兔","家族成员","两只长耳朵高高竖起。参考图在这里截断，留下了奶兔的名字和形象。"],
-  ["fish","奶鱼","家族成员","身体斜向上翘，尾鳍朝左下方伸出。参考图在这里截断，留下了奶鱼的名字和形象。"]
+  ["fish","奶鱼","家族成员","身体斜向上翘，尾鳍朝左下方伸出。参考图在这里截断，留下了奶鱼的名字和形象。"],
+  ["sigma","西格玛奶娃","家族成员","也叫奶格玛。它托着下巴，圆脸下是一对格外宽厚的肩膀。"],
+  ["bottle","奶瓶","家族成员","上窄下宽的黄色身体，肚皮是奶白色。奶史_ 的《选择奶瓶还是奶蛙？》封面里，它站在奶蛙左边。"]
 ];
 window.members = entries.map(([id,name,kind,description]) => ({
   id,name,kind,description,portrait:"assets/portraits/" + id + ".jpg"
 }));
+const sources = {
+  sigma:"https://milkyfrog.com/",
+  pink:"https://milkyfrog.com/",
+  bottle:"https://www.bilibili.com/video/BV17vYT6MEdQ/"
+};
 const relationships = {
   egg:["hen","由奶鸡生出"],hen:["egg","可以生出奶蛋"],
   mouse:["pink","与奶粉是欢喜冤家"],pink:["mouse","与奶鼠是欢喜冤家"],
@@ -36,6 +43,7 @@ document.querySelectorAll("[data-icon]").forEach(el => {
   el.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + icons[el.dataset.icon] + '</svg>';
 });
 const $ = id => document.getElementById(id);
+$("member-count").textContent = members.length + " 位成员";
 let selected = 0;
 window.selectMember = function(id) {
   const index = members.findIndex(member => member.id === id);
@@ -49,6 +57,9 @@ window.selectMember = function(id) {
   $("kind").textContent = member.kind;
   $("description").textContent = member.description;
   $("counter").textContent = String(index + 1).padStart(2,"0") + " / " + members.length;
+  const source = sources[id];
+  $("source").hidden = !source;
+  if (source) $("source").href = source;
   const related = relationships[id];
   $("relation-block").hidden = !related;
   if (related) $("relation").textContent = related[1];
@@ -66,7 +77,7 @@ window.selectMember("founder");
 const search = $("search"), results = $("results");
 function closeResults() { results.hidden = true; }
 function renderResults() {
-  const matches = members.filter(member => member.name.includes(search.value.trim()));
+  const matches = members.filter(member => (member.name + (member.id === "sigma" ? " 奶格玛 西格玛奶蛙" : "")).includes(search.value.trim()));
   results.replaceChildren();
   for (const member of matches) {
     const item = document.createElement("button");
