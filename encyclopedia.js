@@ -121,6 +121,7 @@ function renderMember(m) {
     ["族谱身份",m.kind],["族谱分类",escapeText(m.familyType)],["所属家族",'<a href="wiki.html#members">奶家族</a>'],
     ...(related ? [["关联成员",link(related[0])]] : []),
     ...(m.id === "sigma" ? [["别名","奶格玛"]] : []),
+    ...(m.id === "founder" ? [["历史",'<a href="?view=naiwa#history">奶娃的历史</a>']] : []),
     ["关系导图",'<a href="'+familyMapLink(m)+'">在图中定位</a>']
   ]);
   const provided = m.id==="founder";
@@ -158,17 +159,44 @@ function renderWorldEntry(entry) {
     section("related","参见",'<div class="see">'+otherEntries.map(worldLink).join("")+branchLink+'</div>')+
     sources([source+' · <a href="?view=gallery#plate-'+escapeText(entry.id)+'">在图像档案中查看</a>']);
 }
+function historySection() {
+  return section("history","奶娃的历史",`
+    <h3>2024 年秋：一张智能体头像的线索</h3>
+    <p>在今天的族谱里，奶蛙站在最上方，双手搭着肚子。往前追它在网上的来历，却要从另一个角色说起。深圳原创动画角色奶龙本来就有金黄色的身体。《读特》报道，有网友尝试用 AI 为奶龙生成智能体头像，生成的形象腹部突出、四肢细长。再看后来流传的奶蛙截图，最容易认出来的已经是那对凸起的绿眼睛，以及搭在浅色肚皮上的深色小手。${cite(3)}${cite(4)}</p>
+    <p>关于它究竟是哪一天出现的，留下来的线索各有分量。网友后来找到了星野平台上一个带有较完整头像的智能体页面，页面标注的创建日期是 2024 年 10 月 2 日。这个日期可以用来追查头像的来历。图片第一次上传的时间、最先把它叫作“奶蛙”的人，目前仍待考。${cite(4)}${cite(5)}</p>
+    <h3>2025 年初至 2026 年初：奶蛙怎样笑了起来</h3>
+    <p>据 Naiwa Hub 整理的传播记录，2025 年初已有配手机闹铃音乐的变形短片。同一张脸随着音乐换姿势、换造型。到 2026 年初，捧腹大笑的循环动图传开了。看静止的扶肚像，它只是安静地站着；等它弯腰、张嘴，肩膀和肚子一齐抖起来，同一双手就像是在努力按住笑意。聊天的人只要发出这一小段动作，对方就能读出一句“笑死我了”。${cite(4)}</p>
+    <p>《奶蛙学·必修第一册》把这种差别画得很清楚。书页 99 的图 002 和图 003 并排摆着，两幅里双手都在腹前，前一幅睁眼直立，后一幅已经笑弯了腰。书页 32 又拿托腮图做例子：接在难题后面，像是在想答案；接在朋友说还要几分钟之后，又像是坐着等人。同一个角色由此能替发图的人说出好几种心情。${cite(6)}</p>
+    <h3>2026 年夏：网友回头寻找原图</h3>
+    <p>大笑动图已经有人认得时，最初的出处反而成了问题。7 月 30 日，看仙碎发布起源考据，把散落的截图和早期短片放回时间线上。8 月 8 日，優纱yusa 发布后续视频，星野智能体页面和它的日期成为讨论焦点。两次追查留下了两种可对照的材料：转发的图能看出大家熟悉的是哪个版本，保有头像和日期的页面则给出了更早的查找线索。${cite(4)}${cite(5)}${cite(7)}</p>
+    <h3>2026 年 8 至 9 月：一只奶蛙有了同伴</h3>
+    <p>同一时期，创作者已经开始问观众“选谁”。奶史_ 的《选择你的奶伴》让奶蛙与豆奶等角色并列出场，观众可以单独记住一个名字，再比较它们的长相。到了 9 月，铃溪AIGC 的《奶蛙：一百分的家》把角色放进有情节的短片里。一个捧腹动作可以在几秒内重复，一部短片却能让观众跟着同一角色看完一件事。${cite(8)}${cite(9)}</p>
+    <p>本站收藏的《奶家族谱》记录了家族的另一面。图上除了写谁长什么样，还特意记下奶鼠与奶粉是一对欢喜冤家，奶狗爱找奶屎，奶鸡可以生出奶蛋。正是这些短短的关系说明，让读者能从一个名字顺着线找到另一个。原图未署日期，因此这里保留它对角色关系的记载，编年仍以有发布日期的作品为据。${cite(1)}</p>
+    <h3>2026 年秋冬：从屏幕走进校园，再走进图鉴</h3>
+    <p>11 月 12 日，《读特》报道了海外高校学生传递奶蛙立牌的活动。有人在校园里遇见它、拍下它，有人在网上追问这个黄色角色是谁，“奶家人”便在评论里解释。报道也记录了另一种玩法：创作者把奶蛙画进《蒙娜丽莎》《创造亚当》等名作，再把作品布置进线上展馆。前者把聊天里的形象搬到身边，后者让观众在熟悉的画面里重新认出它。${cite(3)}</p>
+    <p>12 月 9 日，本站把收来的族谱、教材笔记和来图整理进可搜索的导图。<a href="?entry=art-styles">十六种艺术风格</a>保留了一张图比较不同画法的趣味；<a href="#expressions">表情与姿态</a>则把红脸皱眉、低头握拳和 mj奶娃放在一起，让读者比较同一形象的变化。当天上线的<a href="village.html">奶家村</a>还把“奶家人”写上村民证，读者可以用自己的昵称领取一张。${cite(10)}</p>`);
+}
 function renderTopic() {
   return infobox("奶娃专题","assets/plates/01.jpg","奶蛙 · 侧身扶肚",[
     ["族谱",'<a href="wiki.html#members">家族名录</a>'],
     ["图像",'<a href="?view=gallery">图像档案</a>'],
     ["阅读",'<a href="wiki.html#textbook">《奶蛙学》笔记</a>']
   ])+'<div class="lead"><p>奶娃是本站围绕的主题。从《奶家族谱》里'+link("founder")+'扶着肚子的侧身像，到生活场景、物件和表情，爱好者可以在这里对照图像与名字，查看各自的记载。</p></div>'+
+    historySection()+
     section("family","从族谱认角色",'<p>原图称'+link("founder")+'为开创者。其他成员也可以从轮廓辨认。'+link("mouse")+'有圆耳和尾巴，'+link("hen")+'有鸡冠和尾羽，'+link("bean")+'像一颗长着两只小脚的黄豆。'+cite(1)+'</p><a href="wiki.html#members">浏览家族名录（'+window.familyEntries.length+' 项）</a>')+
     poseSection()+
     section("illustrations","从图版看变化",'<div class="plates selected">'+[plates[0],plates[7],plates[9]].map(plateFigure).join("")+'</div><a class="more" href="?view=gallery">浏览图像档案</a>')+
     section("branches","按主题继续阅读",'<div class="branch-catalog">'+branchCatalog()+'</div>')+
-    sources([posterSource,gallerySource]);
+    sources([posterSource, gallerySource,
+      '<a href="https://finance.sina.cn/2026-11-12/detail-iniynppc3872413.d.html">《读特》：从“奶龙”到“奶蛙”</a>，2026 年 11 月 12 日，21世纪经济报道转载。',
+      '<a href="https://naiwahub.com/zh/about">Naiwa Hub：奶蛙的故事</a>，据早期截图、短片和考据视频整理的时间线。',
+      '<a href="https://www.bilibili.com/video/BV1h4uG61EcT/">優纱yusa 的奶蛙溯源视频</a>，2026 年 8 月 8 日。',
+      "《"+window.textbook.title+"》第三章第三节，书页 32（PDF 第 40 页），形态图谱第 1 页，书页 99（PDF 第 107 页）。",
+      '<a href="https://www.bilibili.com/video/BV1er3x68EZT/">看仙碎的奶蛙起源考据</a>，2026 年 7 月 30 日。',
+      '<a href="https://www.bilibili.com/video/BV1t4uh6tENG/">奶史_：《选择你的奶伴》</a>，2026 年 8 月 7 日。',
+      '<a href="https://www.bilibili.com/video/BV1U7bN6TEMc/">铃溪AIGC：《奶蛙：一百分的家》</a>，2026 年 9 月 7 日。',
+      '<a href="https://github.com/Nicolat777/nai-family/commits/c110266aef8ee97b2e330fdc49db28814b1f9359/">本站版本记录</a>，截至 2026 年 12 月 9 日的图鉴和奶家村更新。'
+    ]);
 }
 function worldFigure(entry, detailed = false) {
   const texts = detailed ? [entry.caption, entry.description, ...entry.details] : [entry.caption];
