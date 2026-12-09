@@ -1,8 +1,10 @@
 # 奶家族百科与族谱
 
-[阅读奶家族百科](https://nicolat777.github.io/nai-family/) · [浏览图像档案](https://nicolat777.github.io/nai-family/?view=gallery) · [打开互动关系导图](https://nicolat777.github.io/nai-family/map.html)
+[打开家族关系图](https://nicolat777.github.io/nai-family/) · [阅读奶家族百科](https://nicolat777.github.io/nai-family/wiki.html) · [查看教材笔记](https://nicolat777.github.io/nai-family/wiki.html#textbook) · [浏览图像档案](https://nicolat777.github.io/nai-family/wiki.html?view=gallery)
 
 百科收录 15 个成员词条，分别介绍形象、族谱记载及相关成员。图像档案将来图按姿态、生活场景和装扮编排，每幅附有图注并支持放大。
+
+首页可按名字或别名搜索，点选头像就能阅读该成员的词条。百科总览与奶蛙词条引用了《奶蛙学·必修第一册》，每段笔记都列有书页和对应的 PDF 页码。
 
 奶蛙是奶家的开创者。导图收录了 15 位成员，其中 13 位来自下方的族谱参考图，从总在笑的奶狗，到长着两只大圆耳朵的奶鼠。想认脸可以看[族谱原图](#族谱原图)，想查名字可以翻[成员名册](#成员名册)。
 

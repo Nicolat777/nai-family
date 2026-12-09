@@ -137,3 +137,5 @@ dialog p {padding:10px 16px;max-width:68ch;font-size:14px}
   .plate strong {font-size:16px}
   .plate p {font-size:13px}
 }
+
+.book-ref {color:var(--subtle);font-size:.85em}
