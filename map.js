@@ -9,15 +9,18 @@
     { from: "dog", to: "poo", label: "爱找", color: "#6e642e", fill: "#f2efce", directed: true }
   ];
   const wide = {
-    founder:[446,250], hen:[265,53], egg:[70,53], little:[176,150], bean:[176,346],
-    mouse:[265,449], pink:[70,449], dog:[627,53], poo:[822,53], cat:[711,133],
-    soy:[760,211], rabbit:[760,289], fish:[711,367], sigma:[132,250], bottle:[628,449]
+    founder: [500, 306],
+    hen: [313, 50], egg: [72, 50], little: [190, 178], sigma: [126, 306],
+    bean: [190, 434], mouse: [313, 562], pink: [72, 562],
+    dog: [687, 50], poo: [928, 50], cat: [804, 152], soy: [850, 254],
+    rabbit: [850, 358], fish: [804, 460], bottle: [700, 562]
   };
-  const narrow = { founder:[190,60] };
+  const narrow = { founder: [196, 66] };
   const mobileRows = [["hen","egg"],["dog","poo"],["mouse","pink"],["little","bean"],["cat","soy"],["rabbit","fish"],["sigma","bottle"]];
-  mobileRows.forEach(([a,b],i) => {
-    narrow[a] = [a === "sigma" ? 97 : 79,148 + i*59];
-    narrow[b] = [301,148 + i*59];
+  mobileRows.forEach(([left, right], row) => {
+    const y = 178 + row * 85;
+    narrow[left] = [left === "sigma" ? 92 : 68, y];
+    narrow[right] = [324, y];
   });
 
   const style = document.createElement("style");
@@ -137,14 +140,16 @@
     }
     const branchColor = "#cdb581";
     if (compact) {
-      const trunk = 190;
+      const [trunk, top] = narrow.founder;
       const lastRowY = narrow[mobileRows[mobileRows.length-1][0]][1];
-      path(`M ${trunk} 108 V ${lastRowY-28}`,branchColor);
+      path(`M ${trunk} ${top} V ${lastRowY-40}`,branchColor);
       mobileRows.forEach(([left,right]) => {
         const rowY = coordinates[left][1];
         for (const id of [left,right]) {
           const dx = coordinates[id][0];
-          path(`M ${trunk} ${rowY-28} Q ${trunk} ${rowY} ${dx} ${rowY}`,branchColor);
+          const direction = Math.sign(dx - trunk);
+          const end = dx - direction * (chips.get(id).offsetWidth / 2 - 2);
+          path(`M ${trunk} ${rowY-40} C ${trunk} ${rowY-15}, ${end-direction*26} ${rowY}, ${end} ${rowY}`,branchColor);
         }
       });
     } else {
@@ -153,10 +158,12 @@
       for (const [id,[cx,cy]] of Object.entries(coordinates)) {
         if (id === founder || ends.has(id)) continue;
         const sign = Math.sign(cx-rootX);
-        const start = rootX + sign*54, end = cx - sign*54;
-        // The branches share a short horizontal stem before curving out to the portraits.
-        const bend = Math.min(63, Math.abs(end-start)*.5);
-        path(`M ${start} ${rootY} C ${start+sign*bend} ${rootY}, ${end-sign*bend} ${cy}, ${end} ${cy}`,branchColor);
+        const start = rootX + sign * 51;
+        const end = cx - sign * (chips.get(id).offsetWidth / 2 - 2);
+        // Distribute the roots along the founder card so adjacent branches fan apart.
+        const startY = rootY + (cy - rootY) * 0.19;
+        const bend = Math.abs(end - start) * 0.48;
+        path(`M ${start} ${startY} C ${start+sign*bend} ${startY}, ${end-sign*bend} ${cy}, ${end} ${cy}`,branchColor);
       }
     }
     couples.forEach((link,i) => drawRelationship(link,coordinates,i));
@@ -168,7 +175,7 @@
     readout.textContent = Math.round(scale*100)+"%";
   }
   function fit() {
-    const w = compact ? 380 : 892, h = compact ? 534 : 504;
+    const w = compact ? 392 : 1000, h = compact ? 728 : 612;
     const pad = compact ? 6 : 18;
     const bottom = compact ? 48 : 44;
     scale = Math.max(.25, Math.min((viewport.clientWidth-2*pad)/w,(viewport.clientHeight-bottom-pad)/h,1.45));
