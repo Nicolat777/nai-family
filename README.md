@@ -35,7 +35,7 @@ flowchart LR
 | **西格玛奶娃** | 托腮，肩膀和手臂肌肉发达 | 在奶氏家族图鉴中名为“奶格玛”。 |
 | **奶瓶** | 上窄下宽，肚皮奶白 | 和奶蛙一同出现在奶史_ 的视频封面上。 |
 
-奶蛙使用[《奶蛙侧身双手扶肚站立》](https://naiwahub.com/zh/memes/ghn-nailongnaiwa-40dd4acd59d0)的全身原图。多数头像取自 [Milky Frog 奶氏家族图鉴](https://milkyfrog.com/)。奶豆和豆奶使用 Naiwa Hub 的[奶豆](https://naiwahub.com/zh/assets?character=bean)与[豆奶](https://naiwahub.com/zh/assets?character=soy)正面渲染图。奶兔取自[《奶兔竖起长耳站立》](https://naiwahub.com/zh/memes/dot-naiwa-1138)。
+奶蛙使用[《奶蛙侧身双手扶肚站立》](https://naiwahub.com/zh/memes/ghn-nailongnaiwa-40dd4acd59d0)的全身原图。多数头像取自 [Milky Frog 奶氏家族图鉴](https://milkyfrog.com/)。奶豆选用图鉴中 No.06 的正面头像。豆奶使用 Naiwa Hub 的[豆奶正面渲染图](https://naiwahub.com/zh/assets?character=soy)。奶兔取自[《奶兔竖起长耳站立》](https://naiwahub.com/zh/memes/dot-naiwa-1138)。
 
 奶瓶头像取自奶史_ 的[《选择奶瓶还是奶蛙？》视频封面](https://www.bilibili.com/video/BV17vYT6MEdQ/)，画面左边是奶瓶，右边是奶蛙。
 

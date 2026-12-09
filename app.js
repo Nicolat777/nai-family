@@ -19,7 +19,6 @@ const entries = [
 ];
 const sourcePages = {
   founder: "https://naiwahub.com/zh/memes/ghn-nailongnaiwa-40dd4acd59d0",
-  bean: "https://naiwahub.com/zh/assets?character=bean",
   soy: "https://naiwahub.com/zh/assets?character=soy",
   rabbit: "https://naiwahub.com/zh/memes/dot-naiwa-1138",
   bottle: "https://www.bilibili.com/video/BV17vYT6MEdQ/"
