@@ -6,15 +6,21 @@
   const matches = document.getElementById("matches");
   const aliases = {founder:["奶娃"],little:["小奶娃"],sigma:["奶格玛","西格玛奶蛙"]};
   const branches = [{id:"family",name:"家族成员"}, ...window.worldBranches];
+  const branchNames = new Map(branches.map(branch => [branch.id,branch.name]));
   const catalog = [
     {name:"奶娃", aliases:["认识奶娃","奶娃专题"], kind:"专题", href:"wiki.html?view=naiwa", portrait:"assets/portraits/founder.jpg"},
+    {name:"表情与姿态", aliases:["奶娃表情","奶娃姿态"], kind:"奶娃图版", href:"wiki.html?view=naiwa#expressions", portrait:window.naiwaPoses[0].portrait},
+    ...window.naiwaPoses.map(pose => ({
+      ...pose, kind:"奶娃图版", href:"wiki.html?view=naiwa#pose-"+pose.id
+    })),
     ...branches.map(branch => ({
       name:branch.name, aliases:[], kind:"导图分支", href:"index.html?branch="+branch.id+"#map-area",
       portrait:window.worldEntries.find(entry => entry.branch === branch.id)?.portrait || "assets/portraits/founder.jpg"
     })),
     ...window.familyEntries.map(entry => ({
       ...entry, aliases:entry.aliases || aliases[entry.id] || [],
-      kind:entry.familyType, keywords:[...(entry.keywords || []),"家族成员",entry.familyType],
+      kind:branchNames.get(entry.branch) || entry.familyType,
+      keywords:[...(entry.keywords || []),"家族成员",entry.familyType,branchNames.get(entry.branch) || "家族角色"],
       href:"wiki.html?entry="+entry.id
     }))
   ];
@@ -26,7 +32,7 @@
     if (item.aliases.some(name => name.includes(query))) return 3;
     const spelling = query.replaceAll("奶娃","奶蛙");
     if (spelling !== query && [item.name,...item.aliases].some(name => name.includes(spelling))) return 4;
-    if (item.keywords?.some(word => word.includes(query))) return 5;
+    if (item.keywords?.some(word => word.includes(query) || word.includes(spelling))) return 5;
     return -1;
   }
 

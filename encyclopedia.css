@@ -73,7 +73,7 @@ sup a {color:#765724}
 .chapter h2 {display:flow-root;font:650 clamp(23px,2vw,29px)/1.45 var(--serif);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:12px}
 .relations,.sources {padding-left:1.6em}
 .relations li,.sources li {margin:3px 0}
-#members,#illustrations,#sources,.see {clear:both}
+#members,#expressions,#illustrations,#sources,.see {clear:both}
 .member-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:1px;border:1px solid var(--line);background:var(--line)}
 .member-list a {min-height:60px;display:flex;align-items:center;gap:8px;padding:6px 12px;background:#fffdf8}
 .member-list a:hover {background:#f7f0dc}
@@ -182,13 +182,11 @@ dialog p {padding:10px 16px;max-width:68ch;font-size:14px}
   font-size:12px;
   line-height:1.4;
 }
-.classified-link {
-  display:inline-flex;
-  align-items:baseline;
-  gap:5px;
-}
-.classified-link small {
-  color:var(--subtle);
-  white-space:nowrap;
-  font-size:12px;
+.pose-studies figcaption p + p {margin-top:.6em}
+@media(max-width:540px) {
+  .pose-studies {grid-template-columns:1fr;gap:16px}
+  .pose-studies .plate {padding:8px}
+  .pose-studies img {height:clamp(180px,54vw,250px)}
+  .pose-studies figcaption {padding:8px}
+  .pose-studies figcaption p {font-size:14px}
 }

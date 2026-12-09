@@ -18,7 +18,12 @@
   }]]);
   for (const item of window.worldBranches || []) branches.set(item.id,item);
   const guide = window.worldEntries || [];
-  const family = window.familyEntries || [...window.members,...guide];
+  const family = window.familyEntries || [...window.members,...guide.filter(item=>item.branch!=="expressions")];
+  const poseIds = new Set(guide.filter(item=>item.branch==="expressions").map(item=>item.id));
+  const poseArticle = "wiki.html?view=naiwa#expressions";
+  function expandedMap() {
+    return currentBranch === "family" || currentBranch === "new-members";
+  }
   const wrap = viewport.closest(".canvas-wrap");
   const branchForEntry = new Map([
     ...family.map(m=>[m.id,"family"]),
@@ -65,6 +70,8 @@
     #viewport.map-overview .map-chip:not(.map-chief) strong{grid-column:2;grid-row:1;padding:1px 2px;font:560 15px/1.26 system-ui,-apple-system,"PingFang SC",sans-serif;white-space:normal;word-break:break-word;text-wrap:balance}
     #viewport.map-overview .map-chip:not(.map-chief) .family-type{grid-column:2;grid-row:2;justify-self:start;margin:1px 0 0 2px}
     .map-chip .family-type{color:#665d46;background:#f2eddc;padding:1px 5px;border-radius:5px;font:500 12px/1.3 system-ui,sans-serif;white-space:nowrap}
+    .map-figure-link{position:absolute;transform:translateY(-50%);display:inline-flex;align-items:center;min-height:44px;color:#705027;font:550 13px/1.3 system-ui,-apple-system,"PingFang SC",sans-serif;text-underline-offset:4px;white-space:nowrap}
+    .map-figure-link:hover,.map-figure-link:focus-visible{color:#4b3112}
     .map-group-title{position:absolute;transform:translate(-50%,-50%);padding:4px 11px;border:1px solid #e4d6ae;background:#fff8e6;border-radius:18px;color:#715624;font:650 15px/1.2 system-ui,-apple-system,"PingFang SC",sans-serif;white-space:nowrap}
     #viewport.map-overview .map-chief{--face:67px;gap:3px}
     #viewport.map-overview .map-chief strong{font-size:19px}
@@ -120,7 +127,7 @@
     const name = document.createElement("strong");
     name.textContent = member.name;
     link.append(face,name);
-    if (member.branch === "creatures" && member.familyType) {
+    if (member.branch === "new-members" && member.familyType) {
       const kind = document.createElement("small");
       kind.className = "family-type";
       kind.textContent = member.familyType;
@@ -132,14 +139,30 @@
       role.textContent = currentBranch === "family" ? "开创者" : "主题索引";
       link.append(role);
     }
-    link.addEventListener("click", event => {
-      if (event.detail && performance.now() < dismissClicksUntil) event.preventDefault();
-    });
+    link.addEventListener("click", suppressDragClick);
     link.addEventListener("focus", () => {
       if (link.matches(":focus-visible")) focusMember(member.id);
     });
     chips.set(member.id,link);
     world.append(link);
+  }
+
+  function suppressDragClick(event) {
+    if (event.detail && performance.now() < dismissClicksUntil) event.preventDefault();
+  }
+
+  function addPoseLink(rootX, rootY) {
+    const link=document.createElement("a");
+    link.className="map-figure-link";
+    link.href=poseArticle;
+    link.textContent="表情与姿态";
+    link.setAttribute("aria-label","查看奶娃的表情与姿态附图");
+    link.draggable=false;
+    link.addEventListener("click",suppressDragClick);
+    link.style.left=rootX+54+"px";
+    link.style.top=rootY+"px";
+    world.append(link);
+    path(`M ${rootX+39} ${rootY} h 11`,branchColor,1.2);
   }
 
   function path(d, color, width) {
@@ -165,59 +188,51 @@
   }
 
   function layoutOverview() {
-    const width=boardWidth, stacked=width<830, singleBand=width>=1080;
-    const middle=width/2;
-    positions={founder:[middle,43]};
-    const classic={id:"classic",name:"经典成员",rows:familyRows};
-    const guides=[...branches.values()].filter(b=>b.id!=="family").map(branch=>({
-      id:branch.id,name:branch.name,rows:groupedRows(guide.filter(e=>e.branch===branch.id))
-    }));
-    const allGroups=[classic,...guides];
-    const bands=stacked ? allGroups.map(g=>[g]) : singleBand ? [allGroups] : [[classic,guides[0]],guides.slice(1)];
-    const groups=[];
-    let top=singleBand ? 144 : 154;
-    for (const band of bands) {
-      const gutter=stacked ? 0 : singleBand ? 12 : 30;
-      const available=width-(band.length-1)*gutter;
-      let lastRow=top, start=0;
-      band.forEach((group,i)=>{
-        if (!group) return;
-        const area=singleBand ? available*[.31,.19,.16,.16,.18][i] : available/band.length;
-        const hub=start+area/2;
-        const spacing=stacked ? 71 : 59;
-        const label=document.createElement("span");
-        label.className="map-group-title";
-        label.setAttribute("role","heading"); label.setAttribute("aria-level","3");
-        label.textContent=group.name; label.style.left=hub+"px"; label.style.top=top+"px";
-        world.append(label);
-        const singleColumn=singleBand && group.id!=="classic";
-        const layoutRows=singleColumn ? group.rows.flat().map(id=>[id]) : group.rows;
-        const slots=layoutRows.map((row,index)=>{
-          const rowY=top+55+index*spacing;
-          lastRow=Math.max(lastRow,rowY);
-          row.forEach((id,col)=>{
-            if (!chips.has(id)) return;
-            const cx=singleColumn ? hub+8 : row.length===1 ? hub : start+area*(col===0 ? .245 : .755);
-            positions[id]=[cx,rowY];
-            chips.get(id).style.setProperty("--chip-limit",Math.floor(singleColumn ? area-28 : area*.46)+"px");
-          });
-          return {ids:row.filter(id=>chips.has(id)),y:rowY};
-        });
-        groups.push({x:hub,y:top,rows:slots,rail:singleColumn?start+3:null});
-        start+=area+gutter;
-      });
-      top=lastRow+(stacked?98:84);
-    }
-    const last=groups.at(-1);
-    boardHeight=Math.max(...Object.values(positions).map(p=>p[1]))+54;
-    const spineX=stacked?4:middle;
-    const spineStart=125;
-    if (stacked) {
-      path(`M ${middle} ${spineStart} C ${middle} ${spineStart+14}, ${spineX} ${spineStart-4}, ${spineX} ${spineStart+20} V ${last.y}`,branchColor,1.4);
-    } else {
-      path(`M ${middle} ${spineStart} V ${last.y-23}`,branchColor,1.4);
-    }
+    const width=boardWidth, stacked=width<820, middle=width/2;
+    positions={founder:[middle,44]};
+    const groups=[{id:"classic",name:"经典成员",rows:familyRows}, ...[...branches.values()]
+      .filter(branch=>branch.id!=="family")
+      .map(branch=>({id:branch.id,name:branch.name,rows:groupedRows(guide.filter(e=>e.branch===branch.id))}))];
+    addPoseLink(middle,44);
+    const gutter=18;
+    const lanes=group=>group.rows.length>1 ? 2 : 1;
+    const totalLanes=groups.reduce((sum,group)=>sum+lanes(group),0);
+    const laneWidth=(width-(groups.length-1)*gutter)/totalLanes;
+    let top=153, start=0;
+    const drawn=[];
     for (const group of groups) {
+      const singleColumn=!stacked && lanes(group)===1;
+      const area=stacked ? width : laneWidth*lanes(group);
+      const hub=start+area/2;
+      const label=document.createElement("span");
+      label.className="map-group-title";
+      label.setAttribute("role","heading");
+      label.setAttribute("aria-level","3");
+      label.textContent=group.name;
+      label.style.left=hub+"px"; label.style.top=top+"px";
+      world.append(label);
+      const rows=singleColumn ? group.rows.flat().map(id=>[id]) : group.rows;
+      const slots=rows.map((row,index)=>{
+        const rowY=top+54+index*(stacked ? 69 : 61);
+        row.forEach((id,col)=>{
+          const cx=singleColumn ? hub+6 : row.length===1 ? hub : start+area*(col===0 ? .245 : .755);
+          positions[id]=[cx,rowY];
+          chips.get(id).style.setProperty("--chip-limit",Math.floor(singleColumn ? area-26 : area*.46)+"px");
+        });
+        return {ids:row,y:rowY};
+      });
+      drawn.push({x:hub,y:top,rows:slots,rail:singleColumn?start+4:null});
+      if (stacked) top=(slots.at(-1)?.y || top)+84;
+      else start+=area+gutter;
+    }
+    boardHeight=Math.max(...Object.values(positions).map(p=>p[1]))+64;
+    const spineX=stacked?3:middle, spineStart=123;
+    if (stacked) {
+      path(`M ${middle} ${spineStart} C ${middle} ${spineStart+15}, ${spineX} ${spineStart-5}, ${spineX} ${spineStart+20} V ${drawn.at(-1).y}`,branchColor,1.4);
+    } else {
+      path(`M ${middle} ${spineStart} V ${drawn[0].y-23}`,branchColor,1.4);
+    }
+    for (const group of drawn) {
       const end=group.x, gy=group.y;
       if (stacked) path(`M ${spineX} ${gy} H ${end}`,branchColor,1.3);
       else path(`M ${middle} ${gy-23} C ${middle} ${gy-10}, ${end} ${gy-26}, ${end} ${gy}`,branchColor,1.4);
@@ -241,15 +256,47 @@
     }
     wrap.style.setProperty("--family-map-height",Math.ceil(boardHeight+24)+"px");
   }
+  function layoutNewMembers() {
+    const width=boardWidth, middle=width/2, narrow=width<650;
+    const rows=groupedRows(branchEntries);
+    const spacing=narrow ? 78 : 83;
+    const first=narrow ? 167 : 70;
+    const last=first+Math.max(0,rows.length-1)*spacing;
+    const rootY=narrow ? 45 : (first+last)/2;
+    positions={founder:[middle,rootY]};
+    // On small screens a vertical trunk leaves room on either side for readable two-line labels.
+    if (narrow && rows.length) path(`M ${middle} 125 V ${last-20}`,branchColor,1.4);
+    rows.forEach((row,index)=>{
+      const rowY=first+index*spacing;
+      row.forEach((id,col)=>{
+        const dir=col===0 ? -1 : 1;
+        const cx=middle+dir*width*(narrow ? .256 : .265);
+        const chip=chips.get(id);
+        chip.style.setProperty("--chip-limit",Math.floor(width*(narrow ? .46 : .36))+"px");
+        positions[id]=[cx,rowY];
+        const tip=cx-dir*(chip.offsetWidth/2+3);
+        if (narrow) {
+          path(`M ${middle} ${rowY-20} Q ${middle} ${rowY}, ${tip} ${rowY}`,branchColor,1.3);
+        } else {
+          const from=middle+dir*42, bend=middle+dir*width*.11;
+          path(`M ${from} ${rootY} C ${bend} ${rootY}, ${bend} ${rowY}, ${tip} ${rowY}`,branchColor,1.4);
+        }
+      });
+    });
+    boardHeight=last+72;
+    wrap.style.setProperty("--family-map-height",Math.ceil(boardHeight+24)+"px");
+  }
   function layout() {
     viewport.classList.toggle("map-narrow",compact);
     const isFamily = currentBranch === "family";
-    viewport.classList.toggle("map-topic",!isFamily);
-    viewport.classList.toggle("map-overview",isFamily);
-    world.querySelectorAll(".map-group-title").forEach(label=>label.remove());
+    viewport.classList.toggle("map-topic",!expandedMap());
+    viewport.classList.toggle("map-overview",expandedMap());
+    world.querySelectorAll(".map-group-title,.map-figure-link").forEach(label=>label.remove());
     lines.replaceChildren();
     if (isFamily) {
       layoutOverview();
+    } else if (currentBranch==="new-members") {
+      layoutNewMembers();
     } else {
       const count = branchEntries.length;
       positions = {founder:[boardWidth*(count === 1 ? .32 : .5),boardHeight*.47]};
@@ -271,7 +318,7 @@
     const tip=svg("marker",{id:"map-tip",viewBox:"0 0 8 8",refX:7,refY:4,markerWidth:5,markerHeight:5,orient:"auto"},defs);
     svg("path",{d:"M 0 0 L 8 4 L 0 8 Z",fill:tieColor},tip);
     const [cx,cy] = positions.founder;
-    if (!isFamily) {
+    if (!expandedMap()) {
       for (const [id,[ax,ay]] of Object.entries(positions)) {
         if (id===founder) continue;
         const vx=ax-cx, vy=ay-cy, distance=Math.hypot(vx,vy);
@@ -293,7 +340,7 @@
     readout.textContent=Math.round(scale*100)+"%";
   }
   function fit() {
-    if (currentBranch === "family") {
+    if (expandedMap()) {
       scale=1; x=(viewport.clientWidth-boardWidth)/2; y=8;
       aligned=true; render(); return;
     }
@@ -314,7 +361,7 @@
     render();
   }
   function focusMember(id) {
-    if (!chips.has(id) || (currentBranch==="family" && aligned)) return;
+    if (!chips.has(id) || (expandedMap() && aligned)) return;
     const [cx,cy] = positions[id];
     const marginX = Math.min(viewport.clientWidth/2, chips.get(id).offsetWidth*scale/2+10);
     const marginY = Math.min((viewport.clientHeight-44)/2, chips.get(id).offsetHeight*scale+4);
@@ -334,7 +381,7 @@
   document.getElementById("zoom-out").onclick = () => stepZoom(1/1.2);
   document.getElementById("fit").onclick = fit;
   viewport.addEventListener("wheel",e=>{
-    if (currentBranch === "family" && !e.ctrlKey && !e.metaKey) return;
+    if (expandedMap() && !e.ctrlKey && !e.metaKey) return;
     e.preventDefault();
     const bounds = viewport.getBoundingClientRect();
     const delta = e.deltaY*(e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? viewport.clientHeight : 1);
@@ -401,7 +448,7 @@
     const nextCompact = w < 650;
     const firstLayout = !prevWidth;
     const changeMode = nextCompact !== compact;
-    const overview = currentBranch === "family";
+    const overview = expandedMap();
     const nextWidth = overview ? Math.max(240,w-14) : nextCompact ? 362 : Math.max(840, Math.min(1850, w-28));
     const narrowHeight = Math.max(435, branchEntries.length*73);
     const nextHeight = overview ? boardHeight : nextCompact ? narrowHeight : Math.max(460, Math.min(820, h-52));
@@ -431,7 +478,7 @@
     branchEntries=guide.filter(item=>item.branch===currentBranch && item.id!==founder);
     world.replaceChildren(lines);
     chips.clear(); selected=null;
-    wrap.classList.toggle("map-overview",isFamily);
+    wrap.classList.toggle("map-overview",expandedMap());
     const members = isFamily ? family : [family.find(item=>item.id===founder),...branchEntries];
     members.forEach(addChip);
     viewport.setAttribute("aria-label",branch.name + "导图，可移动画布或点选条目");
@@ -464,8 +511,19 @@
     displayBranch(id);
   }
   function followLocation() {
-    const query=new URLSearchParams(location.search), memberId=query.get("member");
-    displayBranch(query.get("branch") || "family",memberId);
+    const url=new URL(location.href);
+    const memberId=url.searchParams.get("member");
+    let branch=url.searchParams.get("branch");
+    if (branch==="expressions" || poseIds.has(memberId)) {
+      location.replace(poseIds.has(memberId) ? "wiki.html?view=naiwa#pose-"+encodeURIComponent(memberId) : poseArticle);
+      return;
+    }
+    if (branch==="creatures" || branch==="objects") {
+      branch="new-members";
+      url.searchParams.set("branch",branch);
+      history.replaceState(null,"",url);
+    }
+    displayBranch(branch || "family",memberId);
   }
   if (branchNav) {
     for (const branch of branches.values()) {

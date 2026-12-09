@@ -2,7 +2,7 @@
 
 [逛奶神教](https://nicolat777.github.io/nai-family/) · [认识奶娃](https://nicolat777.github.io/nai-family/wiki.html?view=naiwa) · [查看教材笔记](https://nicolat777.github.io/nai-family/wiki.html#textbook) · [浏览图像档案](https://nicolat777.github.io/nai-family/wiki.html?view=gallery)
 
-奶神教是围绕奶娃形象整理的爱好者介绍站。[家族成员总图](https://nicolat777.github.io/nai-family/index.html?branch=family#map-area)收录全部 30 个条目，点头像即可阅读百科。奇异生物、食物与器物、表情与姿态和文化图录也可以单独浏览。没有标注名字的作品采用外观暂称。
+奶神教是围绕奶娃形象整理的爱好者介绍站。[家族成员总图](https://nicolat777.github.io/nai-family/index.html?branch=family#map-area)收录 27 个条目，点头像即可阅读百科。也可以单独浏览[新成员](https://nicolat777.github.io/nai-family/index.html?branch=new-members#map-area)和文化图录。红脸皱眉、低头握拳与画框里的大肚奶蛙收在[奶娃词条的「表情与姿态」](https://nicolat777.github.io/nai-family/wiki.html?view=naiwa#expressions)。
 
 首页可按名字或别名搜索，点选头像就能阅读该成员的词条。百科总览与奶蛙词条引用了《奶蛙学·必修第一册》，每段笔记都列有书页和对应的 PDF 页码。
 
@@ -45,10 +45,9 @@ flowchart LR
 
 | 主题 | 图鉴归类 | 条目 |
 | --- | --- | --- |
-| 奇异生物 | 生物 | 提柄小兽、托腮蛇形奶蛙、奶脚、奶灵 |
-| 奇异生物 | 造型分支 | 多手奶蛙、轮椅上的蛋形小蛙、长尾奶蛙 |
-| 食物与器物 | 食物造型、器物造型 | 奶蛙寿司、奶蛙蛋包饭、奶蛙咖啡杯 |
-| 表情与姿态 | 表情与姿态 | 红脸皱眉、低头握拳、画框里的大肚奶蛙 |
+| 新成员 | 生物 | 电锯奶豆、奶蛇、奶脚、奶灵 |
+| 新成员 | 造型分支 | 大脚奶娃、轮椅奶蛋、长尾奶蛙 |
+| 新成员 | 食物造型、器物造型 | 奶寿司、奶蛋包饭、奶蛙咖啡杯 |
 | 文化图录 | 文化图录 | 奶蛙王国国民身份证、奶蛙的十六种艺术风格 |
 
 ### 肖像来源
