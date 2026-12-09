@@ -100,11 +100,11 @@ i svg {
   padding: 0 2px;
 }
 
-.mast nav a {
+.mast nav a[aria-current] {
   color: var(--honey);
 }
 
-.mast nav a:after {
+.mast nav a[aria-current]:after {
   content: "";
   position: absolute;
   bottom: 0;
@@ -734,3 +734,6 @@ dialog[data-view="portrait"] img {
     min-width: 35px;
   }
 }
+
+#read-entry { margin-right: 12px; }
+@media(max-width: 520px) { .mast .brand {font-size:14px} .mast nav {gap:9px} .mast {gap:12px} }

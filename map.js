@@ -286,4 +286,6 @@
   window.NaiMap = {focus:focusMember,setSelected,fit};
   resize();
   new ResizeObserver(resize).observe(viewport);
+  const requested = new URLSearchParams(location.search).get("member");
+  if (chips.has(requested)) { window.selectMember(requested); focusMember(requested); }
 })();

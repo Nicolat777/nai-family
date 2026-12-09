@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fcfaf4">
+  <meta name="description" content="探索奶家族的成员，沿着导图查看角色肖像、档案和家族关系。">
+  <title>家族关系导图 · 奶家族族谱</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="members.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="map.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="brand"><img src="assets/mark.svg" alt="" width="36" height="36"><b>奶家族族谱</b></div>
+    <nav aria-label="主导航">
+      <a href="index.html">百科首页</a>
+      <a href="#map-area" aria-current="page">关系导图</a>
+      <button id="reference" type="button">参考原图</button>
+    </nav>
+    <a class="github" href="https://github.com/Nicolat777/nai-family" aria-label="GitHub 仓库"><i data-icon="github"></i><span>GitHub</span></a>
+  </header>
+  <main>
+    <div class="intro">
+      <div><h1>家族关系导图</h1><p>从奶蛙出发，点选成员，看看它们之间的关系。</p></div>
+      <div class="search"><i data-icon="search"></i><input id="search" type="search" placeholder="查找家族成员…" aria-label="查找家族成员" autocomplete="off" aria-controls="results"><kbd aria-hidden="true">/</kbd><div id="results" hidden></div></div>
+    </div>
+    <div class="workspace">
+      <section class="board" id="map-area" aria-label="互动族谱">
+        <div class="board-heading"><h2><i data-icon="network"></i>族谱画布</h2><span id="member-count"></span><a class="mobile-profile" id="mobile-profile" href="#profile-card">奶蛙档案</a></div>
+        <div class="canvas-wrap">
+          <div id="viewport" aria-label="族谱关系图，可拖动平移、缩放"></div>
+          <div class="legend"><span>家族成员</span><span>已知关系</span></div>
+          <div class="tools" role="group" aria-label="画布控制">
+            <button id="zoom-out" type="button" aria-label="缩小" title="缩小"><i data-icon="minus"></i></button>
+            <output id="zoom-readout">100%</output>
+            <button id="zoom-in" type="button" aria-label="放大" title="放大"><i data-icon="plus"></i></button>
+            <span></span><button id="fit" type="button" aria-label="显示全图" title="显示全图"><i data-icon="fit"></i></button>
+          </div>
+        </div>
+      </section>
+      <aside class="profile" id="profile-card" aria-label="所选成员档案">
+        <div class="profile-heading"><h2><i data-icon="profile"></i>成员档案</h2><span id="counter"></span></div>
+        <div id="profile-content" aria-live="polite">
+          <button class="portrait-stage" id="enlarge" type="button" title="查看角色大图"><span class="orbit"></span><img id="portrait" alt=""><span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✧</span><i class="enlarge-icon" data-icon="fit" aria-hidden="true"></i></button>
+          <div class="identity"><h3 id="member-name">奶蛙</h3><span id="kind"></span></div>
+          <p id="description"></p>
+          <a class="source" id="read-entry" href="index.html?entry=founder">阅读全文</a>
+          <a class="source" id="source" target="_blank" rel="noopener" hidden>查看图像出处</a>
+          <section id="relation-block" hidden><h4>关联成员</h4><button id="relation" type="button"></button></section>
+        </div>
+        <div class="stepper"><button id="prev" type="button"><i data-icon="left"></i>上一位</button><button id="next" type="button">下一位<i data-icon="right"></i></button></div>
+      </aside>
+    </div>
+  </main>
+  <dialog id="reference-dialog" aria-labelledby="image-title"><header><h2 id="image-title">族谱原图</h2><button id="close" type="button" aria-label="关闭大图"><i data-icon="close"></i></button></header><img id="full-image" alt=""></dialog>
+</body>
+</html>
