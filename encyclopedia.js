@@ -110,6 +110,7 @@ function renderHome() {
   section("relations","家族关系",'<p>族谱中明确写出的关系有三组。浏览关系导图时，可以沿带文字的连线查看它们。'+cite(1)+'</p><ul class="relations"><li>'+link("hen")+'可以生出'+link("egg")+'。</li><li>'+link("mouse")+'与'+link("pink")+'是一对欢喜冤家。</li><li>总在笑的'+link("dog")+'爱去找'+link("poo")+'。</li></ul><p>本站另补记了一条亲缘：'+link("soy")+'是奶娃和豆包杂交的产物。</p>')+
   textbookNotes(window.textbook.overview,4)+
   section("members","成员名录",memberList())+
+  section("family-stories","家族小记","")+
   section("illustrations","图像选读",'<p>同一类黄色形象可以通过姿势、配饰和取景变化呈现不同情境。以下三张分别以站姿、服饰和手势为重点。</p><div class="plates selected">'+[plates[1],plates[7],plates[2]].map(plateFigure).join("")+'</div><a class="more" href="?view=gallery">浏览完整图像档案</a>')+
   sources([posterSource,gallerySource,'<a href="https://milkyfrog.com/">Milky Frog 奶氏家族图鉴</a>，成员名称与肖像对照。',bookSource]);
 }

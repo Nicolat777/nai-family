@@ -66,6 +66,29 @@
     render();
     title.focus();
   });
+  const download = document.getElementById("download-certificate");
+  download.addEventListener("click", async () => {
+    if (!resident) return;
+    const member = resident;
+    download.disabled = true;
+    try {
+      const portrait = document.querySelector(".resident-portrait");
+      await portrait.decode();
+      if (resident !== member || !form.hidden) return;
+      const url = URL.createObjectURL(memberCertificate(member, portrait));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "奶神教成员证书-"+member.name+".pdf";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    } catch {
+      note.textContent = "证书未能生成，请再试一次。";
+    } finally {
+      download.disabled = false;
+    }
+  });
   document.getElementById("edit").addEventListener("click", () => {
     render(true);
     input.focus();
