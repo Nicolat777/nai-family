@@ -2,7 +2,7 @@
 
 [逛奶神教](https://nicolat777.github.io/nai-family/) · [认识奶娃](https://nicolat777.github.io/nai-family/wiki.html?view=naiwa) · [查看教材笔记](https://nicolat777.github.io/nai-family/wiki.html#textbook) · [浏览图像档案](https://nicolat777.github.io/nai-family/wiki.html?view=gallery)
 
-奶神教是围绕奶娃形象整理的爱好者介绍站。[家族成员总图](https://nicolat777.github.io/nai-family/index.html?branch=family#map-area)收录 29 个条目，点头像即可阅读百科。也可以单独浏览[额外分支](https://nicolat777.github.io/nai-family/index.html?branch=new-members#map-area)和文化图录。红脸皱眉、低头握拳与 mj奶娃收在[奶娃词条的「表情与姿态」](https://nicolat777.github.io/nai-family/wiki.html?view=naiwa#expressions)。
+奶神教是围绕奶娃形象整理的爱好者介绍站。[家族成员总图](https://nicolat777.github.io/nai-family/index.html?branch=family#map-area)收录 30 个条目，点头像即可阅读百科。也可以单独浏览[额外分支](https://nicolat777.github.io/nai-family/index.html?branch=new-members#map-area)和文化图录。红脸皱眉、低头握拳与 mj奶娃收在[奶娃词条的「表情与姿态」](https://nicolat777.github.io/nai-family/wiki.html?view=naiwa#expressions)。
 
 [奶家人日常](https://nicolat777.github.io/nai-family/daily.html)收录家族图像动态；角色的姿态、服饰另见相应百科词条。
 
@@ -49,7 +49,7 @@ flowchart LR
 | --- | --- | --- |
 | 额外分支 | 生物 | 电锯奶豆、奶蛇、奶脚、奶灵 |
 | 额外分支 | 造型分支 | 大脚奶娃、轮椅奶蛋、长尾奶蛙 |
-| 额外分支 | 食物造型、器物造型 | 奶寿司、奶蛋包饭、奶蛙咖啡杯、奶蛋挞、奶汉堡 |
+| 额外分支 | 食物造型、器物造型 | 奶寿司、奶蛋包饭、奶蛙咖啡杯、奶蛋挞、奶汉堡、奶蕉 |
 | 文化图录 | 文化图录 | 奶蛙王国国民身份证、奶蛙的十六种艺术风格 |
 
 ### 肖像来源

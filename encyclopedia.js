@@ -153,8 +153,13 @@ function renderWorldEntry(entry) {
   if (entry.aliases.length) facts.push(["检索别名", entry.aliases.map(escapeText).join("、")]);
   if (entry.provisional) facts.push(["名称", "依图暂称"]);
   facts.push(["家族导图", '<a href="'+familyMapLink(entry)+'">在图中定位</a>']);
-  const source = /^https?:\/\/\S+$/.test(entry.source)
-    ? '<a href="'+escapeText(entry.source)+'">查看图像来源</a>' : escapeText(entry.source);
+  let source = escapeText(entry.source);
+  if (entry.sourceUrl) {
+    facts.push(["图像出处", sourceLink(entry, "查看 X 原帖")]);
+    source = sourceLink(entry, entry.source);
+  } else if (/^https?:\/\/\S+$/.test(entry.source)) {
+    source = '<a href="'+escapeText(entry.source)+'">查看图像来源</a>';
+  }
   const naming = entry.provisional
     ? section("name","名称说明",'<p>本站按图中可辨认的特征，暂称这幅图为“'+escapeText(entry.name)+'”，便于在导图和图像档案中查找。'+cite(1)+'</p>')
     : "";
@@ -206,11 +211,15 @@ function renderTopic() {
       '<a href="https://github.com/Nicolat777/nai-family/commits/c110266aef8ee97b2e330fdc49db28814b1f9359/">本站版本记录</a>，截至 2026 年 12 月 9 日的图鉴和奶家村更新。'
     ]);
 }
+function sourceLink(entry, label) {
+  return '<a href="'+escapeText(entry.sourceUrl)+'">'+escapeText(label)+'</a>';
+}
 function worldFigure(entry, detailed = false) {
   const texts = detailed ? [entry.caption, entry.description, ...entry.details].filter(Boolean) : [entry.caption];
   const heading = detailed ? escapeText(entry.name) : worldLink(entry);
   const id = (detailed ? "pose-" : "plate-")+escapeText(entry.id);
-  return '<figure class="plate" id="'+id+'"><button type="button" data-world="'+escapeText(entry.id)+'" aria-label="放大'+escapeText(entry.name)+'图像"><img loading="lazy" src="'+escapeText(entry.portrait)+'" alt="'+escapeText(entry.caption)+'"></button><figcaption><strong>'+heading+'</strong>'+texts.map(line=>'<p>'+escapeText(line)+'</p>').join("")+'</figcaption></figure>';
+  const credit = entry.sourceUrl ? '<p>'+sourceLink(entry,entry.source)+'</p>' : "";
+  return '<figure class="plate" id="'+id+'"><button type="button" data-world="'+escapeText(entry.id)+'" aria-label="放大'+escapeText(entry.name)+'图像"><img loading="lazy" src="'+escapeText(entry.portrait)+'" alt="'+escapeText(entry.caption)+'"></button><figcaption><strong>'+heading+'</strong>'+texts.map(line=>'<p>'+escapeText(line)+'</p>').join("")+credit+'</figcaption></figure>';
 }
 function poseSection(owner = "founder") {
   const figures = window.characterPoses.filter(entry => entry.owner === owner);
@@ -223,7 +232,7 @@ function renderGallery() {
     groups.map(([id,group,name])=>section(id,name,'<div class="plates">'+plates.filter(p=>p.group===group).map(plateFigure).join("")+'</div>')).join("")+
     window.worldBranches.map(branch=>section("branch-"+escapeText(branch.id),escapeText(branch.name),'<div class="plates">'+branchItems(branch.id).map(entry=>worldFigure(entry)).join("")+'</div>')).join("")+
     section("expressions","角色姿态与服饰",'<div class="plates">'+window.characterPoses.map(entry=>worldFigure(entry)).join("")+'</div>')+
-    section("notes","图版说明",'<p>来图中两张“栏杆旁的身影”画面相同，在此合并展出。图题描述画面中可见的特征；没有标明名字的造型，按姿态或装扮收录。</p><p>向右伸掌与扶肚全身像采用相同姿势的较大图源，按来图构图裁切。两图分别见 <a href="https://naiwahub.com/zh/memes/dot-naiwa-0204">《奶问》</a>和<a href="https://naiwahub.com/zh/memes/ghn-nailongnaiwa-40dd4acd59d0">《奶蛙侧身双手扶肚站立》</a>。原有十三幅图版中，其余十一幅使用 AI 辅助修复。本次增补的姿态、服饰与食物造型图按所提供文件收录。蓝色蝴蝶结书包、眨眼举拳两幅已清理右下角水印。放大时看到的细小纹理可能包含重建细节。</p>');
+    section("notes","图版说明",'<p>来图中两张“栏杆旁的身影”画面相同，在此合并展出。图题描述画面中可见的特征；没有标明名字的造型，按姿态或装扮收录。</p><p>向右伸掌与扶肚全身像采用相同姿势的较大图源，按来图构图裁切。两图分别见 <a href="https://naiwahub.com/zh/memes/dot-naiwa-0204">《奶问》</a>和<a href="https://naiwahub.com/zh/memes/ghn-nailongnaiwa-40dd4acd59d0">《奶蛙侧身双手扶肚站立》</a>。原有十三幅图版中，其余十一幅使用 AI 辅助修复。奶蕉与生肖头套的本站示意图另附 X 原帖，可对照阅读。蓝色蝴蝶结书包、眨眼举拳两幅已清理右下角水印。放大时看到的细小纹理可能包含重建细节。</p>');
 }
 let content, sectionName;
 if (gallery) {

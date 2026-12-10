@@ -7,6 +7,26 @@ window.worldBranches = [
 
 const worldPlates = [
   {
+    id: "banana", name: "奶蕉", branch: "new-members", familyType: "食物造型", provisional: false,
+    aliases: ["香蕉奶蛙", "香蕉奶娃"], keywords: ["香蕉", "水果", "果柄"],
+    portrait: "assets/community/banana.webp",
+    caption: "奶蕉的双眼位于果柄下方。本站 AI 示意图。",
+    description: "奶蕉是以香蕉为躯体的奶蛙衍生形象。“奶蕉”一名见于奶家军在 2026 年 11 月 19 日发布的单幅图，配文将它称为当日的水果。",
+    details: ["原帖采用白色背景。黄色果身直立，向一侧弯曲，果柄切面与下端均呈褐色。两只绿眼位于果柄下方，口部为短横线，果身两侧没有可见的四肢。", "奶寿司保留了趴在饭团上的角色身体。奶蕉则把面部直接置于果皮之上，整根香蕉构成角色的轮廓。"],
+    source: "奶家军（@naiwa1357）发布的奶蕉原图，2026 年 11 月 19 日",
+    sourceUrl: "https://x.com/naiwa1357/status/2123251848304038130"
+  },
+  {
+    id: "zodiac-hoods", name: "十二生肖奶蛙", branch: "expressions", owner: "founder", familyType: "服饰", provisional: false,
+    aliases: ["生肖奶蛙", "十二生肖奶娃", "生肖装束", "虎帽", "兔帽", "牛帽"],
+    portrait: "assets/community/zodiac-hoods.webp",
+    caption: "本站 AI 服饰示意图。从左至右为虎、兔、牛三款头套。",
+    description: "2026 年 11 月 25 日，奶家军发布以十二生肖为题的十二幅组图，并以多种语言邀请读者选择自己的属相。",
+    details: ["此处另绘三款头套作为服饰示例。虎帽以额部条纹、兔帽以直立长耳、牛帽以短角和黑白斑纹区分属相。三幅均保留奶蛙双手扶腹的站姿。"],
+    source: "奶家军（@naiwa1357）发布的十二生肖组图，2026 年 11 月 25 日",
+    sourceUrl: "https://x.com/naiwa1357/status/2125408171120533804"
+  },
+  {
     id: "handle-creature", familyType: "生物", branch: "new-members", name: "电锯奶豆", aliases: [], keywords: ["小手", "小兽", "提柄小兽", "提把", "灰色提柄"], provisional: false,
     caption: "电锯奶豆头顶有一道黑色提柄，灰色锯片垂到脸侧。", description: "电锯奶豆的身体短而圆，两只小脚露在肚皮下方。头顶架着一道黑灰色的弯柄，一侧的灰色锯片遮住了半边脸。",
     details: ["身体右侧有一条上翘的细尾，头顶提柄位于身体的纵轴上方。"]
