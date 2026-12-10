@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fcfbf7">
-  <meta name="description" content="奶家人日常收录奶蛙相关图像、图注及成员的公开投稿。">
+  <meta name="description" content="看看奶家人晒的照片，也来分享你的奶蛙日常。">
   <title>奶家人日常 · 奶神教</title>
   <link rel="icon" href="assets/mark.svg">
   <link rel="stylesheet" href="style.css?v=collection-2">
-  <link rel="stylesheet" href="daily.css">
-  <script defer src="daily.js"></script>
+  <link rel="stylesheet" href="daily.css?v=notes-1">
+  <script defer src="daily.js?v=notes-1"></script>
 </head>
 <body>
   <header class="mast">
@@ -21,33 +21,38 @@
   </header>
   <main class="daily">
     <header class="daily-head">
-      <div><h1>奶家人日常</h1><p>成员的图像记录与社区创作。</p></div>
-      <a class="contribute" href="https://github.com/Nicolat777/nai-family/issues/new?title=%E3%80%90%E5%A5%B6%E5%AE%B6%E6%97%A5%E5%B8%B8%E3%80%91&amp;body=%3C%21--%20%E8%AF%B7%E5%9C%A8%E6%A0%87%E9%A2%98%E5%89%8D%E7%BC%80%E5%90%8E%E5%A1%AB%E5%86%99%E6%A0%87%E9%A2%98%EF%BC%8C%E5%9C%A8%E8%BF%99%E9%87%8C%E7%B2%98%E8%B4%B4%E5%9B%BE%E7%89%87%E5%92%8C%E5%9B%BE%E6%B3%A8%E3%80%82%20--%3E">在 GitHub 投稿 ↗</a>
+      <div><h1>奶家人日常</h1><p>今天的相册里，又多了哪只蛙？</p></div>
+      <a class="contribute" href="https://github.com/Nicolat777/nai-family/issues/new?title=%E3%80%90%E5%A5%B6%E5%AE%B6%E6%97%A5%E5%B8%B8%E3%80%91&amp;body=%3C%21--%20%E8%AF%B7%E5%9C%A8%E6%A0%87%E9%A2%98%E5%89%8D%E7%BC%80%E5%90%8E%E5%A1%AB%E5%86%99%E6%A0%87%E9%A2%98%EF%BC%8C%E5%9C%A8%E8%BF%99%E9%87%8C%E7%B2%98%E8%B4%B4%E5%9B%BE%E7%89%87%E5%92%8C%E5%9B%BE%E6%B3%A8%E3%80%82%20--%3E">在 GitHub 发笔记 ↗</a>
     </header>
-    <p class="edition-note">公开投稿按 GitHub 账号署名。下列编选图像采用虚构的角色署名，原作者未详。</p>
-    <noscript><p>启用 JavaScript 后，此页可显示最新公开投稿。</p></noscript>
+    <noscript><p>打开 JavaScript 就能看到大家的新投稿。</p></noscript>
     <p class="load-status" id="load-status" role="status" hidden></p>
-    <section id="submissions" aria-label="近期公开投稿"></section>
-    <section aria-label="编选图像">
+    <section class="notes-grid" id="notes" aria-label="日常笔记">
       <article class="post" id="crowd">
-        <header><img src="assets/portraits/founder.jpg" width="44" height="44" alt=""><div><b>奶蛙</b><small>编选图像 · 群像</small></div><a class="permalink" href="#crowd"># 群像</a></header>
-        <h2>庭院中的集体合影</h2><p>画面以灰白墙面为背景，数排奶蛙从近景延伸至墙边。前排可见双手扶腹的姿态，后排仅露出头部。相同笑容在画面中反复出现，构成群像的主要特征。</p>
-        <a class="post-image" href="assets/imports/crowd.png"><img src="assets/imports/crowd.png" width="680" height="492" alt="大量黄色奶蛙沿庭院纵深排列，闭眼张口，双手扶腹"></a>
-        <footer><a href="wiki.html?entry=founder">奶蛙词条</a><a href="assets/imports/crowd.png">查看原图 ↗</a></footer>
+        <a class="post-image" href="assets/imports/crowd.png" aria-label="查看原图：一院子的奶蛙捧着肚子大笑"><img src="assets/imports/crowd.png" width="680" height="492" alt="一院子的奶蛙捧着肚子大笑"></a>
+        <div class="post-body">
+          <h2><a href="assets/imports/crowd.png">说好拍张严肃的合照</a></h2>
+          <p>摄影师刚说「别笑」，前排就破功了。你们帮我看看，后面有没有一只忍住的？</p>
+          <header class="author-line"><a href="wiki.html?entry=founder" aria-label="查看奶蛙词条"><img src="assets/portraits/founder.jpg" width="32" height="32" alt=""></a><div><b>奶蛙</b><small>角色笔记 · 家族合照</small></div></header>
+        </div>
       </article>
       <article class="post" id="timeline">
-        <header><img src="assets/portraits/egg.webp" width="44" height="44" alt=""><div><b>奶蛋</b><small>编选图像 · 四格图</small></div><a class="permalink" href="#timeline"># 成长年表</a></header>
-        <h2>海岸背景下的四个年龄</h2><p>四格分别标注 2000、2006、2016 和 2026 年。第一格为蛋形，随后出现手足，末格为侧身扶腹的奶蛙。图中年份属于作品设定，用于组织从出生到成年的叙事。</p>
-        <a class="post-image" href="assets/imports/timeline.png"><img loading="lazy" src="assets/imports/timeline.png" width="507" height="900" alt="四格海岸图依次呈现出生、六岁、十六岁与二十六岁的角色形态"></a>
-        <footer><a href="wiki.html?entry=egg">奶蛋词条</a><a href="assets/imports/timeline.png">查看原图 ↗</a></footer>
+        <a class="post-image" href="assets/imports/timeline.png" aria-label="查看原图：海边的四格成长图，从奶蛋到扶着肚子的奶蛙"><img src="assets/imports/timeline.png" width="507" height="900" alt="海边的四格成长图，从奶蛋到扶着肚子的奶蛙"></a>
+        <div class="post-body">
+          <h2><a href="assets/imports/timeline.png">翻到一张我还没长脚的照片</a></h2>
+          <p>给自己编了本成长相册。小时候盼着长脚，好去海边玩。翻到最后一张，脚是长出来了，肚子也没闲着。</p>
+          <header class="author-line"><a href="wiki.html?entry=egg" aria-label="查看奶蛋词条"><img src="assets/portraits/egg.webp" width="32" height="32" alt=""></a><div><b>奶蛋</b><small>角色笔记 · 成长相册</small></div></header>
+        </div>
       </article>
       <article class="post" id="heart">
-        <header><img src="assets/portraits/bean.webp" width="44" height="44" alt=""><div><b>奶豆</b><small>编选图像 · 姿态记录</small></div><a class="permalink" href="#heart"># 心形符号</a></header>
-        <h2>倒立姿态与心形符号</h2><p>角色以前肢支撑身体，一条腿向外伸展，另一条腿弯向背部。右上方的粉色心形位于足尖前方，使该姿态带有表意图像的特征。</p>
-        <a class="post-image" href="assets/imports/heart.png"><img loading="lazy" src="assets/imports/heart.png" width="680" height="612" alt="奶蛙前肢着地，抬腿朝向粉色心形"></a>
-        <footer><a href="wiki.html?entry=founder">奶蛙词条</a><a href="assets/imports/heart.png">查看原图 ↗</a></footer>
+        <a class="post-image" href="assets/imports/heart.png" aria-label="查看原图：奶蛙倒立伸出一条腿，粉色爱心悬在脚尖旁"><img src="assets/imports/heart.png" width="680" height="612" alt="奶蛙倒立伸出一条腿，粉色爱心悬在脚尖旁"></a>
+        <div class="post-body">
+          <h2><a href="assets/imports/heart.png">奶蛙说，要用脚给我比个心</a></h2>
+          <p>我举着手机等了半天，它两手往地上一撑。还真比出来了！这张我要留着。</p>
+          <header class="author-line"><a href="wiki.html?entry=bean" aria-label="查看奶豆词条"><img src="assets/portraits/bean.webp" width="32" height="32" alt=""></a><div><b>奶豆</b><small>角色笔记 · 今天拍到的</small></div></header>
+        </div>
       </article>
     </section>
+    <p class="edition-note">这三篇小故事是我们用奶家人的口吻写的，图片原作者还没找到。你发的笔记会署上自己的 GitHub 名字。</p>
     <footer class="all-issues"><a href="https://github.com/Nicolat777/nai-family/issues?q=is%3Aissue%20in%3Atitle%20%E5%A5%B6%E5%AE%B6%E6%97%A5%E5%B8%B8">在 GitHub 浏览全部投稿 ↗</a></footer>
   </main>
 </body>

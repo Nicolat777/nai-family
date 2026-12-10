@@ -45,7 +45,7 @@
 
   function renderIssue(issue) {
     const article = element("article", "", "post");
-    const header = element("header");
+    const header = element("header", "", "author-line");
     const author = issue.user?.login || "GitHub 用户";
     const profile = element("div");
     const date = new Date(issue.created_at);
@@ -55,13 +55,14 @@
     initial.setAttribute("aria-hidden", "true");
     header.append(initial, profile);
     const heading = element("h2");
-    const title = issue.title.slice(prefix.length).trim() || "图像记录";
+    const title = issue.title.slice(prefix.length).trim() || "今天的日常";
     const link = element("a", title);
     link.href = "https://github.com/"+repo+"/issues/"+issue.number;
     heading.append(link);
-    article.append(header, heading);
+    const body = element("div", "", "post-body");
+    body.append(heading);
     const {text,images} = postBody(issue.body || "");
-    if (text) article.append(element("p",text.length > 800 ? text.slice(0,800)+"…" : text));
+    if (text) body.append(element("p",text.length > 800 ? text.slice(0,800)+"…" : text));
     for (const {url,alt} of images) {
       const imageLink = element("a", "", "post-image");
       const img = element("img");
@@ -74,10 +75,11 @@
       article.append(imageLink);
     }
     const footer = element("footer");
-    const original = element("a","查看投稿原文 ↗");
+    const original = element("a","看完整笔记 ↗");
     original.href = link.href;
     footer.append(original);
-    article.append(footer);
+    body.append(header, footer);
+    article.append(body);
     return article;
   }
 
@@ -94,10 +96,10 @@
       if (!response.ok) throw new Error("GitHub HTTP "+response.status);
       const {items} = await response.json();
       const results = items.filter(item => item.title?.startsWith(prefix) && Number.isSafeInteger(item.number));
-      document.getElementById("submissions").replaceChildren(...results.map(renderIssue));
+      document.getElementById("notes").prepend(...results.map(renderIssue));
     } catch {
       const status = document.getElementById("load-status");
-      status.textContent = "公开投稿暂未载入。";
+      status.textContent = "大家的新笔记暂时没加载出来。";
       const direct = element("a","在 GitHub 查看投稿");
       direct.href = document.querySelector(".all-issues a").href;
       status.append(direct);
