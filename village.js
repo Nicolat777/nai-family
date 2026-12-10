@@ -21,16 +21,16 @@
 
   function render(editing = false) {
     const joined = Boolean(resident);
-    title.textContent = editing ? "修改村民昵称" : joined ? "你是奶家人啦" : "加入奶家村";
+    title.textContent = editing ? "修改昵称" : joined ? "你已加入奶神教" : "加入奶神教";
     document.getElementById("welcome").textContent = joined
-      ? (editing ? "填好新昵称后，保存到你的村民证。" : "欢迎回村，这张村民证属于你。")
-      : "给自己取个村民昵称，领一张奶家村的村民证。";
+      ? (editing ? "保存后，成员证上就会显示新昵称。" : "欢迎成为奶家人！带上成员证，去认识奶娃吧。")
+      : "取个昵称，领取你的奶神教成员证。";
     form.hidden = joined && !editing;
     document.getElementById("actions").hidden = !form.hidden;
-    form.querySelector("button").firstChild.textContent = editing ? "保存昵称 " : "加入奶家村，成为奶家人 ";
+    form.querySelector("button").firstChild.textContent = editing ? "保存昵称 " : "加入奶神教 ";
     input.value = resident?.name || "";
     cardName.textContent = resident?.name || "待填写";
-    document.getElementById("card-date").textContent = resident?.date || "待入村";
+    document.getElementById("card-date").textContent = resident?.date || "待加入";
     document.getElementById("card-status").textContent = joined ? "奶家人" : "证件预览";
   }
 
@@ -42,7 +42,7 @@
     event.preventDefault();
     const name = input.value.trim();
     if (!name) {
-      input.setCustomValidity("请填写村民昵称。");
+      input.setCustomValidity("请填写昵称。");
       input.reportValidity();
       return;
     }
@@ -51,9 +51,9 @@
     resident = {name, date:resident?.date || date};
     try {
       localStorage.setItem(key, JSON.stringify(resident));
-      note.textContent = "村民证已保存在当前浏览器中。";
+      note.textContent = "成员证已保存在当前浏览器中。";
     } catch {
-      note.textContent = "浏览器未允许保存，这张村民证仅在本次打开页面时有效。";
+      note.textContent = "浏览器未允许保存，这张成员证仅在本次打开页面时有效。";
     }
     render();
     title.focus();
