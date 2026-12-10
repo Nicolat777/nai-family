@@ -21,7 +21,7 @@
     ...window.familyEntries.map(entry => ({
       ...entry, aliases:entry.aliases || aliases[entry.id] || [],
       kind:branchNames.get(entry.branch) || entry.familyType,
-      keywords:[...(entry.keywords || []),"家族成员",entry.familyType,branchNames.get(entry.branch) || "家族角色"],
+      keywords:[...(entry.keywords || []),...(entry.id === "soy" ? ["豆包"] : []),"家族成员",entry.familyType,branchNames.get(entry.branch) || "家族角色"],
       href:"wiki.html?entry="+entry.id
     }))
   ];

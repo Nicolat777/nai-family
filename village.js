@@ -7,6 +7,14 @@
   const title = document.getElementById("village-title");
   const cardName = document.getElementById("card-name");
   const note = document.getElementById("storage-note");
+  const welcome = document.getElementById("welcome");
+  const submitLabel = form.querySelector("button").firstChild;
+  const cardDate = document.getElementById("card-date");
+  const cardStatus = document.getElementById("card-status");
+  const initial = {
+    title: title.textContent, welcome: welcome.textContent, submit: submitLabel.textContent,
+    date: cardDate.textContent, status: cardStatus.textContent
+  };
   let resident = null;
 
   function restore() {
@@ -21,17 +29,17 @@
 
   function render(editing = false) {
     const joined = Boolean(resident);
-    title.textContent = editing ? "修改昵称" : joined ? "你已加入奶神教" : "加入奶神教";
-    document.getElementById("welcome").textContent = joined
-      ? (editing ? "保存后，成员证上就会显示新昵称。" : "欢迎成为奶家人！带上成员证，去认识奶娃吧。")
-      : "取个昵称，领取你的奶神教成员证。";
+    title.textContent = editing ? "修改成员昵称" : joined ? "你已加入奶神教" : initial.title;
+    welcome.textContent = joined
+      ? (editing ? "保存后，成员证上就会显示新昵称。" : "欢迎成为奶神教成员！带上成员证，去认识奶娃吧。")
+      : initial.welcome;
     form.hidden = joined && !editing;
     document.getElementById("actions").hidden = !form.hidden;
-    form.querySelector("button").firstChild.textContent = editing ? "保存昵称 " : "加入奶神教 ";
+    submitLabel.textContent = editing ? "保存昵称 " : initial.submit;
     input.value = resident?.name || "";
     cardName.textContent = resident?.name || "待填写";
-    document.getElementById("card-date").textContent = resident?.date || "待加入";
-    document.getElementById("card-status").textContent = joined ? "奶家人" : "证件预览";
+    cardDate.textContent = resident?.date || initial.date;
+    cardStatus.textContent = joined ? "奶神教成员" : initial.status;
   }
 
   input.addEventListener("input", () => {
