@@ -1,0 +1,22 @@
+.daily {max-width:750px;padding:clamp(38px,7vw,80px) clamp(16px,3vw,28px) 60px}
+.daily-head {display:flex;align-items:center;justify-content:space-between;gap:16px}
+.daily h1 {font-size:clamp(36px,6vw,62px);letter-spacing:.035em}
+.daily-head p {margin-top:9px;color:var(--muted)}
+.contribute {display:inline-block;white-space:nowrap;background:#514324;color:white;padding:10px 17px;border-radius:22px;font-size:14px}
+.edition-note,.load-status {font-size:13px;color:var(--muted);margin:22px 0 12px}
+.load-status a,.all-issues a,.post footer a:hover,.post h2 a:hover {text-decoration:underline;text-underline-offset:4px}
+.post {padding:26px 0 21px;border-top:1px solid var(--line);scroll-margin-top:12px}
+.post header {display:flex;align-items:center;gap:12px}
+.post header img,.initial {width:44px;height:44px;object-fit:contain;border:1px solid var(--line);border-radius:50%;background:white}
+.initial {display:grid;place-items:center;font-weight:700;background:#f7edcb}
+.post header small {display:block;font-size:12px;color:var(--muted)}
+.permalink {margin-left:auto;color:var(--muted);font-size:12px}
+.permalink:hover {text-decoration:underline}
+.post h2 {font:650 clamp(21px,3vw,27px)/1.45 "Songti SC",serif;margin:17px 0 8px;overflow-wrap:anywhere}
+.post p {line-height:1.8;overflow-wrap:anywhere;white-space:pre-line}
+.post-image {display:block;margin-top:16px;width:fit-content;max-width:100%;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:white}
+.post-image img {display:block;width:auto;height:auto;max-width:100%;max-height:560px;object-fit:contain}
+.post footer,.all-issues {font-size:13px;color:#6b5632}
+.post footer {display:flex;justify-content:space-between;gap:12px;margin-top:12px}
+.all-issues {border-top:1px solid var(--line);padding-top:26px}
+@media(max-width:480px){.daily-head{align-items:flex-start;flex-direction:column}.daily-head p{font-size:14px}.contribute{padding:8px 14px}.edition-note{margin-top:16px}}

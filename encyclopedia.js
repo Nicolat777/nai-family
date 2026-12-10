@@ -18,14 +18,12 @@ const plates = [
 
 const byId = new Map(members.map(member => [member.id,member]));
 const worldById = new Map(window.worldEntries.map(entry => [entry.id, entry]));
-const poseIds = new Set(window.naiwaPoses.map(entry => entry.id));
 const branchesById = new Map(window.worldBranches.map(branch => [branch.id, branch]));
 function wikiRoute() {
   const url = new URL(location.href);
   const entry = url.searchParams.get("entry");
-  if (poseIds.has(entry)) {
-    url.search = "?view=naiwa";
-    url.hash = "pose-"+entry;
+  if (worldById.get(entry)?.owner) {
+    return new URL(entryUrl(worldById.get(entry)),url);
   } else if (url.hash === "#branch-expressions") {
     const view = url.searchParams.get("view");
     if (!["gallery","naiwa"].includes(view) && !["founder","naiwa"].includes(entry)) url.search = "?view=naiwa";
@@ -59,8 +57,7 @@ function escapeText(value) {
   return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"}[c]));
 }
 function worldLink(entry) {
-  const path = poseIds.has(entry.id) ? "?view=naiwa#pose-" : "?entry=";
-  return '<a href="wiki.html'+path+encodeURIComponent(entry.id)+'">'+escapeText(entry.name)+'</a>';
+  return '<a href="'+entryUrl(entry)+'">'+escapeText(entry.name)+'</a>';
 }
 function branchItems(branchId) {
   return window.worldEntries.filter(entry => entry.branch === branchId);
@@ -92,7 +89,7 @@ function sources(items) {
   return section("sources","资料来源",'<ol class="sources">'+items.map((item,index)=>'<li id="src-'+(index+1)+'">'+item+'</li>').join("")+'</ol>');
 }
 const posterSource = '<a href="assets/family-reference.jpg">《奶家族谱》参考图</a>，本族谱收录的成员名册及关系说明。';
-const gallerySource = '<a href="?view=gallery">本次提供的角色图片</a>，动作、服饰和场景说明依据画面整理。';
+const gallerySource = '<a href="?view=gallery">本站图像档案</a>，动作、服饰和场景说明依据画面整理。';
 function textbookNotes(notes, citation) {
   if (!notes.length) return "";
   const body = notes.map(note =>
@@ -104,10 +101,10 @@ const bookSource = '《'+window.textbook.title+'》，页码标注见各段教�
 function renderHome() {
   return infobox("奶娃主题百科","assets/plates/05.jpg","奶蛙 · 扶肚全身像",[
     ["主题",'<a href="?view=naiwa">奶娃专题</a>'],["奶家族",'<a href="#members">'+window.familyEntries.length+' 个条目</a>'],["图片",'<a href="?view=gallery">图像档案</a>'],["导览",'<a href="map.html">家族导图</a>']
-  ])+'<div class="lead"><p><b>奶神教</b>是爱好者整理的<a href="wiki.html?view=naiwa">奶娃</a>主题介绍站。收藏中有一张虚构的<a href="?entry=kingdom-card">奶蛙王国证件</a>，照片栏里是托着腮的奶蛙。另一幅<a href="?entry=art-styles">十六格风格图</a>给同一张绿眼小脸换了十六种画法，从穿长袍的形象一直画到只剩色块与眼睛的轮廓。</p><p>'+worldLink(worldById.get("sushi"))+'用海苔把趴着的奶蛙和米饭包在一起，'+worldLink(worldById.get("omurice"))+'的金黄蛋皮上淋着番茄酱，连'+worldLink(worldById.get("mug"))+'也长出了扶肚的小手。<a href="?view=naiwa#expressions">奶娃的表情与姿态</a>里，还能看到皱起眉头和低头握拳的奶娃。</p><p>《奶家族谱》将开创者'+link("founder")+'列在最上方，随后并列介绍奶蛋、小奶蛙、奶鼠等成员。在这些黄色形象之外，族谱中还有粉色的'+link("pink")+'和黑色短发的人形角色'+link("soy")+'。'+cite(1)+'</p></div>'+
+  ])+'<div class="lead"><p><b>奶神教</b>是爱好者整理的<a href="wiki.html?view=naiwa">奶娃</a>主题介绍站。图录所收的<a href="?entry=kingdom-card">奶蛙王国证件</a>借用证件的栏位与肖像格式，<a href="?entry=art-styles">十六格风格图</a>则以同一角色为对象，并列呈现不同艺术风格。</p><p>角色的衍生形式包括食品与器物造型。'+worldLink(worldById.get("sushi"))+'以海苔连接角色与饭团，'+worldLink(worldById.get("omurice"))+'以蛋皮表现躯干，'+worldLink(worldById.get("mug"))+'则将腹部与杯身结合。<a href="?view=naiwa#expressions">奶娃图版</a>另行收录角色的姿态与服装。</p><p>《奶家族谱》将开创者'+link("founder")+'列在最上方，随后并列介绍奶蛋、小奶蛙、奶鼠等成员。在这些黄色形象之外，族谱中还有粉色的'+link("pink")+'和黑色短发的人形角色'+link("soy")+'。'+cite(1)+'</p></div>'+
   section("branches","主题索引",'<div class="branch-catalog">'+branchCatalog()+'</div>')+
-  section("features","形象特征",'<p>在奶蛙的侧身像里，头部和躯干连成一条弧线，腹部颜色较浅，手指和脚趾的末端较深。扶肚近景突出眼睛与双手，全身像则保留了两脚分开的站姿。'+cite(2)+'</p><p>其他成员有各自的辨认线索。'+link("mouse")+'有圆耳和细尾，'+link("rabbit")+'的双耳细长而直立，'+link("hen")+'则有红色鸡冠和扇形尾羽。名称相近的'+link("bean")+'和'+link("soy")+'，在体态上也很容易区分。</p>')+
-  section("relations","家族关系",'<p>族谱中明确写出的关系有三组。浏览关系导图时，可以沿带文字的连线查看它们。'+cite(1)+'</p><ul class="relations"><li>'+link("hen")+'可以生出'+link("egg")+'。</li><li>'+link("mouse")+'与'+link("pink")+'是一对欢喜冤家。</li><li>总在笑的'+link("dog")+'爱去找'+link("poo")+'。</li></ul><p>本站另补记了一条亲缘：'+link("soy")+'是奶娃和豆包杂交的产物。</p>')+
+  section("features","形象特征",'<p>在奶蛙的侧身像里，头部和躯干连成一条弧线，腹部颜色较浅，手指和脚趾的末端较深。扶肚近景突出眼睛与双手，全身像则保留了两脚分开的站姿。'+cite(2)+'</p><p>其他成员有各自的辨认线索。'+link("mouse")+'有圆耳和细尾，'+link("rabbit")+'的双耳细长而直立，'+link("hen")+'则有红色鸡冠和扇形尾羽。'+link("bean")+'体形近似圆豆，底部露出双足；'+link("soy")+'具有短发和人形面孔。</p>')+
+  section("relations","家族关系",'<p>《奶家族谱》明确记有以下三组关系。'+cite(1)+'</p><ul class="relations"><li>'+link("hen")+'可以生出'+link("egg")+'。</li><li>'+link("mouse")+'与'+link("pink")+'是一对欢喜冤家。</li><li>'+link("dog")+'常寻找'+link("poo")+'。</li></ul><p>本站另补记了一条亲缘：'+link("soy")+'是奶娃和豆包杂交的产物。</p>')+
   textbookNotes(window.textbook.overview,4)+
   section("members","成员名录",memberList())+
   section("family-stories","家族小记","")+
@@ -116,6 +113,7 @@ function renderHome() {
 }
 function readingSection(id, references) {
   const reading = memberReadings[id];
+  if (!reading) return "";
   const number = references.push('<a href="'+escapeText(reading.url)+'">'+escapeText(reading.label)+'</a>');
   return section("reading",escapeText(reading.title),'<p>'+escapeText(reading.text)+cite(number)+'</p>');
 }
@@ -143,7 +141,7 @@ function renderMember(m) {
     section("features","形象特征",'<p>'+info.appearance+cite(provided?3:2)+'</p>')+
     section("record","族谱记载",'<p>'+info.notes+notesReferences+'</p>'+(related?'<p>另见'+link(related[0])+'条目。</p>':''))+
     reading+textbookNotes(note ? [note] : [],bookNumber)+
-    (provided ? poseSection() : "")+
+    poseSection(m.id)+
     (provided?section("illustrations","动作图版",'<div class="plates selected">'+[plates[0],plates[2],plates[3]].map(plateFigure).join("")+'</div><a class="more" href="?view=gallery">更多角色图像</a>'):'')+
     section("related","参见",'<div class="see">'+(provided?link("soy"):"")+'<a href="wiki.html#members">奶家族成员名录</a><a href="'+familyMapLink(m)+'">家族关系导图</a><a href="?view=gallery">图像档案</a></div>')+sources(references);
 }
@@ -171,32 +169,32 @@ function renderWorldEntry(entry) {
 }
 function historySection() {
   return section("history","奶娃的历史",`
-    <h3>2024 年秋：一张智能体头像的线索</h3>
-    <p>在今天的族谱里，奶蛙站在最上方，双手搭着肚子。往前追它在网上的来历，却要从另一个角色说起。深圳原创动画角色奶龙本来就有金黄色的身体。《读特》报道，有网友尝试用 AI 为奶龙生成智能体头像，生成的形象腹部突出、四肢细长。再看后来流传的奶蛙截图，最容易认出来的已经是那对凸起的绿眼睛，以及搭在浅色肚皮上的深色小手。${cite(3)}${cite(4)}</p>
-    <p>关于它究竟是哪一天出现的，留下来的线索各有分量。网友后来找到了星野平台上一个带有较完整头像的智能体页面，页面标注的创建日期是 2024 年 10 月 2 日。这个日期可以用来追查头像的来历。图片第一次上传的时间、最先把它叫作“奶蛙”的人，目前仍待考。${cite(4)}${cite(5)}</p>
-    <h3>2025 年初至 2026 年初：奶蛙怎样笑了起来</h3>
-    <p>据 Naiwa Hub 整理的传播记录，2025 年初已有配手机闹铃音乐的变形短片。同一张脸随着音乐换姿势、换造型。到 2026 年初，捧腹大笑的循环动图传开了。看静止的扶肚像，它只是安静地站着；等它弯腰、张嘴，肩膀和肚子一齐抖起来，同一双手就像是在努力按住笑意。聊天的人只要发出这一小段动作，对方就能读出一句“笑死我了”。${cite(4)}</p>
-    <p>《奶蛙学·必修第一册》把这种差别画得很清楚。书页 99 的图 002 和图 003 并排摆着，两幅里双手都在腹前，前一幅睁眼直立，后一幅已经笑弯了腰。书页 32 又拿托腮图做例子：接在难题后面，像是在想答案；接在朋友说还要几分钟之后，又像是坐着等人。同一个角色由此能替发图的人说出好几种心情。${cite(6)}</p>
-    <h3>2026 年夏：网友回头寻找原图</h3>
-    <p>大笑动图已经有人认得时，最初的出处反而成了问题。7 月 30 日，看仙碎发布起源考据，把散落的截图和早期短片放回时间线上。8 月 8 日，優纱yusa 发布后续视频，星野智能体页面和它的日期成为讨论焦点。两次追查留下了两种可对照的材料：转发的图能看出大家熟悉的是哪个版本，保有头像和日期的页面则给出了更早的查找线索。${cite(4)}${cite(5)}${cite(7)}</p>
-    <h3>2026 年 8 至 9 月：一只奶蛙有了同伴</h3>
-    <p>同一时期，创作者已经开始问观众“选谁”。奶史_ 的《选择你的奶伴》让奶蛙与豆奶等角色并列出场，观众可以单独记住一个名字，再比较它们的长相。到了 9 月，铃溪AIGC 的《奶蛙：一百分的家》把角色放进有情节的短片里。一个捧腹动作可以在几秒内重复，一部短片却能让观众跟着同一角色看完一件事。${cite(8)}${cite(9)}</p>
-    <p>本站收藏的《奶家族谱》记录了家族的另一面。图上除了写谁长什么样，还特意记下奶鼠与奶粉是一对欢喜冤家，奶狗爱找奶屎，奶鸡可以生出奶蛋。正是这些短短的关系说明，让读者能从一个名字顺着线找到另一个。原图未署日期，因此这里保留它对角色关系的记载，编年仍以有发布日期的作品为据。${cite(1)}</p>
-    <h3>2026 年秋冬：从屏幕走进校园，再走进图鉴</h3>
-    <p>11 月 12 日，《读特》报道了海外高校学生传递奶蛙立牌的活动。有人在校园里遇见它、拍下它，有人在网上追问这个黄色角色是谁，“奶家人”便在评论里解释。报道也记录了另一种玩法：创作者把奶蛙画进《蒙娜丽莎》《创造亚当》等名作，再把作品布置进线上展馆。前者把聊天里的形象搬到身边，后者让观众在熟悉的画面里重新认出它。${cite(3)}</p>
-    <p>12 月 9 日，本站把收来的族谱、教材笔记和来图整理进可搜索的导图。<a href="?entry=art-styles">十六种艺术风格</a>保留了一张图比较不同画法的趣味；<a href="#expressions">表情与姿态</a>则把红脸皱眉、低头握拳和 mj奶娃放在一起，让读者比较同一形象的变化。当天，读者第一次可以用自己的昵称领取“奶家村”村民证。这个入口后来更名为<a href="village.html">加入奶神教</a>，原有昵称和加入日期沿用到新的成员证上。${cite(10)}</p>`);
+    <h3>2024 年秋的头像记录</h3>
+    <p>奶蛙的形象与深圳原创动画角色奶龙有关。据《读特》报道，有网友使用生成式人工智能为奶龙制作智能体头像，生成的角色腹部隆起，四肢细长。在早期流传的截图中，还可辨认出浅色肚皮、突出眼眶的绿色眼睛及颜色较深的手掌。${cite(3)}${cite(4)}</p>
+    <p>后来的考据视频记录了星野平台上一张较完整的头像。该智能体页面标注的创建日期为 2024 年 10 月 2 日，可作为追溯图像的时间线索。图像的首次公开时间及“奶蛙”一名的最早使用者仍待考。${cite(4)}${cite(5)}</p>
+    <h3>2025 年初至 2026 年初的短片与循环动图</h3>
+    <p>据 Naiwa Hub 的整理，2025 年初已出现以手机闹铃为配乐的形态变化短片，角色随节奏改变姿势。至 2026 年初，捧腹大笑的循环动图已在聊天中流传。与直立的扶肚像相比，动图增加了弯腰、张口及肩腹抖动等动作，使原有姿势获得了表达笑意的功能。${cite(4)}</p>
+    <p>《奶蛙学·必修第一册》第 99 页并列收录了这两类姿态。图 002 中角色睁眼直立，图 003 中角色弯腰大笑。该书第 32 页还以托腮图说明对话语境对释义的影响：围绕难题的对话使托腮具有思索的含义，在约定到达时间的对话中则可表示等待。${cite(6)}</p>
+    <h3>2026 年夏的图像溯源</h3>
+    <p>7 月 30 日，看仙碎发布考据视频，汇集早期截图与短片。8 月 8 日，優纱yusa 的后续视频讨论了星野智能体页面及其创建日期。转发记录可用于比较不同时期流通的形象，平台页面则为特定头像提供了可核对的日期。${cite(4)}${cite(5)}${cite(7)}</p>
+    <h3>2026 年 8 至 9 月的家族叙事</h3>
+    <p>奶史_ 的短片《选择你的奶伴》以角色选择为题，让奶蛙、豆奶等形象并列出场。9 月，铃溪AIGC 发布《奶蛙：一百分的家》，将角色置于连续情节中。这两部作品分别呈现了家族成员作为候选角色和叙事角色的用法。${cite(8)}${cite(9)}</p>
+    <p>未署日期的《奶家族谱》另行记述了成员间的关系。其中奶鼠与奶粉被称为“欢喜冤家”，奶狗常寻找奶屎，奶鸡可以生出奶蛋。该图可作为这些设定的文字出处，其成图时间尚无定论。${cite(1)}</p>
+    <h3>2026 年秋冬的线下传播与图鉴编纂</h3>
+    <p>11 月 12 日，《读特》报道了海外高校间自发传递奶蛙立牌的活动。报道亦提到，网友将奶蛙形象嵌入《蒙娜丽莎》《创造亚当》等名作的再创作，并将作品陈列于线上展馆。${cite(3)}</p>
+    <p>12 月 9 日，本站将族谱、教材笔记和图像资料整理为可检索的导图。<a href="?entry=art-styles">十六种艺术风格</a>收录同一角色的多种视觉转译，<a href="#expressions">表情与姿态</a>收录皱眉、握拳等形象。同日启用的昵称成员证最初以“奶家村”为名，后更名为<a href="village.html">奶神教成员证</a>，沿用原有昵称和加入日期。${cite(10)}</p>`);
 }
 function renderTopic() {
   return infobox("奶娃专题","assets/plates/01.jpg","奶蛙 · 侧身扶肚",[
     ["族谱",'<a href="wiki.html#members">家族名录</a>'],
     ["图像",'<a href="?view=gallery">图像档案</a>'],
     ["阅读",'<a href="wiki.html#textbook">《奶蛙学》笔记</a>']
-  ])+'<div class="lead"><p>奶娃是本站围绕的主题。从《奶家族谱》里'+link("founder")+'扶着肚子的侧身像，到生活场景、物件和表情，爱好者可以在这里对照图像与名字，查看各自的记载。</p></div>'+
+  ])+'<div class="lead"><p>“奶娃”是本图鉴所用的称谓，与“奶蛙”并用。《奶家族谱》收录'+link("founder")+'的侧身扶肚像。相关图像还见于日常对话、短片、器物造型与名画改编。</p></div>'+
     historySection()+
-    section("family","从族谱认角色",'<p>原图称'+link("founder")+'为开创者。其他成员也可以从轮廓辨认。'+link("mouse")+'有圆耳和尾巴，'+link("hen")+'有鸡冠和尾羽，'+link("bean")+'像一颗长着两只小脚的黄豆。'+cite(1)+'</p><a href="wiki.html#members">浏览家族名录（'+window.familyEntries.length+' 项）</a>')+
+    section("family","族谱中的角色",'<p>原图称'+link("founder")+'为开创者。其他成员也可以从轮廓辨认。'+link("mouse")+'有圆耳和尾巴，'+link("hen")+'有鸡冠和尾羽，'+link("bean")+'像一颗长着两只小脚的黄豆。'+cite(1)+'</p><a href="wiki.html#members">浏览家族名录（'+window.familyEntries.length+' 项）</a>')+
     poseSection()+
-    section("illustrations","从图版看变化",'<div class="plates selected">'+[plates[0],plates[7],plates[9]].map(plateFigure).join("")+'</div><a class="more" href="?view=gallery">浏览图像档案</a>')+
-    section("branches","按主题继续阅读",'<div class="branch-catalog">'+branchCatalog()+'</div>')+
+    section("illustrations","图像选录",'<div class="plates selected">'+[plates[0],plates[7],plates[9]].map(plateFigure).join("")+'</div><a class="more" href="?view=gallery">浏览图像档案</a>')+
+    section("branches","专题索引",'<div class="branch-catalog">'+branchCatalog()+'</div>')+
     sources([posterSource, gallerySource,
       '<a href="https://finance.sina.cn/2026-11-12/detail-iniynppc3872413.d.html">《读特》：从“奶龙”到“奶蛙”</a>，2026 年 11 月 12 日，21世纪经济报道转载。',
       '<a href="https://naiwahub.com/zh/about">Naiwa Hub：奶蛙的故事</a>，据早期截图、短片和考据视频整理的时间线。',
@@ -209,21 +207,23 @@ function renderTopic() {
     ]);
 }
 function worldFigure(entry, detailed = false) {
-  const texts = detailed ? [entry.caption, entry.description, ...entry.details] : [entry.caption];
+  const texts = detailed ? [entry.caption, entry.description, ...entry.details].filter(Boolean) : [entry.caption];
   const heading = detailed ? escapeText(entry.name) : worldLink(entry);
   const id = (detailed ? "pose-" : "plate-")+escapeText(entry.id);
   return '<figure class="plate" id="'+id+'"><button type="button" data-world="'+escapeText(entry.id)+'" aria-label="放大'+escapeText(entry.name)+'图像"><img loading="lazy" src="'+escapeText(entry.portrait)+'" alt="'+escapeText(entry.caption)+'"></button><figcaption><strong>'+heading+'</strong>'+texts.map(line=>'<p>'+escapeText(line)+'</p>').join("")+'</figcaption></figure>';
 }
-function poseSection() {
-  return section("expressions","奶娃的表情与姿态",'<div class="plates pose-studies">'+window.naiwaPoses.map(entry=>worldFigure(entry,true)).join("")+'</div>');
+function poseSection(owner = "founder") {
+  const figures = window.characterPoses.filter(entry => entry.owner === owner);
+  if (!figures.length) return "";
+  return section("expressions","姿态与服饰",'<div class="plates pose-studies">'+figures.map(entry=>worldFigure(entry,true)).join("")+'</div>');
 }
 function renderGallery() {
   const groups = [["poses","姿态","动作与站姿"],["scenes","场景","生活场景"],["costume","装扮","服饰与配件"]];
-  return '<div class="lead"><p>档案收录十三幅动作、场景及装扮图版，另有十五幅来自家族条目和奶娃专题的图像。点选图片可放大，下方带链接的图题可打开对应的介绍。</p></div>'+
+  return '<div class="lead"><p>本档案按姿态、服饰、场景及衍生形态收录图像。角色造型按其所属角色编目。群像与成长年表收录于<a href="daily.html">奶家人日常</a>。</p></div>'+
     groups.map(([id,group,name])=>section(id,name,'<div class="plates">'+plates.filter(p=>p.group===group).map(plateFigure).join("")+'</div>')).join("")+
     window.worldBranches.map(branch=>section("branch-"+escapeText(branch.id),escapeText(branch.name),'<div class="plates">'+branchItems(branch.id).map(entry=>worldFigure(entry)).join("")+'</div>')).join("")+
-    section("expressions","奶娃的表情与姿态",'<div class="plates">'+window.naiwaPoses.map(entry=>worldFigure(entry)).join("")+'</div>')+
-    section("notes","图版说明",'<p>来图中两张“栏杆旁的身影”画面相同，在此合并展出。图题描述画面中可见的特征；没有标明名字的造型，按姿态或装扮收录。</p><p>向右伸掌与扶肚全身像采用相同姿势的较大图源，按来图构图裁切。两图分别见 <a href="https://naiwahub.com/zh/memes/dot-naiwa-0204">《奶问》</a>和<a href="https://naiwahub.com/zh/memes/ghn-nailongnaiwa-40dd4acd59d0">《奶蛙侧身双手扶肚站立》</a>。其余十一幅使用 AI 辅助修复。蓝色蝴蝶结书包、眨眼举拳两幅已清理右下角水印。放大时看到的细小纹理可能包含重建细节。</p>');
+    section("expressions","角色姿态与服饰",'<div class="plates">'+window.characterPoses.map(entry=>worldFigure(entry)).join("")+'</div>')+
+    section("notes","图版说明",'<p>来图中两张“栏杆旁的身影”画面相同，在此合并展出。图题描述画面中可见的特征；没有标明名字的造型，按姿态或装扮收录。</p><p>向右伸掌与扶肚全身像采用相同姿势的较大图源，按来图构图裁切。两图分别见 <a href="https://naiwahub.com/zh/memes/dot-naiwa-0204">《奶问》</a>和<a href="https://naiwahub.com/zh/memes/ghn-nailongnaiwa-40dd4acd59d0">《奶蛙侧身双手扶肚站立》</a>。原有十三幅图版中，其余十一幅使用 AI 辅助修复。本次增补的姿态、服饰与食物造型图按所提供文件收录。蓝色蝴蝶结书包、眨眼举拳两幅已清理右下角水印。放大时看到的细小纹理可能包含重建细节。</p>');
 }
 let content, sectionName;
 if (gallery) {

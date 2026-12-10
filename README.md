@@ -2,13 +2,15 @@
 
 [逛奶神教](https://nicolat777.github.io/nai-family/) · [认识奶娃](https://nicolat777.github.io/nai-family/wiki.html?view=naiwa) · [查看教材笔记](https://nicolat777.github.io/nai-family/wiki.html#textbook) · [浏览图像档案](https://nicolat777.github.io/nai-family/wiki.html?view=gallery)
 
-奶神教是围绕奶娃形象整理的爱好者介绍站。[家族成员总图](https://nicolat777.github.io/nai-family/index.html?branch=family#map-area)收录 27 个条目，点头像即可阅读百科。也可以单独浏览[新成员](https://nicolat777.github.io/nai-family/index.html?branch=new-members#map-area)和文化图录。红脸皱眉、低头握拳与 mj奶娃收在[奶娃词条的「表情与姿态」](https://nicolat777.github.io/nai-family/wiki.html?view=naiwa#expressions)。
+奶神教是围绕奶娃形象整理的爱好者介绍站。[家族成员总图](https://nicolat777.github.io/nai-family/index.html?branch=family#map-area)收录 29 个条目，点头像即可阅读百科。也可以单独浏览[额外分支](https://nicolat777.github.io/nai-family/index.html?branch=new-members#map-area)和文化图录。红脸皱眉、低头握拳与 mj奶娃收在[奶娃词条的「表情与姿态」](https://nicolat777.github.io/nai-family/wiki.html?view=naiwa#expressions)。
+
+[奶家人日常](https://nicolat777.github.io/nai-family/daily.html)收录家族图像动态；角色的姿态、服饰另见相应百科词条。
 
 首页可按名字或别名搜索，点选头像就能阅读该成员的词条。百科总览与奶蛙词条引用了《奶蛙学·必修第一册》，每段笔记都列有书页和对应的 PDF 页码。
 
 奶蛙是奶家的开创者。下方的[族谱原图](#族谱原图)记录了 13 个角色，包括总在笑的奶狗和长着两只大圆耳朵的奶鼠。西格玛奶娃、奶瓶及其他来图也收在[完整成员名录](https://nicolat777.github.io/nai-family/wiki.html#members)里。
 
-## 谁和谁有关系？
+## 族谱关系
 
 ```mermaid
 flowchart LR
@@ -23,10 +25,10 @@ flowchart LR
 
 ### 家族角色
 
-| 成员 | 一眼认出 | 图中小记 |
+| 成员 | 形态特征 | 族谱记载 |
 | --- | --- | --- |
 | **奶蛙** | 黄色，直立，双手搭在肚子前 | 奶家的开创者。喜欢其他成员的人，往往也喜欢奶蛙。 |
-| **奶蛋** | 蛋形身体，两只小黑眼睛 | 在一些人气投票里，能和奶蛙掰手腕。 |
+| **奶蛋** | 蛋形身体，两只小黑眼睛 | 据原图记述，部分人气投票中与奶蛙得票相近。 |
 | **小奶蛙** | 张着双臂，抬起一只脚 | 很多人用它的表情包。 |
 | **奶鼠** | 两只大圆耳朵，身后拖着细尾巴 | 贪吃，和奶粉是一对欢喜冤家。 |
 | **奶豆** | 圆滚滚，身体下露出两只小脚 | 个头很小。 |
@@ -45,9 +47,9 @@ flowchart LR
 
 | 主题 | 图鉴归类 | 条目 |
 | --- | --- | --- |
-| 新成员 | 生物 | 电锯奶豆、奶蛇、奶脚、奶灵 |
-| 新成员 | 造型分支 | 大脚奶娃、轮椅奶蛋、长尾奶蛙 |
-| 新成员 | 食物造型、器物造型 | 奶寿司、奶蛋包饭、奶蛙咖啡杯 |
+| 额外分支 | 生物 | 电锯奶豆、奶蛇、奶脚、奶灵 |
+| 额外分支 | 造型分支 | 大脚奶娃、轮椅奶蛋、长尾奶蛙 |
+| 额外分支 | 食物造型、器物造型 | 奶寿司、奶蛋包饭、奶蛙咖啡杯、奶蛋挞、奶汉堡 |
 | 文化图录 | 文化图录 | 奶蛙王国国民身份证、奶蛙的十六种艺术风格 |
 
 ### 肖像来源

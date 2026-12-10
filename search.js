@@ -10,12 +10,13 @@
   const catalog = [
     {name:"奶娃", aliases:["认识奶娃","奶娃专题"], kind:"专题", href:"wiki.html?view=naiwa", portrait:"assets/portraits/founder.jpg"},
     {name:"奶娃的历史", aliases:["奶娃历史","奶蛙历史","奶蛙的历史","奶蛙起源","奶娃起源"], kind:"专题", href:"wiki.html?view=naiwa#history", portrait:"assets/portraits/founder.jpg"},
+    {name:"奶家人日常", aliases:["日常","动态","梗图","群像","成长年表"], kind:"图像动态", href:"daily.html", portrait:"assets/imports/crowd.png"},
     {name:"表情与姿态", aliases:["奶娃表情","奶娃姿态"], kind:"奶娃图版", href:"wiki.html?view=naiwa#expressions", portrait:window.naiwaPoses[0].portrait},
-    ...window.naiwaPoses.map(pose => ({
-      ...pose, kind:"奶娃图版", href:"wiki.html?view=naiwa#pose-"+pose.id
+    ...window.characterPoses.map(pose => ({
+      ...pose, kind:(pose.owner === "egg" ? "奶蛋" : "奶蛙")+"图版", href:entryUrl(pose)
     })),
     ...branches.map(branch => ({
-      name:branch.name, aliases:[], kind:"导图分支", href:"map.html?branch="+branch.id+"#map-area",
+      name:branch.name, aliases:branch.aliases || [], kind:"导图分支", href:"map.html?branch="+branch.id+"#map-area",
       portrait:window.worldEntries.find(entry => entry.branch === branch.id)?.portrait || "assets/portraits/founder.jpg"
     })),
     ...window.familyEntries.map(entry => ({

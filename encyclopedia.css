@@ -199,3 +199,8 @@ dialog p {padding:10px 16px;max-width:68ch;font-size:14px}
   #article-menu {border-block:1px solid var(--line)}
   #article-menu nav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding-bottom:8px;border:none}
 }
+
+@media (max-width:420px) {
+  .masthead nav[aria-label="站点导航"] {flex-wrap:wrap;column-gap:9px;row-gap:0}
+  .masthead nav[aria-label="站点导航"] a {font-size:13px}
+}

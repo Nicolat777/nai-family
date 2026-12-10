@@ -19,7 +19,7 @@
   for (const item of window.worldBranches || []) branches.set(item.id,item);
   const guide = window.worldEntries || [];
   const family = window.familyEntries || [...window.members,...guide.filter(item=>item.branch!=="expressions")];
-  const poseIds = new Set(guide.filter(item=>item.branch==="expressions").map(item=>item.id));
+  const poseById = new Map(guide.filter(item=>item.owner).map(item=>[item.id,item]));
   const poseArticle = "wiki.html?view=naiwa#expressions";
   function expandedMap() {
     return currentBranch === "family" || currentBranch === "new-members";
@@ -485,7 +485,7 @@
     for (const [key,button] of buttons) button.setAttribute("aria-pressed", String(key===currentBranch));
     bringTabIntoView(buttons.get(currentBranch));
     if (branchDescription) branchDescription.textContent=isFamily
-      ? `从奶蛙出发，浏览家族的全部 ${family.length} 个条目。实线连接分组，虚线标记族谱记载的关系。`
+      ? `共收录 ${family.length} 个条目。实线表示归类，虚线表示族谱记载的角色关系。`
       : branch.description || "";
     if (legend) {
       legend.dataset.kind=isFamily?"family":"topic";
@@ -514,8 +514,8 @@
     const url=new URL(location.href);
     const memberId=url.searchParams.get("member");
     let branch=url.searchParams.get("branch");
-    if (branch==="expressions" || poseIds.has(memberId)) {
-      location.replace(poseIds.has(memberId) ? "wiki.html?view=naiwa#pose-"+encodeURIComponent(memberId) : poseArticle);
+    if (branch==="expressions" || poseById.has(memberId)) {
+      location.replace(poseById.has(memberId) ? entryUrl(poseById.get(memberId)) : poseArticle);
       return;
     }
     if (branch==="creatures" || branch==="objects") {

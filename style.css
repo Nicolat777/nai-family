@@ -94,3 +94,8 @@ h1 {font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;color:#392f1f;fon
   .legend span {gap:4px}
   .legend span::before {width:12px}
 }
+
+@media (max-width:420px) {
+  .mast nav[aria-label="站点导航"] {flex-wrap:wrap;column-gap:9px;row-gap:0}
+  .mast nav[aria-label="站点导航"] a {font-size:13px}
+}
