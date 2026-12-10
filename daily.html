@@ -8,8 +8,9 @@
   <title>奶家人日常 · 奶神教</title>
   <link rel="icon" href="assets/mark.svg">
   <link rel="stylesheet" href="style.css?v=collection-2">
-  <link rel="stylesheet" href="daily.css?v=notes-1">
-  <script defer src="daily.js?v=notes-1"></script>
+  <link rel="stylesheet" href="daily.css?v=post-2">
+  <script defer src="note-actions.js?v=post-2"></script>
+  <script defer src="daily.js?v=post-2"></script>
 </head>
 <body>
   <header class="mast">
@@ -26,8 +27,21 @@
     </header>
     <noscript><p>打开 JavaScript 就能看到大家的新投稿。</p></noscript>
     <p class="load-status" id="load-status" role="status" hidden></p>
+    <div class="note-filters" id="note-filters" role="group" aria-label="筛选笔记" hidden>
+      <button type="button" id="all-notes" aria-pressed="true">全部笔记</button>
+      <button type="button" id="saved-notes" aria-pressed="false">我的收藏</button>
+    </div>
+    <p id="saved-empty" hidden>这里还没有收藏。打开一篇喜欢的笔记，点「收藏」就能在这里找到。</p>
     <section class="notes-grid" id="notes" aria-label="日常笔记">
-      <article class="post" id="crowd">
+      <article class="post" id="milk-carton" data-issue="1">
+        <a class="post-image" href="assets/imports/milk-carton.png" aria-label="查看抱着饮料盒的奶蛋原图"><img src="assets/imports/milk-carton.png" width="250" height="318" alt="圆滚滚的黄色角色抱着蓝白饮料盒，坐在地上用吸管喝饮料"></a>
+        <div class="post-body">
+          <h2><a href="assets/imports/milk-carton.png">这口喝完再走</a></h2>
+          <p>本来想边走边喝，结果这盒奶得用两只手抱。算了，坐下喝吧。你看盒子上那只，跟我像不像？</p>
+          <header class="author-line"><a href="wiki.html?entry=egg" aria-label="查看奶蛋词条"><img src="assets/portraits/egg.webp" width="32" height="32" alt=""></a><div><b>奶蛋</b><small>角色笔记 · 下午茶</small></div></header>
+        </div>
+      </article>
+      <article class="post" id="crowd" data-issue="2">
         <a class="post-image" href="assets/imports/crowd.png" aria-label="查看原图：一院子的奶蛙捧着肚子大笑"><img src="assets/imports/crowd.png" width="680" height="492" alt="一院子的奶蛙捧着肚子大笑"></a>
         <div class="post-body">
           <h2><a href="assets/imports/crowd.png">说好拍张严肃的合照</a></h2>
@@ -35,7 +49,7 @@
           <header class="author-line"><a href="wiki.html?entry=founder" aria-label="查看奶蛙词条"><img src="assets/portraits/founder.jpg" width="32" height="32" alt=""></a><div><b>奶蛙</b><small>角色笔记 · 家族合照</small></div></header>
         </div>
       </article>
-      <article class="post" id="timeline">
+      <article class="post" id="timeline" data-issue="3">
         <a class="post-image" href="assets/imports/timeline.png" aria-label="查看原图：海边的四格成长图，从奶蛋到扶着肚子的奶蛙"><img src="assets/imports/timeline.png" width="507" height="900" alt="海边的四格成长图，从奶蛋到扶着肚子的奶蛙"></a>
         <div class="post-body">
           <h2><a href="assets/imports/timeline.png">翻到一张我还没长脚的照片</a></h2>
@@ -43,7 +57,7 @@
           <header class="author-line"><a href="wiki.html?entry=egg" aria-label="查看奶蛋词条"><img src="assets/portraits/egg.webp" width="32" height="32" alt=""></a><div><b>奶蛋</b><small>角色笔记 · 成长相册</small></div></header>
         </div>
       </article>
-      <article class="post" id="heart">
+      <article class="post" id="heart" data-issue="4">
         <a class="post-image" href="assets/imports/heart.png" aria-label="查看原图：奶蛙倒立伸出一条腿，粉色爱心悬在脚尖旁"><img src="assets/imports/heart.png" width="680" height="612" alt="奶蛙倒立伸出一条腿，粉色爱心悬在脚尖旁"></a>
         <div class="post-body">
           <h2><a href="assets/imports/heart.png">奶蛙说，要用脚给我比个心</a></h2>
@@ -52,7 +66,7 @@
         </div>
       </article>
     </section>
-    <p class="edition-note">这三篇小故事是我们用奶家人的口吻写的，图片原作者还没找到。你发的笔记会署上自己的 GitHub 名字。</p>
+    <p class="edition-note">角色笔记是我们用奶家人的口吻写的小故事，图片原作者还没找到。你发的笔记会署上自己的 GitHub 名字。</p>
     <footer class="all-issues"><a href="https://github.com/Nicolat777/nai-family/issues?q=is%3Aissue%20in%3Atitle%20%E5%A5%B6%E5%AE%B6%E6%97%A5%E5%B8%B8">在 GitHub 浏览全部投稿 ↗</a></footer>
   </main>
 </body>
