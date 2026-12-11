@@ -3,10 +3,11 @@
 .registration > p {margin-top:15px;color:var(--muted)}
 #join {margin-top:30px}
 #join label {display:block;margin-bottom:7px;font-weight:600;font-size:14px}
-#nickname {width:100%;padding:12px 15px;border:1px solid #cfc4ad;border-radius:8px;background:#fffefa;font:inherit}
-#join button,#actions a {display:inline-block;margin-top:14px;padding:12px 20px;border:0;border-radius:24px;background:#514324;color:white;font:inherit;cursor:pointer}
+#nickname,#character {width:100%;padding:12px 15px;border:1px solid #cfc4ad;border-radius:8px;background:#fffefa;color:inherit;font:inherit}
+#join label[for="character"] {margin-top:16px}
+#join button[type="submit"],#actions a {display:inline-block;margin-top:14px;padding:12px 20px;border:0;border-radius:24px;background:#514324;color:white;font:inherit;cursor:pointer}
 #join button span {margin-left:6px}
-#actions button {border:none;background:transparent;color:#6c582a;text-decoration:underline;text-underline-offset:4px;padding:12px;cursor:pointer}
+#actions button,#cancel-edit {border:none;background:transparent;color:#6c582a;text-decoration:underline;text-underline-offset:4px;padding:12px;cursor:pointer}
 .registration .storage-note {font-size:13px}
 .resident-card {overflow:hidden;border:1px solid #d7bb71;border-radius:17px;box-shadow:0 12px 32px #624a1912;background:linear-gradient(115deg,#fff9de,#f9e9a9);transform:rotate(1deg);color:#473719}
 .resident-card header,.resident-card footer {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:15px 23px}

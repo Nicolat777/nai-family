@@ -4,6 +4,23 @@
   const key = "nai-family.village.resident.v1";
   const form = document.getElementById("join");
   const input = document.getElementById("nickname");
+  const picker = document.getElementById("character");
+  const cardCharacter = document.getElementById("card-character");
+  const portrait = document.querySelector(".resident-portrait");
+  const founderPortrait = portrait.getAttribute("src");
+  const characters = new Map();
+  for (const [label, entries] of [
+    ["家族成员", window.members],
+    ["额外分支", window.worldEntries.filter(entry => entry.branch === "new-members")]
+  ]) {
+    const group = document.createElement("optgroup");
+    group.label = label;
+    for (const entry of entries) {
+      characters.set(entry.id, entry);
+      group.append(new Option(entry.name, entry.id));
+    }
+    picker.append(group);
+  }
   const title = document.getElementById("village-title");
   const cardName = document.getElementById("card-name");
   const note = document.getElementById("storage-note");
@@ -17,6 +34,15 @@
   };
   let resident = null;
 
+  function showCharacter(id) {
+    const character = characters.get(id) || characters.get("founder");
+    picker.value = character.id;
+    cardCharacter.textContent = character.name;
+    portrait.alt = character.name + "的证件肖像";
+    const src = character.id === "founder" ? founderPortrait : character.portrait;
+    if (portrait.getAttribute("src") !== src) portrait.src = src;
+  }
+
   function restore() {
     try {
       const value = JSON.parse(localStorage.getItem(key));
@@ -29,14 +55,17 @@
 
   function render(editing = false) {
     const joined = Boolean(resident);
-    title.textContent = editing ? "修改成员昵称" : joined ? "你已加入奶神教" : initial.title;
+    title.textContent = editing ? "修改成员证" : joined ? "你已加入奶神教" : initial.title;
     welcome.textContent = joined
-      ? (editing ? "保存后，成员证上就会显示新昵称。" : "欢迎成为奶神教成员！带上成员证，去认识奶娃吧。")
+      ? (editing ? "可以更换证件角色，也可以修改昵称。" : "欢迎成为奶神教成员！带上成员证，去认识奶娃吧。")
       : initial.welcome;
     form.hidden = joined && !editing;
     document.getElementById("actions").hidden = !form.hidden;
-    submitLabel.textContent = editing ? "保存昵称 " : initial.submit;
+    document.getElementById("cancel-edit").hidden = !editing;
+    submitLabel.textContent = editing ? "保存修改 " : initial.submit;
+    input.setCustomValidity("");
     input.value = resident?.name || "";
+    showCharacter(resident?.characterId);
     cardName.textContent = resident?.name || "待填写";
     cardDate.textContent = resident?.date || initial.date;
     cardStatus.textContent = joined ? "奶神教成员" : initial.status;
@@ -46,6 +75,7 @@
     input.setCustomValidity("");
     cardName.textContent = input.value.trim() || "待填写";
   });
+  picker.addEventListener("change", () => showCharacter(picker.value));
   form.addEventListener("submit", event => {
     event.preventDefault();
     const name = input.value.trim();
@@ -56,7 +86,7 @@
     }
     const now = new Date();
     const date = [now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
-    resident = {name, date:resident?.date || date};
+    resident = {name, date:resident?.date || date, characterId:picker.value};
     try {
       localStorage.setItem(key, JSON.stringify(resident));
       note.textContent = "成员证已保存在当前浏览器中。";
@@ -72,10 +102,9 @@
     const member = resident;
     download.disabled = true;
     try {
-      const portrait = document.querySelector(".resident-portrait");
       await portrait.decode();
       if (resident !== member || !form.hidden) return;
-      const url = URL.createObjectURL(memberCertificate(member, portrait));
+      const url = URL.createObjectURL(memberCertificate(member, portrait, cardCharacter.textContent));
       const link = document.createElement("a");
       link.href = url;
       link.download = "奶神教成员证书-"+member.name+".pdf";
@@ -93,6 +122,10 @@
     render(true);
     input.focus();
     input.select();
+  });
+  document.getElementById("cancel-edit").addEventListener("click", () => {
+    render();
+    document.getElementById("edit").focus();
   });
   window.addEventListener("storage", event => {
     if (event.key === key || event.key === null) { restore(); render(); }

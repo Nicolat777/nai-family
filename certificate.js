@@ -1,7 +1,7 @@
 "use strict";
 
 // A single JPEG page keeps the browser's CJK and emoji glyphs intact in any PDF viewer.
-function memberCertificate(member, portrait) {
+function memberCertificate(member, portrait, characterName) {
   const canvas = document.createElement("canvas");
   canvas.width = 2100;
   canvas.height = 1485;
@@ -38,6 +38,10 @@ function memberCertificate(member, portrait) {
   ctx.fillRect(115, 593, 670, 2);
   line("欢迎成为奶神教的一员。", 115, 662, "32px "+serif, "#534831");
   line("加入日期　"+member.date, 115, 855, "27px "+sans, "#786d56");
+  if (characterName) {
+    ctx.textAlign = "center";
+    line("证件角色　"+characterName, 1044, 855, "27px "+sans, "#786d56");
+  }
 
   const binary = atob(canvas.toDataURL("image/jpeg", 0.95).split(",")[1]);
   const jpeg = Uint8Array.from(binary, char => char.charCodeAt(0));
