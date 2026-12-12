@@ -57,7 +57,7 @@
     const joined = Boolean(resident);
     title.textContent = editing ? "修改成员证" : joined ? "你已加入奶神教" : initial.title;
     welcome.textContent = joined
-      ? (editing ? "可以更换证件角色，也可以修改昵称。" : "欢迎成为奶神教成员！带上成员证，去认识奶娃吧。")
+      ? (editing ? "可以更换证件角色，也可以修改昵称。" : "欢迎成为奶神教成员！带上成员证，去认识奶蛙吧。")
       : initial.welcome;
     form.hidden = joined && !editing;
     document.getElementById("actions").hidden = !form.hidden;

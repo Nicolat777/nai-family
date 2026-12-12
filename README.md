@@ -1,14 +1,14 @@
-# 奶神教 · 奶娃图鉴
+# 奶神教 · 奶蛙图鉴
 
-[逛奶神教](https://nicolat777.github.io/nai-family/) · [认识奶娃](https://nicolat777.github.io/nai-family/wiki.html?view=naiwa) · [查看教材笔记](https://nicolat777.github.io/nai-family/wiki.html#textbook) · [浏览图像档案](https://nicolat777.github.io/nai-family/wiki.html?view=gallery)
+[逛奶神教](https://nicolat777.github.io/nai-family/) · [认识奶蛙](https://nicolat777.github.io/nai-family/wiki.html?view=naiwa) · [查看教材笔记](https://nicolat777.github.io/nai-family/wiki.html#textbook) · [浏览图像档案](https://nicolat777.github.io/nai-family/wiki.html?view=gallery)
 
-奶神教是围绕奶娃形象整理的爱好者介绍站。[家族成员总图](https://nicolat777.github.io/nai-family/index.html?branch=family#map-area)收录 30 个条目，点头像即可阅读百科。也可以单独浏览[额外分支](https://nicolat777.github.io/nai-family/index.html?branch=new-members#map-area)和文化图录。红脸皱眉、低头握拳与 mj奶娃收在[奶娃词条的「表情与姿态」](https://nicolat777.github.io/nai-family/wiki.html?view=naiwa#expressions)。
+奶神教是围绕奶蛙形象整理的爱好者介绍站。[家族成员总图](https://nicolat777.github.io/nai-family/index.html?branch=family#map-area)收录 30 个条目，点头像即可阅读百科。也可以单独浏览[额外分支](https://nicolat777.github.io/nai-family/index.html?branch=new-members#map-area)和文化图录。红脸皱眉、低头握拳与 mj奶蛙收在[奶蛙词条的「表情与姿态」](https://nicolat777.github.io/nai-family/wiki.html?view=naiwa#expressions)。
 
 [奶家人日常](https://nicolat777.github.io/nai-family/daily.html)收录家族图像动态；角色的姿态、服饰另见相应百科词条。
 
 首页可按名字或别名搜索，点选头像就能阅读该成员的词条。百科总览与奶蛙词条引用了《奶蛙学·必修第一册》，每段笔记都列有书页和对应的 PDF 页码。
 
-奶蛙是奶家的开创者。下方的[族谱原图](#族谱原图)记录了 13 个角色，包括总在笑的奶狗和长着两只大圆耳朵的奶鼠。西格玛奶娃、奶瓶及其他来图也收在[完整成员名录](https://nicolat777.github.io/nai-family/wiki.html#members)里。
+奶蛙是奶家的开创者。下方的[族谱原图](#族谱原图)记录了 13 个角色，包括总在笑的奶狗和长着两只大圆耳朵的奶鼠。西格玛奶蛙、奶瓶及其他来图也收在[完整成员名录](https://nicolat777.github.io/nai-family/wiki.html#members)里。
 
 ## 族谱关系
 
@@ -37,10 +37,10 @@ flowchart LR
 | **奶鸡** | 红鸡冠，扇形尾羽 | 可以生出奶蛋。 |
 | **奶猫** | 两只尖耳朵，蹲坐着 | 原图形容它冷门又可爱。 |
 | **奶屎** | 金黄色，一圈圈盘起，顶端有个尖 | 喜欢它的人虽少，却很喜欢它。 |
-| **豆奶** | 黑色短发，人形 | 按本站族谱设定，豆奶是奶娃和豆包杂交的产物。 |
+| **豆奶** | 黑色短发，人形 | 按本站族谱设定，豆奶是奶蛙和豆包杂交的产物。 |
 | **奶兔** | 两只长耳朵高高竖起 | 原图下沿只看得到名字和形象。 |
 | **奶鱼** | 金黄色，身体两侧长着鳍，尾端分叉 | 原图下沿只看得到名字和形象。 |
-| **西格玛奶娃** | 托腮，肩膀和手臂肌肉发达 | 在奶氏家族图鉴中名为“奶格玛”。 |
+| **西格玛奶蛙** | 托腮，肩膀和手臂肌肉发达 | 在奶氏家族图鉴中名为“奶格玛”。 |
 | **奶瓶** | 上窄下宽，肚皮奶白 | 和奶蛙一同出现在奶史_ 的视频封面上。 |
 
 ### 家族的其他条目
@@ -48,7 +48,7 @@ flowchart LR
 | 主题 | 图鉴归类 | 条目 |
 | --- | --- | --- |
 | 额外分支 | 生物 | 电锯奶豆、奶蛇、奶脚、奶灵 |
-| 额外分支 | 造型分支 | 大脚奶娃、轮椅奶蛋、长尾奶蛙 |
+| 额外分支 | 造型分支 | 大脚奶蛙、轮椅奶蛋、长尾奶蛙 |
 | 额外分支 | 食物造型、器物造型 | 奶寿司、奶蛋包饭、奶蛙咖啡杯、奶蛋挞、奶汉堡、奶蕉 |
 | 文化图录 | 文化图录 | 奶蛙王国国民身份证、奶蛙的十六种艺术风格 |
 

@@ -8,7 +8,7 @@ window.worldBranches = [
 const worldPlates = [
   {
     id: "banana", name: "奶蕉", branch: "new-members", familyType: "食物造型", provisional: false,
-    aliases: ["香蕉奶蛙", "香蕉奶娃"], keywords: ["香蕉", "水果", "果柄"],
+    aliases: ["香蕉奶蛙"], keywords: ["香蕉", "水果", "果柄"],
     portrait: "assets/community/banana.webp",
     caption: "奶蕉的双眼位于果柄下方。本站 AI 示意图。",
     description: "奶蕉是以香蕉为躯体的奶蛙衍生形象。“奶蕉”一名见于奶家军在 2026 年 11 月 19 日发布的单幅图，配文将它称为当日的水果。",
@@ -18,7 +18,7 @@ const worldPlates = [
   },
   {
     id: "zodiac-hoods", name: "十二生肖奶蛙", branch: "expressions", owner: "founder", familyType: "服饰", provisional: false,
-    aliases: ["生肖奶蛙", "十二生肖奶娃", "生肖装束", "虎帽", "兔帽", "牛帽"],
+    aliases: ["生肖奶蛙", "生肖装束", "虎帽", "兔帽", "牛帽"],
     portrait: "assets/community/zodiac-hoods.webp",
     caption: "本站 AI 服饰示意图。从左至右为虎、兔、牛三款头套。",
     description: "2026 年 11 月 25 日，奶家军发布以十二生肖为题的十二幅组图，并以多种语言邀请读者选择自己的属相。",
@@ -32,7 +32,7 @@ const worldPlates = [
     details: ["身体右侧有一条上翘的细尾，头顶提柄位于身体的纵轴上方。"]
   },
   {
-    id: "many-hands", familyType: "造型分支", branch: "new-members", name: "大脚奶娃", aliases: [], keywords: ["剁手奶娃", "多手奶娃", "多手奶蛙", "多臂", "长指"], provisional: false,
+    id: "many-hands", familyType: "造型分支", branch: "new-members", name: "大脚奶蛙", aliases: [], keywords: ["剁手奶蛙", "多手奶蛙", "多臂", "长指"], provisional: false,
     caption: "一只手高举，另一只横在身前。", description: "四肢末端可见数个手掌状结构，指部细长且分开。上方的掌心迎向光线，横过身前的手则向画面右侧伸展。",
     details: ["接近地面的肢端亦呈掌状，深色背景与指部轮廓之间存在明显的明度差异。"]
   },
@@ -47,7 +47,7 @@ const worldPlates = [
     details: ["躯干外形与奶鱼相近。原图下缘裁去部分尾端，尾鳍形状无法据此确定。"]
   },
   {
-    id: "sushi", familyType: "食物造型", branch: "new-members", name: "奶寿司", aliases: [], keywords: ["奶蛙寿司", "奶娃寿司", "寿司蛙", "海苔", "握寿司"], provisional: false,
+    id: "sushi", familyType: "食物造型", branch: "new-members", name: "奶寿司", aliases: [], keywords: ["奶蛙寿司", "寿司蛙", "海苔", "握寿司"], provisional: false,
     caption: "海苔环住黄色的背，底下垫着白米饭。", description: "奶蛙趴在椭圆的饭团上，头和两只短手露在海苔之外。基座表面可辨认出独立的米粒。",
     details: ["黑色的海苔从背部一直包到饭团底下，把造型的上下两部分连在一起。"]
   },
@@ -85,7 +85,7 @@ const worldPlates = [
     details: ["画面为白底半身像，前景仅见胸前的拳头。"]
   },
   {
-    id: "framed-belly", familyType: "表情与姿态", branch: "expressions", name: "mj奶娃", provisional: false, aliases: ["大肚奶娃", "画框里的大肚奶蛙", "画中奶蛙", "巨肚", "画框", "MJ奶娃"],
+    id: "framed-belly", familyType: "表情与姿态", branch: "expressions", name: "mj奶蛙", provisional: false, aliases: ["大肚奶蛙", "画框里的大肚奶蛙", "画中奶蛙", "巨肚", "画框", "MJ奶蛙"],
     caption: "头部位于画框上缘，放大的腹部占据前景。", description: "画面把浅色腹部夸张地放大，两条胳膊落在肚皮上方，身后才露出金色画框。",
     details: ["收录图裁自原截图中央，保有框边与下方深色铭牌。铭牌文字无法辨读。"]
   },
@@ -96,7 +96,7 @@ const worldPlates = [
     details: ["左边和中间的形象转向不同方向，都能看到眼睛和嘴。右边的背影露出一整片黄色，没有五官。"]
   },
   {
-    id: "omurice", familyType: "食物造型", branch: "new-members", name: "奶蛋包饭", aliases: [], keywords: ["奶蛙蛋包饭", "奶娃蛋包饭", "蛋皮饭", "番茄酱"], provisional: false,
+    id: "omurice", familyType: "食物造型", branch: "new-members", name: "奶蛋包饭", aliases: [], keywords: ["奶蛙蛋包饭", "蛋皮饭", "番茄酱"], provisional: false,
     caption: "蛋皮披在炒饭上，两只小手搭在肚子前。", description: "白盘里的奶蛙有一张立起的圆脸，往后摊开的金黄蛋皮盖住炒饭。番茄酱在蛋皮上画出一道红色曲线。",
     details: ["切开的番茄和西兰花靠着盘边，饭粒和青豆从蛋皮边缘露出来。"]
   },
@@ -125,8 +125,8 @@ const characterStudies = [
   ["recline","founder","姿态","侧卧抬腿",["侧躺","卧姿"],"奶蛙侧身卧于浅色平面，一手搭于头顶，另一手贴近腹部；双腿屈伸，形成交叉的轮廓。"],
   ["prone","founder","姿态","俯卧托腮",["趴姿","双手捧脸"],"奶蛙正面俯卧，双肘支撑于前方，两手分别承托面颊。屈起的双腿位于头部后上方。"],
   ["heart","founder","姿态","倒立与心形符号",["倒立比心","爱心"],"角色以两前肢着地，一腿屈曲，另一腿向右伸展。右侧独立的粉色心形为画面附加符号。"],
-  ["police","founder","服饰","警服敬礼",["警察奶蛙","警察奶娃","敬礼"],"角色身穿蓝色制服，佩戴领带、肩章、徽章与制式帽，一手举至帽檐。后方车辆顶部可见红蓝色警灯。"],
-  ["maid","founder","服饰","女仆装束",["女仆奶蛙","女仆奶娃","围裙"],"角色身着深色连衣裙和粉色围裙，佩戴褶边头饰、蕾丝手套与搭扣鞋，胸前与鬓侧饰有蝴蝶结。"],
+  ["police","founder","服饰","警服敬礼",["警察奶蛙","敬礼"],"角色身穿蓝色制服，佩戴领带、肩章、徽章与制式帽，一手举至帽檐。后方车辆顶部可见红蓝色警灯。"],
+  ["maid","founder","服饰","女仆装束",["女仆奶蛙","围裙"],"角色身着深色连衣裙和粉色围裙，佩戴褶边头饰、蕾丝手套与搭扣鞋，胸前与鬓侧饰有蝴蝶结。"],
   ["milk-carton","egg","姿态","坐姿捧盒饮用",["奶蛋喝奶","饮料盒","抱奶盒"],"蛋形角色呈坐姿，双臂环抱蓝白色饮料盒，吸管由盒顶伸至口部。盒面另印有一只黄色蛋形角色。本图依据外形归入奶蛋图版。"],
   ["santa","egg","服饰","圣诞装束",["圣诞奶蛋","圣诞帽"],"奶蛋戴红帽，身穿白色毛边红衣。帽檐饰有绿叶与红果，颈部系蝴蝶结和金色铃铛，腰间束深色皮带。"]
 ].map(([id,owner,familyType,name,aliases,caption]) => ({

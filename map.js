@@ -156,7 +156,7 @@
     link.className="map-figure-link";
     link.href=poseArticle;
     link.textContent="表情与姿态";
-    link.setAttribute("aria-label","查看奶娃的表情与姿态附图");
+    link.setAttribute("aria-label","查看奶蛙的表情与姿态附图");
     link.draggable=false;
     link.addEventListener("click",suppressDragClick);
     link.style.left=rootX+54+"px";

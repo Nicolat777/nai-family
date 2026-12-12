@@ -48,7 +48,7 @@ const worldEntry = worldById.get(params.get("entry"));
 const gallery = params.get("view") === "gallery";
 const topic = params.get("view") === "naiwa" || params.get("entry") === "naiwa";
 const article = document.getElementById("article");
-const title = gallery ? "图像档案" : topic ? "奶娃专题" : current?.name || worldEntry?.name || "奶神教";
+const title = gallery ? "图像档案" : topic ? "奶蛙专题" : current?.name || worldEntry?.name || "奶神教";
 document.title = title === "奶神教" ? "奶神教 · 百科总览" : title + " · 奶神教";
 document.getElementById(gallery ? "tab-gallery" : "tab-entry").setAttribute("aria-current","page");
 const link = id => '<a href="?entry='+id+'">'+byId.get(id).name+'</a>';
@@ -99,12 +99,12 @@ function textbookNotes(notes, citation) {
 }
 const bookSource = '《'+window.textbook.title+'》，页码标注见各段教材笔记。';
 function renderHome() {
-  return infobox("奶娃主题百科","assets/plates/05.jpg","奶蛙 · 扶肚全身像",[
-    ["主题",'<a href="?view=naiwa">奶娃专题</a>'],["奶家族",'<a href="#members">'+window.familyEntries.length+' 个条目</a>'],["图片",'<a href="?view=gallery">图像档案</a>'],["导览",'<a href="map.html">家族导图</a>']
-  ])+'<div class="lead"><p><b>奶神教</b>是爱好者整理的<a href="wiki.html?view=naiwa">奶娃</a>主题介绍站。图录所收的<a href="?entry=kingdom-card">奶蛙王国证件</a>借用证件的栏位与肖像格式，<a href="?entry=art-styles">十六格风格图</a>则以同一角色为对象，并列呈现不同艺术风格。</p><p>角色的衍生形式包括食品与器物造型。'+worldLink(worldById.get("sushi"))+'以海苔连接角色与饭团，'+worldLink(worldById.get("omurice"))+'以蛋皮表现躯干，'+worldLink(worldById.get("mug"))+'则将腹部与杯身结合。<a href="?view=naiwa#expressions">奶娃图版</a>另行收录角色的姿态与服装。</p><p>《奶家族谱》将开创者'+link("founder")+'列在最上方，随后并列介绍奶蛋、小奶蛙、奶鼠等成员。在这些黄色形象之外，族谱中还有粉色的'+link("pink")+'和黑色短发的人形角色'+link("soy")+'。'+cite(1)+'</p></div>'+
+  return infobox("奶蛙主题百科","assets/plates/05.jpg","奶蛙 · 扶肚全身像",[
+    ["主题",'<a href="?view=naiwa">奶蛙专题</a>'],["奶家族",'<a href="#members">'+window.familyEntries.length+' 个条目</a>'],["图片",'<a href="?view=gallery">图像档案</a>'],["导览",'<a href="map.html">家族导图</a>']
+  ])+'<div class="lead"><p><b>奶神教</b>是爱好者整理的<a href="wiki.html?view=naiwa">奶蛙</a>主题介绍站。图录所收的<a href="?entry=kingdom-card">奶蛙王国证件</a>借用证件的栏位与肖像格式，<a href="?entry=art-styles">十六格风格图</a>则以同一角色为对象，并列呈现不同艺术风格。</p><p>角色的衍生形式包括食品与器物造型。'+worldLink(worldById.get("sushi"))+'以海苔连接角色与饭团，'+worldLink(worldById.get("omurice"))+'以蛋皮表现躯干，'+worldLink(worldById.get("mug"))+'则将腹部与杯身结合。<a href="?view=naiwa#expressions">奶蛙图版</a>另行收录角色的姿态与服装。</p><p>《奶家族谱》将开创者'+link("founder")+'列在最上方，随后并列介绍奶蛋、小奶蛙、奶鼠等成员。在这些黄色形象之外，族谱中还有粉色的'+link("pink")+'和黑色短发的人形角色'+link("soy")+'。'+cite(1)+'</p></div>'+
   section("branches","主题索引",'<div class="branch-catalog">'+branchCatalog()+'</div>')+
   section("features","形象特征",'<p>在奶蛙的侧身像里，头部和躯干连成一条弧线，腹部颜色较浅，手指和脚趾的末端较深。扶肚近景突出眼睛与双手，全身像则保留了两脚分开的站姿。'+cite(2)+'</p><p>其他成员有各自的辨认线索。'+link("mouse")+'有圆耳和细尾，'+link("rabbit")+'的双耳细长而直立，'+link("hen")+'则有红色鸡冠和扇形尾羽。'+link("bean")+'体形近似圆豆，底部露出双足；'+link("soy")+'具有短发和人形面孔。</p>')+
-  section("relations","家族关系",'<p>《奶家族谱》明确记有以下三组关系。'+cite(1)+'</p><ul class="relations"><li>'+link("hen")+'可以生出'+link("egg")+'。</li><li>'+link("mouse")+'与'+link("pink")+'是一对欢喜冤家。</li><li>'+link("dog")+'常寻找'+link("poo")+'。</li></ul><p>本站另补记了一条亲缘：'+link("soy")+'是奶娃和豆包杂交的产物。</p>')+
+  section("relations","家族关系",'<p>《奶家族谱》明确记有以下三组关系。'+cite(1)+'</p><ul class="relations"><li>'+link("hen")+'可以生出'+link("egg")+'。</li><li>'+link("mouse")+'与'+link("pink")+'是一对欢喜冤家。</li><li>'+link("dog")+'常寻找'+link("poo")+'。</li></ul><p>本站另补记了一条亲缘：'+link("soy")+'是奶蛙和豆包杂交的产物。</p>')+
   textbookNotes(window.textbook.overview,4)+
   section("members","成员名录",memberList())+
   section("family-stories","家族小记","")+
@@ -122,11 +122,11 @@ function renderMember(m) {
   const related = relationships[m.id];
   const hero = m.id === "founder" ? "assets/plates/05.jpg" : m.portrait;
   const figure = infobox(m.name,hero,m.name+'的形象图',[
-    ...(m.id === "soy" ? [["双亲（本站设定）",'<a href="?entry=founder">奶娃</a>、豆包']] : []),
+    ...(m.id === "soy" ? [["双亲（本站设定）",'<a href="?entry=founder">奶蛙</a>、豆包']] : []),
     ["族谱身份",m.kind],["族谱分类",escapeText(m.familyType)],["所属家族",'<a href="wiki.html#members">奶家族</a>'],
     ...(related ? [["关联成员",link(related[0])]] : []),
     ...(m.id === "sigma" ? [["别名","奶格玛"]] : []),
-    ...(m.id === "founder" ? [["历史",'<a href="?view=naiwa#history">奶娃的历史</a>']] : []),
+    ...(m.id === "founder" ? [["历史",'<a href="?view=naiwa#history">奶蛙的历史</a>']] : []),
     ["关系导图",'<a href="'+familyMapLink(m)+'">在图中定位</a>']
   ]);
   const provided = m.id==="founder";
@@ -173,7 +173,7 @@ function renderWorldEntry(entry) {
     sources(references);
 }
 function historySection() {
-  return section("history","奶娃的历史",`
+  return section("history","奶蛙的历史",`
     <h3>2024 年秋的头像记录</h3>
     <p>奶蛙的形象与深圳原创动画角色奶龙有关。据《读特》报道，有网友使用生成式人工智能为奶龙制作智能体头像，生成的角色腹部隆起，四肢细长。在早期流传的截图中，还可辨认出浅色肚皮、突出眼眶的绿色眼睛及颜色较深的手掌。${cite(3)}${cite(4)}</p>
     <p>后来的考据视频记录了星野平台上一张较完整的头像。该智能体页面标注的创建日期为 2024 年 10 月 2 日，可作为追溯图像的时间线索。图像的首次公开时间及“奶蛙”一名的最早使用者仍待考。${cite(4)}${cite(5)}</p>
@@ -190,11 +190,11 @@ function historySection() {
     <p>12 月 9 日，本站将族谱、教材笔记和图像资料整理为可检索的导图。<a href="?entry=art-styles">十六种艺术风格</a>收录同一角色的多种视觉转译，<a href="#expressions">表情与姿态</a>收录皱眉、握拳等形象。同日启用的昵称成员证最初以“奶家村”为名，后更名为<a href="village.html">奶神教成员证</a>，沿用原有昵称和加入日期。${cite(10)}</p>`);
 }
 function renderTopic() {
-  return infobox("奶娃专题","assets/plates/01.jpg","奶蛙 · 侧身扶肚",[
+  return infobox("奶蛙专题","assets/plates/01.jpg","奶蛙 · 侧身扶肚",[
     ["族谱",'<a href="wiki.html#members">家族名录</a>'],
     ["图像",'<a href="?view=gallery">图像档案</a>'],
     ["阅读",'<a href="wiki.html#textbook">《奶蛙学》笔记</a>']
-  ])+'<div class="lead"><p>“奶娃”是本图鉴所用的称谓，与“奶蛙”并用。《奶家族谱》收录'+link("founder")+'的侧身扶肚像。相关图像还见于日常对话、短片、器物造型与名画改编。</p></div>'+
+  ])+'<div class="lead"><p>《奶家族谱》收录'+link("founder")+'的侧身扶肚像。相关图像还见于日常对话、短片、器物造型与名画改编。</p></div>'+
     historySection()+
     section("family","族谱中的角色",'<p>原图称'+link("founder")+'为开创者。其他成员也可以从轮廓辨认。'+link("mouse")+'有圆耳和尾巴，'+link("hen")+'有鸡冠和尾羽，'+link("bean")+'像一颗长着两只小脚的黄豆。'+cite(1)+'</p><a href="wiki.html#members">浏览家族名录（'+window.familyEntries.length+' 项）</a>')+
     poseSection()+
