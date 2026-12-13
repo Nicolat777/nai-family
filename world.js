@@ -134,13 +134,123 @@ const characterStudies = [
   description: "", details: [], portrait: "assets/imports/"+id+".png"
 }));
 
+// 《奶家生物30强》的次序只用于图版索引。已有角色的异图由 owner 指向原词条。
+const frogAtlas = {source:"Milky Frog《奶氏家族图鉴》", sourceUrl:"https://milkyfrog.com/"};
+const speciesAtlas = {source:"《奶系生物》物种图鉴", sourceUrl:"https://nai-world.pages.dev/"};
+const atlasMembers = [
+  {
+    id:"big-ears", name:"大耳奶兜", aliases:["奶兜","垂耳奶兜"], familyType:"生物", ...frogAtlas,
+    caption:"大耳奶兜的白色躯体与粉色耳端。",
+    description:"大耳奶兜是奶家族中具有一对长垂耳的白色角色。它与奶兔同列于《奶家生物30强》，两者的耳形与体色各异。",
+    details:["长耳从头顶两侧向外舒展，在接近肩部的位置下垂。耳端的粉色较深，靠近头部的部分逐渐过渡为白色。","双臂沿体侧自然垂下，腹部略向前凸。肩部上方的两道弧线来自耳朵，双臂的位置在其下方。"]
+  },
+  {
+    id:"god", name:"奶神", aliases:["奶神形态"], familyType:"造型分支", ...frogAtlas,
+    caption:"奶神仰面伸展双臂，足尖相接。",
+    description:"奶神是奶蛙衍生形象之一。《奶氏家族图鉴》将其单列，图像以仰面、展臂与双足并拢的姿态表现悬浮。",
+    details:["画面采用正面视角。头部后仰，双臂由肩部向斜下方伸出，手掌朝向前方。浅色腹部位于画面中央。","身体外缘有一圈明亮的金色轮廓。与同组图版中的奶天使相比，奶神背后没有羽翼，双臂与双腿的排列接近左右对称。"]
+  },
+  {
+    id:"angel", name:"奶天使", aliases:["天使奶蛙","有翼奶蛙"], familyType:"造型分支", ...frogAtlas,
+    caption:"奶天使抬起一臂，白色羽翼向两侧展开。",
+    description:"奶天使是背部生有白色羽翼的奶蛙衍生角色。其头部、浅色腹部以及颜色较深的手足延续了奶蛙的造型。",
+    details:["图中一只手高举过头，另一只手向下伸展。双足离开地面，头部转向举手的一侧，构成斜向上升的姿态。","靠近画面左侧的翅膀完整可见，羽毛由内向外逐渐拉长。翅膀与手臂分别具有独立的轮廓。"]
+  },
+  {
+    id:"tea", name:"奶茶", aliases:["奶茶杯","笑脸茶杯"], familyType:"器物造型",
+    source:"Naiwa Hub《奶茶》正面图", sourceUrl:"https://naiwahub.com/zh/assets?character=tea",
+    caption:"杯身带有笑脸，双手在胸前相合。",
+    description:"奶茶是以带柄茶杯为主体的角色。杯口构成头顶的边缘，面部位于杯壁，腹部与双足位于杯身下半部。",
+    details:["杯柄在画面右侧，双眼弯成弧线，嘴部张开。双手在嘴下方相合，指端与脚趾的颜色较深。","图鉴还收录了奶蛙咖啡杯与奶茶包。前者的杯口可见拉花，后者的躯干呈封口滤袋状，三者各自成条。"]
+  },
+  {
+    id:"jumper", name:"奶跳蛙", aliases:["跳蛙","奶跳跳蛙"], familyType:"生物", ...frogAtlas,
+    caption:"奶跳蛙的侧前方视图，短足从腹下伸出。",
+    description:"奶跳蛙是《奶氏家族图鉴》收录的矮身角色。它的背部圆拱，身体前端较宽，下缘紧贴足部。",
+    details:["图中眼睛分居头部两侧，嘴部仅有一条短线。侧面轮廓自额顶向后连续下降，腹面颜色略浅。","奶豆与奶跳蛙的图像都以小型躯体和短足为特征。奶豆常见正面立像，奶跳蛙的侧前方视图则能看出向后延伸的躯干。"]
+  },
+  {
+    id:"capybara", name:"奶水豚", aliases:["水豚奶蛙","奶卡皮巴拉","卡皮巴拉"], familyType:"生物",
+    caption:"奶水豚呈坐姿，吻部宽阔，头顶有一对短耳。",
+    description:"奶水豚是以水豚为原型的四足角色。吻部前突、耳廓短圆，躯体呈黄色，胸腹处有一片浅色区域。",
+    details:["两只眼睛的位置高于鼻孔，眼睑半垂。耳朵位于头顶两侧，耳尖颜色略深。","图中前肢并列支撑身体，后肢屈曲，坐姿使背部至臀部连成一道弧线。其短耳和宽吻可与大圆耳、长尾的奶鼠相区别。"]
+  },
+  {
+    id:"penguin", name:"奶企鹅", aliases:["企鹅奶蛙"], familyType:"生物",
+    caption:"奶企鹅的深色背部与浅色腹面。",
+    description:"奶企鹅是以企鹅为原型的直立角色。深色羽区由头顶延伸至背部，双翼贴在躯干两侧。",
+    details:["面部与体侧保留黄色，腹面为椭圆形白斑。靠近头顶的深色区域沿脸颊后方向下延伸，与浅色腹面形成分界。","双脚较短，趾端向前伸出。奶鸟也以双足站立，其腿部明显较长，躯干呈横向椭圆形。"]
+  },
+  {
+    id:"crab", name:"奶蟹", aliases:["奶螃蟹","螃蟹奶蛙"], familyType:"生物",
+    caption:"奶蟹正面像，双螯分列甲壳两侧。",
+    description:"奶蟹是以蟹类为原型的角色。头胸部呈横向展开的扁圆形，眼和口位于甲壳前缘。",
+    details:["一对大型螯足向前下方伸出，内侧的钳尖相向。细长的步足从甲壳两侧向外弯折，可见数处关节。","奶蝎也具有一对螯足。两者的主要区别在于躯干比例和尾部结构，奶蟹的背部上方没有翘起的分节长尾。"]
+  },
+  {
+    id:"turtle", name:"奶龟", aliases:["奶乌龟","乌龟奶蛙"], familyType:"生物",
+    caption:"奶龟背负橄榄绿色甲壳，头颈向上伸出。",
+    description:"奶龟是以龟类为原型的四足角色。拱起的背甲覆盖躯干，黄色的头、颈和四肢伸出甲壳边缘。",
+    details:["背甲由数块边界清晰的多边形甲片构成，外缘另有一圈较浅的窄边。颈部上举，双眼和短小的口部位于头部正面。","四肢粗短，足端排列着浅色的趾甲。图版采用侧前方视角，同时呈现面部与背甲上的纹理。"]
+  },
+  {
+    id:"bird", name:"奶鸟", aliases:["长腿奶鸟","奶小鸟"], familyType:"生物",
+    caption:"奶鸟的卵形躯体由两条细长的腿支撑。",
+    description:"奶鸟是以鸟类为原型的双足角色。头部与躯干相连，身体的长轴接近水平，尾端略尖。",
+    details:["图中双眼靠近身体前端，嘴部呈一条短线。小翼紧贴体侧，下腹色泽较浅，两足的趾端向前展开。","奶鸡具有突出的红色鸡冠和扇形尾羽。奶鸟的头顶和背部连成平滑的弧线，双腿在轮廓中所占比例较高。"]
+  },
+  {
+    id:"elephant", name:"奶象", aliases:["奶大象","大象奶蛙"], familyType:"生物",
+    caption:"奶象的长鼻向下垂落，末端向内卷曲。",
+    description:"奶象是以象为原型的四足角色。其外形以宽耳、长鼻和柱状四肢为主要特征。",
+    details:["宽大的耳廓覆盖头部侧面，内侧可见浅色凹面。长鼻自双眼之间向下延伸，鼻端在接近地面处卷起。","背部自肩部缓缓向后倾斜，细尾沿后肢下垂。图中身体整体为黄色，耳廓和腹部的明暗变化勾勒出身体各部分的界限。"]
+  },
+  {
+    id:"scorpion", name:"奶蝎", aliases:["奶蝎子","蝎子奶蛙"], familyType:"生物",
+    caption:"奶蝎的分节长尾在背上方弯成弧形。",
+    description:"奶蝎是以蝎类为原型的角色。前方有一对螯肢，后方的分节长尾上举并向头部方向回弯。",
+    details:["圆形头部高于螯肢，双眼朝向前方。数对细长的步足从躯干两侧伸出，各节之间有明显的折角。","尾节由一连串圆钝的节段组成，末端收窄。尾部弧线在画面中高于头顶，是其与奶蟹相区别的特征。"]
+  },
+  {
+    id:"shrimp", name:"奶虾", aliases:["奶大虾","虾形奶蛙"], familyType:"生物",
+    caption:"奶虾的两条触须越过头顶，尾扇向腹侧弯曲。",
+    description:"奶虾是以虾类为原型的角色。其身体从头胸部向尾部逐节收窄，腹部向内蜷曲。",
+    details:["长触须自眼睛上方伸出，越过背部向后延伸。口部下方排列着短小的附肢，腹侧的颜色由金黄过渡至浅橙。","腹节的边缘彼此叠接，尾端展开为扇形。与奶蝎上举的分节尾部相比，奶虾的尾扇位于头部下方。"]
+  },
+  {
+    id:"lamp", name:"奶灯", aliases:["奶台灯","台灯奶蛙"], familyType:"器物造型",
+    caption:"奶灯的头部呈灯罩状，罩内悬有灯泡。",
+    description:"奶灯是将台灯结构与奶蛙形象结合的器物角色。灯罩构成头部，弯曲的灯颈连接灯罩与圆腹形的底座。",
+    details:["双眼与口部位于灯罩顶部，灯泡悬在罩内中央。点亮时，灯罩内壁呈暖黄色，光线投向角色腹部。","躯干保留了奶蛙双手扶腹的姿态，两只脚位于底端。灯颈从腹部后方向上弯曲，使灯罩与身体之间形成一处空隙。"]
+  },
+  {
+    id:"teabag", name:"奶茶包", aliases:["茶包奶蛙","奶茶袋"], familyType:"器物造型",
+    caption:"奶茶包的上缘有封口，袋底可见茶叶。",
+    description:"奶茶包是以滤泡茶袋为主体的器物角色。袋口平直，两肩向外倾斜，下半部呈鼓起的圆袋形。",
+    details:["双眼与口部位于封口下方，两条短臂沿袋身垂下。浅色腹面具有细密的滤纸纹理，底部透出深色的茶叶。","《奶家生物30强》将奶茶与奶茶包分别列为第 19 号和第 30 号。前者具备杯口与杯柄，后者可凭袋口的压纹和下方的茶叶辨认。"]
+  }
+].map(info => ({
+  ...speciesAtlas, ...info, branch:"new-members", provisional:false,
+  portrait:"assets/atlas/"+info.id+".webp"
+}));
+
+const atlasPoses = [
+  ["soy-bowl","soy","双手捧碗","豆奶手捧一只银色金属碗，身体微向前倾，一足迈出。",frogAtlas],
+  ["serpent-coil","serpent","盘身直立","奶蛇的尾部在地面盘成一圈，前段直立，露出颜色较浅的腹鳞。",speciesAtlas],
+  ["rabbit-paws","rabbit","屈爪站立","奶兔两只前爪屈于胸前，双耳竖起，短尾从身体后方露出。",speciesAtlas]
+].map(([id,owner,name,caption,credit]) => ({
+  id, owner, name, caption, ...credit, familyType:"姿态", branch:"expressions",
+  aliases:[window.members.concat(worldPlates).find(m=>m.id===owner).name+name],
+  portrait:"assets/atlas/"+id+".webp", description:"", details:[]
+}));
+
 window.worldEntries = worldPlates.map(plate => ({
   provisional: true,
   source: plate.provisional === false ? "本站收录的来图，名称由图鉴维护者指定。" : "用户提供的来图，名称按画面特征暂定。",
   portrait: "assets/world/" + plate.id + ".webp",
   ...(plate.branch === "expressions" ? {owner:"founder"} : {}),
   ...plate
-})).concat(characterStudies);
+})).concat(characterStudies, atlasMembers, atlasPoses);
 
 window.characterPoses = window.worldEntries.filter(entry => entry.owner);
 window.naiwaPoses = window.characterPoses.filter(entry => entry.owner === "founder");
@@ -151,3 +261,12 @@ function entryUrl(entry) {
   return "wiki.html"+parent+"#pose-"+encodeURIComponent(entry.id);
 }
 window.familyEntries = [...window.members, ...window.worldEntries.filter(entry => entry.branch !== "expressions")];
+
+window.top30 = [
+  "founder","mouse","little","egg","bean","pink","dog","soy","cat","hen",
+  "sigma","serpent","rabbit","fish","poo",...atlasMembers.map(m=>m.id)
+].map((id,i) => {
+  const member = window.familyEntries.find(m=>m.id===id);
+  const pose = atlasPoses.find(p=>p.owner===id);
+  return {member, number:i+1, image:pose || member};
+});

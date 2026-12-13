@@ -40,7 +40,7 @@
     .map-world{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
     .map-lines{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
     .map-chip{--face:54px;position:absolute;display:flex;flex-direction:column;align-items:center;gap:5px;transform:translate(-50%,calc(var(--face) / -2));color:#493921;text-decoration:none;white-space:nowrap;line-height:1.2;touch-action:none;-webkit-tap-highlight-color:transparent;isolation:isolate}
-    .map-face{display:grid;place-items:center;width:var(--face);height:var(--face);flex:none;position:relative;border-radius:50%;background:#fff9e9;border:1px solid #ddc994;box-shadow:0 2px 5px #8b69210b;transition:border-color .15s,box-shadow .15s,transform .15s}
+    .map-face{display:grid;grid-template:100% / 100%;place-items:center;width:var(--face);height:var(--face);flex:none;position:relative;border-radius:50%;background:#fff9e9;border:1px solid #ddc994;box-shadow:0 2px 5px #8b69210b;transition:border-color .15s,box-shadow .15s,transform .15s}
     .map-face img{display:block;width:84%;height:84%;object-fit:contain;border-radius:30%;mix-blend-mode:multiply;pointer-events:none}
     .map-chip strong{padding:1px 5px 2px;border-radius:6px;font:580 16px/1.22 system-ui,-apple-system,"PingFang SC","Microsoft Yahei",sans-serif;letter-spacing:.035em;background:#fffaed}
     .map-chip:hover,.map-chip:focus-visible,.map-chip[aria-current]{color:#794a0c}

@@ -4,36 +4,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fcfbf7">
-  <meta name="description" content="看看奶家人晒的照片，也来分享你的奶蛙日常。">
+  <meta name="description" content="翻看奶蛙、奶蛋和奶豆的日常照片与角色笔记。">
   <title>奶家人日常 · 奶神教</title>
   <link rel="icon" href="assets/mark.svg">
-  <link rel="stylesheet" href="style.css?v=collection-2">
-  <link rel="stylesheet" href="daily.css?v=post-2">
-  <script defer src="note-actions.js?v=post-2"></script>
-  <script defer src="daily.js?v=post-2"></script>
+  <link rel="stylesheet" href="style.css?v=forum-1">
+  <link rel="stylesheet" href="daily.css?v=curated-1">
+  <script defer src="note-actions.js?v=curated-1"></script>
+  <script defer src="daily.js?v=curated-1"></script>
 </head>
 <body>
   <header class="mast">
     <a class="brand" href="index.html"><img src="assets/mark.svg" width="31" height="31" alt="">奶神教</a>
     <nav aria-label="站点导航">
       <a href="map.html">家族导图</a><a href="wiki.html">百科</a><a href="wiki.html?view=gallery">图像档案</a>
-      <a href="daily.html" aria-current="page">奶家人日常</a><a href="village.html">加入奶神教</a>
+      <a href="daily.html" aria-current="page">奶家人日常</a><a href="forum.html">论坛</a><a href="village.html">加入奶神教</a>
     </nav>
   </header>
   <main class="daily">
     <header class="daily-head">
-      <div><h1>奶家人日常</h1><p>今天的相册里，又多了哪只蛙？</p></div>
-      <a class="contribute" href="https://github.com/Nicolat777/nai-family/issues/new?title=%E3%80%90%E5%A5%B6%E5%AE%B6%E6%97%A5%E5%B8%B8%E3%80%91&amp;body=%3C%21--%20%E8%AF%B7%E5%9C%A8%E6%A0%87%E9%A2%98%E5%89%8D%E7%BC%80%E5%90%8E%E5%A1%AB%E5%86%99%E6%A0%87%E9%A2%98%EF%BC%8C%E5%9C%A8%E8%BF%99%E9%87%8C%E7%B2%98%E8%B4%B4%E5%9B%BE%E7%89%87%E5%92%8C%E5%9B%BE%E6%B3%A8%E3%80%82%20--%3E">在 GitHub 发笔记 ↗</a>
+      <div><h1>奶家人日常</h1><p>奶蛙、奶蛋和奶豆的照片日记。</p></div>
+      <a class="forum-link" href="forum.html">去论坛聊聊 <span aria-hidden="true">→</span></a>
     </header>
-    <noscript><p>打开 JavaScript 就能看到大家的新投稿。</p></noscript>
-    <p class="load-status" id="load-status" role="status" hidden></p>
     <div class="note-filters" id="note-filters" role="group" aria-label="筛选笔记" hidden>
       <button type="button" id="all-notes" aria-pressed="true">全部笔记</button>
       <button type="button" id="saved-notes" aria-pressed="false">我的收藏</button>
     </div>
     <p id="saved-empty" hidden>这里还没有收藏。打开一篇喜欢的笔记，点「收藏」就能在这里找到。</p>
     <section class="notes-grid" id="notes" aria-label="日常笔记">
-      <article class="post" id="family-biscuits" data-issue="5" data-full-text="我一眼就认出了奶鼠，那对大耳朵也太好猜了。翻到奶家军发的原帖，烤纸上还有奶鸡、奶狗，连顶着一头黑发的豆奶都在。第二张里，烤盘后面的平板上开着《奶家族谱》。我对着点了一遍名，越看越舍不得下嘴。原帖照片上署着「@一颗蛋丸」，这页盘子里的饼干是本站用 AI 画的。">
+      <article class="post" id="family-biscuits" data-full-text="我一眼就认出了奶鼠，那对大耳朵也太好猜了。翻到奶家军发的原帖，烤纸上还有奶鸡、奶狗，连顶着一头黑发的豆奶都在。第二张里，烤盘后面的平板上开着《奶家族谱》。我对着点了一遍名，越看越舍不得下嘴。原帖照片上署着「@一颗蛋丸」，这页盘子里的饼干是本站用 AI 画的。">
         <a class="post-image" href="assets/community/family-biscuits.webp" aria-label="查看奶家人饼干配图"><img src="assets/community/family-biscuits.webp" width="1100" height="1100" alt="窗边的白盘里放着四块黄色糖霜饼干，其中一块有一对圆耳朵"></a>
         <div class="post-body">
           <h2><a href="assets/community/family-biscuits.webp">这盘饼干，你先认出了谁？</a></h2>
@@ -42,7 +40,7 @@
           <footer><a href="https://x.com/naiwa1357/status/2124086281584206125">看奶家军分享的两张饼干原图 ↗</a></footer>
         </div>
       </article>
-      <article class="post" id="milk-carton" data-issue="1">
+      <article class="post" id="milk-carton">
         <a class="post-image" href="assets/imports/milk-carton.png" aria-label="查看抱着饮料盒的奶蛋原图"><img src="assets/imports/milk-carton.png" width="250" height="318" alt="圆滚滚的黄色角色抱着蓝白饮料盒，坐在地上用吸管喝饮料"></a>
         <div class="post-body">
           <h2><a href="assets/imports/milk-carton.png">这口喝完再走</a></h2>
@@ -50,7 +48,7 @@
           <header class="author-line"><a href="wiki.html?entry=egg" aria-label="查看奶蛋词条"><img src="assets/portraits/egg.webp" width="32" height="32" alt=""></a><div><b>奶蛋</b><small>角色笔记 · 下午茶</small></div></header>
         </div>
       </article>
-      <article class="post" id="crowd" data-issue="2">
+      <article class="post" id="crowd">
         <a class="post-image" href="assets/imports/crowd.png" aria-label="查看原图：一院子的奶蛙捧着肚子大笑"><img src="assets/imports/crowd.png" width="680" height="492" alt="一院子的奶蛙捧着肚子大笑"></a>
         <div class="post-body">
           <h2><a href="assets/imports/crowd.png">说好拍张严肃的合照</a></h2>
@@ -58,7 +56,7 @@
           <header class="author-line"><a href="wiki.html?entry=founder" aria-label="查看奶蛙词条"><img src="assets/portraits/founder.jpg" width="32" height="32" alt=""></a><div><b>奶蛙</b><small>角色笔记 · 家族合照</small></div></header>
         </div>
       </article>
-      <article class="post" id="timeline" data-issue="3">
+      <article class="post" id="timeline">
         <a class="post-image" href="assets/imports/timeline.png" aria-label="查看原图：海边的四格成长图，从奶蛋到扶着肚子的奶蛙"><img src="assets/imports/timeline.png" width="507" height="900" alt="海边的四格成长图，从奶蛋到扶着肚子的奶蛙"></a>
         <div class="post-body">
           <h2><a href="assets/imports/timeline.png">翻到一张我还没长脚的照片</a></h2>
@@ -66,7 +64,7 @@
           <header class="author-line"><a href="wiki.html?entry=egg" aria-label="查看奶蛋词条"><img src="assets/portraits/egg.webp" width="32" height="32" alt=""></a><div><b>奶蛋</b><small>角色笔记 · 成长相册</small></div></header>
         </div>
       </article>
-      <article class="post" id="heart" data-issue="4">
+      <article class="post" id="heart">
         <a class="post-image" href="assets/imports/heart.png" aria-label="查看原图：奶蛙倒立伸出一条腿，粉色爱心悬在脚尖旁"><img src="assets/imports/heart.png" width="680" height="612" alt="奶蛙倒立伸出一条腿，粉色爱心悬在脚尖旁"></a>
         <div class="post-body">
           <h2><a href="assets/imports/heart.png">奶蛙说，要用脚给我比个心</a></h2>
@@ -75,8 +73,7 @@
         </div>
       </article>
     </section>
-    <p class="edition-note">角色笔记是我们用奶家人的口吻写的小故事。有原帖的笔记会附上出处。你发的笔记会署上自己的 GitHub 名字。</p>
-    <footer class="all-issues"><a href="https://github.com/Nicolat777/nai-family/issues?q=is%3Aissue%20in%3Atitle%20%E5%A5%B6%E5%AE%B6%E6%97%A5%E5%B8%B8">在 GitHub 浏览全部投稿 ↗</a></footer>
+    <p class="edition-note">角色笔记是我们用奶家人的口吻写的小故事。有原帖的笔记会附上出处。</p>
   </main>
 </body>
 </html>

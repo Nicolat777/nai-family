@@ -45,10 +45,11 @@ addEventListener("hashchange", () => {
 const params = route.searchParams;
 const current = byId.get(params.get("entry"));
 const worldEntry = worldById.get(params.get("entry"));
+const isAtlas = params.get("view") === "top30";
 const gallery = params.get("view") === "gallery";
 const topic = params.get("view") === "naiwa" || params.get("entry") === "naiwa";
 const article = document.getElementById("article");
-const title = gallery ? "图像档案" : topic ? "奶蛙专题" : current?.name || worldEntry?.name || "奶神教";
+const title = isAtlas ? "奶家生物30强" : gallery ? "图像档案" : topic ? "奶蛙专题" : current?.name || worldEntry?.name || "奶神教";
 document.title = title === "奶神教" ? "奶神教 · 百科总览" : title + " · 奶神教";
 document.getElementById(gallery ? "tab-gallery" : "tab-entry").setAttribute("aria-current","page");
 const link = id => '<a href="?entry='+id+'">'+byId.get(id).name+'</a>';
@@ -98,9 +99,24 @@ function textbookNotes(notes, citation) {
   return section("textbook","教材笔记",body);
 }
 const bookSource = '《'+window.textbook.title+'》，页码标注见各段教材笔记。';
+function atlasFact(id) {
+  const row = window.top30.find(item => item.member.id === id);
+  return row ? [["图鉴编号",'<a href="?view=top30#rank-'+row.number+'">奶家生物30强 · '+row.number+' 号</a>']] : [];
+}
+function renderAtlas() {
+  const rows = window.top30.map(({member, number, image}) =>
+    '<li id="rank-'+number+'"><a href="'+entryUrl(image)+'"><span>'+String(number).padStart(2,"0")+'</span>'+
+    '<img src="'+escapeText(image.portrait)+'" alt=""><b>'+escapeText(member.name)+'</b></a></li>'
+  );
+  return '<div class="lead"><p>下列编号沿用「美胃蟹皇饱」发布的《奶家生物30强》图版。点击肖像可查阅词条，豆奶、奶蛇与奶兔另附图中所见的姿态。</p></div>'+
+    section("first","01 — 15",'<ol class="rank-grid">'+rows.slice(0,15).join("")+'</ol>')+
+    section("second","16 — 30",'<ol start="16" class="rank-grid">'+rows.slice(15).join("")+'</ol>')+
+    section("atlas-notes","图版说明",'<p>原图以编号标记角色。名称据形象与下列图鉴对照整理，编号仅表示该图的排列顺序。其他角色见<a href="wiki.html#members">完整成员名录</a>。</p>')+
+    sources(['「美胃蟹皇饱」《奶家生物30强》视频截图，图版次序。','<a href="https://milkyfrog.com/">Milky Frog《奶氏家族图鉴》</a>，大耳奶兜、奶神、奶天使、奶跳蛙及豆奶等肖像。','<a href="https://naiwahub.com/zh/assets?character=tea">Naiwa Hub《奶茶》</a>，奶茶正面像。','<a href="https://nai-world.pages.dev/">《奶系生物》</a>，奶蛇、奶兔及第 21 至 30 号肖像。','<a href="wiki.html#members">奶家族成员名录</a>，其余肖像出处见各词条。']);
+}
 function renderHome() {
   return infobox("奶蛙主题百科","assets/plates/05.jpg","奶蛙 · 扶肚全身像",[
-    ["主题",'<a href="?view=naiwa">奶蛙专题</a>'],["奶家族",'<a href="#members">'+window.familyEntries.length+' 个条目</a>'],["图片",'<a href="?view=gallery">图像档案</a>'],["导览",'<a href="map.html">家族导图</a>']
+    ["主题",'<a href="?view=naiwa">奶蛙专题</a>'],["奶家族",'<a href="#members">'+window.familyEntries.length+' 个条目</a>'],["图鉴",'<a href="?view=top30">奶家生物30强</a>'],["图片",'<a href="?view=gallery">图像档案</a>'],["导览",'<a href="map.html">家族导图</a>']
   ])+'<div class="lead"><p><b>奶神教</b>是爱好者整理的<a href="wiki.html?view=naiwa">奶蛙</a>主题介绍站。图录所收的<a href="?entry=kingdom-card">奶蛙王国证件</a>借用证件的栏位与肖像格式，<a href="?entry=art-styles">十六格风格图</a>则以同一角色为对象，并列呈现不同艺术风格。</p><p>角色的衍生形式包括食品与器物造型。'+worldLink(worldById.get("sushi"))+'以海苔连接角色与饭团，'+worldLink(worldById.get("omurice"))+'以蛋皮表现躯干，'+worldLink(worldById.get("mug"))+'则将腹部与杯身结合。<a href="?view=naiwa#expressions">奶蛙图版</a>另行收录角色的姿态与服装。</p><p>《奶家族谱》将开创者'+link("founder")+'列在最上方，随后并列介绍奶蛋、小奶蛙、奶鼠等成员。在这些黄色形象之外，族谱中还有粉色的'+link("pink")+'和黑色短发的人形角色'+link("soy")+'。'+cite(1)+'</p></div>'+
   section("branches","主题索引",'<div class="branch-catalog">'+branchCatalog()+'</div>')+
   section("features","形象特征",'<p>在奶蛙的侧身像里，头部和躯干连成一条弧线，腹部颜色较浅，手指和脚趾的末端较深。扶肚近景突出眼睛与双手，全身像则保留了两脚分开的站姿。'+cite(2)+'</p><p>其他成员有各自的辨认线索。'+link("mouse")+'有圆耳和细尾，'+link("rabbit")+'的双耳细长而直立，'+link("hen")+'则有红色鸡冠和扇形尾羽。'+link("bean")+'体形近似圆豆，底部露出双足；'+link("soy")+'具有短发和人形面孔。</p>')+
@@ -127,6 +143,7 @@ function renderMember(m) {
     ...(related ? [["关联成员",link(related[0])]] : []),
     ...(m.id === "sigma" ? [["别名","奶格玛"]] : []),
     ...(m.id === "founder" ? [["历史",'<a href="?view=naiwa#history">奶蛙的历史</a>']] : []),
+    ...atlasFact(m.id),
     ["关系导图",'<a href="'+familyMapLink(m)+'">在图中定位</a>']
   ]);
   const provided = m.id==="founder";
@@ -149,13 +166,13 @@ function renderWorldEntry(entry) {
   const branch = branchesById.get(entry.branch);
   const branchLink = '<a href="wiki.html#branch-'+escapeText(branch.id)+'">'+escapeText(branch.name)+'</a>';
   const otherEntries = branchItems(branch.id).filter(item => item.id !== entry.id);
-  const facts = [["主题索引", branchLink]];
+  const facts = [["主题索引", branchLink], ...atlasFact(entry.id)];
   if (entry.aliases.length) facts.push(["检索别名", entry.aliases.map(escapeText).join("、")]);
   if (entry.provisional) facts.push(["名称", "依图暂称"]);
   facts.push(["家族导图", '<a href="'+familyMapLink(entry)+'">在图中定位</a>']);
   let source = escapeText(entry.source);
   if (entry.sourceUrl) {
-    facts.push(["图像出处", sourceLink(entry, "查看 X 原帖")]);
+    facts.push(["图像出处", sourceLink(entry, "查看来源")]);
     source = sourceLink(entry, entry.source);
   } else if (/^https?:\/\/\S+$/.test(entry.source)) {
     source = '<a href="'+escapeText(entry.source)+'">查看图像来源</a>';
@@ -168,7 +185,7 @@ function renderWorldEntry(entry) {
   const reading = readingSection(entry.id, references);
   const details = entry.details.map(line => '<p>'+escapeText(line)+'</p>').join("");
   return figure+'<div class="lead"><p>'+escapeText(entry.description)+cite(1)+'</p></div>'+
-    section("features","图像解读", details)+reading+naming+
+    section("features","图像解读", details)+reading+naming+poseSection(entry.id)+
     section("related","参见",'<div class="see">'+otherEntries.map(worldLink).join("")+branchLink+'</div>')+
     sources(references);
 }
@@ -208,7 +225,7 @@ function renderTopic() {
       '<a href="https://www.bilibili.com/video/BV1er3x68EZT/">看仙碎的奶蛙起源考据</a>，2026 年 7 月 30 日。',
       '<a href="https://www.bilibili.com/video/BV1t4uh6tENG/">奶史_：《选择你的奶伴》</a>，2026 年 8 月 7 日。',
       '<a href="https://www.bilibili.com/video/BV1U7bN6TEMc/">铃溪AIGC：《奶蛙：一百分的家》</a>，2026 年 9 月 7 日。',
-      '<a href="https://github.com/Nicolat777/nai-family/commits/c110266aef8ee97b2e330fdc49db28814b1f9359/">本站版本记录</a>，截至 2026 年 12 月 9 日的图鉴和奶家村更新。'
+      '<a href="https://github.com/Nicolat777/nai-family/commits/c110266aef8ee97b2e330fdc49db28814b1f9359/">本站版本记录</a>，截至 2026 年 12 月 9 日的图鉴和成员证更新。'
     ]);
 }
 function sourceLink(entry, label) {
@@ -228,14 +245,17 @@ function poseSection(owner = "founder") {
 }
 function renderGallery() {
   const groups = [["poses","姿态","动作与站姿"],["scenes","场景","生活场景"],["costume","装扮","服饰与配件"]];
-  return '<div class="lead"><p>本档案按姿态、服饰、场景及衍生形态收录图像。角色造型按其所属角色编目。群像与成长年表收录于<a href="daily.html">奶家人日常</a>。</p></div>'+
+  return '<div class="lead"><p>本档案按姿态、服饰、场景及衍生形态收录图像。按图版编号查阅请见<a href="?view=top30">奶家生物30强</a>。角色造型按其所属角色编目。群像与成长年表收录于<a href="daily.html">奶家人日常</a>。</p></div>'+
     groups.map(([id,group,name])=>section(id,name,'<div class="plates">'+plates.filter(p=>p.group===group).map(plateFigure).join("")+'</div>')).join("")+
     window.worldBranches.map(branch=>section("branch-"+escapeText(branch.id),escapeText(branch.name),'<div class="plates">'+branchItems(branch.id).map(entry=>worldFigure(entry)).join("")+'</div>')).join("")+
     section("expressions","角色姿态与服饰",'<div class="plates">'+window.characterPoses.map(entry=>worldFigure(entry)).join("")+'</div>')+
     section("notes","图版说明",'<p>来图中两张“栏杆旁的身影”画面相同，在此合并展出。图题描述画面中可见的特征；没有标明名字的造型，按姿态或装扮收录。</p><p>向右伸掌与扶肚全身像采用相同姿势的较大图源，按来图构图裁切。两图分别见 <a href="https://naiwahub.com/zh/memes/dot-naiwa-0204">《奶问》</a>和<a href="https://naiwahub.com/zh/memes/ghn-nailongnaiwa-40dd4acd59d0">《奶蛙侧身双手扶肚站立》</a>。原有十三幅图版中，其余十一幅使用 AI 辅助修复。奶蕉与生肖头套的本站示意图另附 X 原帖，可对照阅读。蓝色蝴蝶结书包、眨眼举拳两幅已清理右下角水印。放大时看到的细小纹理可能包含重建细节。</p>');
 }
 let content, sectionName;
-if (gallery) {
+if (isAtlas) {
+  content = renderAtlas();
+  sectionName = "图版索引";
+} else if (gallery) {
   content = renderGallery();
   sectionName = "图像资料";
 } else if (topic) {

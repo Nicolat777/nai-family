@@ -10,11 +10,13 @@
   const catalog = [
     {name:"奶蛙专题", aliases:["认识奶蛙"], kind:"专题", href:"wiki.html?view=naiwa", portrait:"assets/portraits/founder.jpg"},
     {name:"奶蛙的历史", aliases:["奶蛙历史","奶蛙起源"], kind:"专题", href:"wiki.html?view=naiwa#history", portrait:"assets/portraits/founder.jpg"},
+    {name:"论坛", aliases:["讨论","发帖","网友交流","回复","评论","话题"], kind:"社区", href:"forum.html", portrait:"assets/portraits/mouse.webp"},
+    {name:"奶家生物30强", aliases:["30强","全员图鉴","奶家生物","三十强","图鉴编号"], kind:"图鉴", href:"wiki.html?view=top30", portrait:"assets/atlas/angel.webp"},
     {name:"奶家人日常", aliases:["日常","动态","梗图","群像","成长年表"], kind:"图像动态", href:"daily.html", portrait:"assets/imports/crowd.png"},
     {name:"奶家人饼干", aliases:["角色饼干","这盘饼干，你先认出了谁？"], kind:"日常笔记", href:"daily.html#family-biscuits", portrait:"assets/community/family-biscuits.webp"},
     {name:"表情与姿态", aliases:["奶蛙表情","奶蛙姿态"], kind:"奶蛙图版", href:"wiki.html?view=naiwa#expressions", portrait:window.naiwaPoses[0].portrait},
     ...window.characterPoses.map(pose => ({
-      ...pose, kind:(pose.owner === "egg" ? "奶蛋" : "奶蛙")+"图版", href:entryUrl(pose)
+      ...pose, kind:window.familyEntries.find(m=>m.id===pose.owner).name+"图版", href:entryUrl(pose)
     })),
     ...branches.map(branch => ({
       name:branch.name, aliases:branch.aliases || [], kind:"导图分支", href:"map.html?branch="+branch.id+"#map-area",
@@ -44,7 +46,9 @@
       matches.hidden = true;
       return;
     }
-    const results = catalog.map(item => ({item, score:rank(item, query)}))
+    const number = /^(?:#|第)?\s*(0?[1-9]|[12]\d|30)\s*(?:号|名)?$/.exec(query);
+    const numbered = number && window.top30[Number(number[1])-1];
+    const results = catalog.map(item => ({item, score:numbered && item.id === numbered.member.id ? 0 : rank(item, query)}))
       .filter(result => result.score >= 0).sort((a,b) => a.score - b.score);
     matches.replaceChildren();
     for (const {item} of results) {

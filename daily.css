@@ -20,17 +20,17 @@
 
 .daily-head p {margin-top: 8px; color: var(--muted)}
 
-.contribute {
+.forum-link {
   padding: 10px 17px;
   border: 1px solid #d7b15d;
   border-radius: 24px;
   color: #433214;
-  background: #f8d981;
+  background: #fff6da;
   font-size: 14px;
   font-weight: 620;
 }
 
-.contribute:hover {background: #f6ce64}
+.forum-link:hover {background: #ffedb7}
 
 .notes-grid {
   columns: 3;
@@ -61,6 +61,8 @@
 .post-image:focus-visible {outline-offset: -4px}
 .post-body {padding: clamp(14px, 1.6vw, 22px)}
 
+.post h2, .note-detail-body h2 {text-wrap:balance}
+
 .post h2 {
   font-size: clamp(16px, 1.5vw, 21px);
   font-weight: 660;
@@ -87,7 +89,7 @@
 
 .author-line > a {flex: none; border-radius: 50%}
 
-.author-line img, .initial {
+.author-line img {
   display: block;
   width: 32px;
   height: 32px;
@@ -97,32 +99,20 @@
   object-fit: contain;
 }
 
-.initial {
-  display: grid;
-  flex: none;
-  place-items: center;
-  color: #67481e;
-  background: #ffebbe;
-  font-size: 15px;
-  font-weight: 650;
-}
-
 .author-line > div {min-width: 0; overflow-wrap: anywhere}
 .author-line b {display: block; font-size: 13px; font-weight: 610}
 .author-line small {display: block; font-size: 12px; line-height: 1.5; color: var(--muted)}
 .post footer {margin-top: 12px; font-size: 13px; color: #755925}
-.post h2 a:hover, .post footer a:hover, .all-issues a:hover {text-decoration: underline; text-underline-offset: 3px}
+.post h2 a:hover, .post footer a:hover {text-decoration: underline; text-underline-offset: 3px}
 
-.edition-note, .all-issues, .load-status {
+.edition-note {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 13px;
   line-height: 1.65;
 }
-
-.edition-note {margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line)}
-.all-issues {margin-top: 5px}
-.load-status {margin-bottom: 14px}
-.load-status a {margin-left: 6px; text-decoration: underline}
 
 @media (max-width: 740px) {
   .notes-grid {columns: 2}
@@ -137,26 +127,18 @@
   .daily {--note-gap: 8px; padding: 29px 10px}
   .daily-head {padding-inline: 3px; gap: 8px}
   .daily-head p {font-size: 13px}
-  .contribute {padding: 8px 10px; font-size: 13px}
+  .forum-link {padding: 8px 10px; font-size: 13px}
   .post-body {padding: 11px 9px}
   .post h2 {font-size: 15px}
   .post-body > p {font-size: 13px}
   .author-line {gap: 6px; margin-top: 12px}
-  .author-line img, .initial {width: 25px; height: 25px}
+  .author-line img {width: 25px; height: 25px}
   .author-line small {font-size: 11px}
-}
-
-@media (min-width: 741px) {
-  .notes-grid:has(> .post:nth-child(3):last-child) {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: start;
-  }
 }
 
 /* Keep saved notes in the same grid as the main feed. */
 .note-filters {display:flex; flex-wrap:wrap; gap:8px; margin:0 0 20px}
-.note-filters button, .note-toggle, .note-comment-link, .note-more-comments {
+.note-filters button, .note-toggle {
   appearance:none;
   border:1px solid #d9cdb4;
   border-radius:24px;
@@ -169,7 +151,7 @@
   cursor:pointer;
 }
 .note-filters button[aria-pressed="true"] {background:#514324; color:#fff; border-color:#514324}
-.note-filters button:not([aria-pressed="true"]):hover, .note-more-comments:hover {background:#f8efd8}
+.note-filters button:not([aria-pressed="true"]):hover {background:#f8efd8}
 #saved-empty {padding:32px 0 48px; color:var(--muted)}
 .notes-grid > .post {cursor:pointer}
 .notes-grid > .post[hidden], #saved-empty[hidden], .note-filters[hidden] {display:none}
@@ -219,7 +201,6 @@ html:has(.note-dialog[open]) {overflow:hidden}
 }
 .note-close:hover {background:#fff0c9}
 .note-detail-content {display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
-.note-detail-content.note-text-only {display:block}
 .note-detail-media {
   display:grid;
   align-content:center;
@@ -234,23 +215,14 @@ html:has(.note-dialog[open]) {overflow:hidden}
 .note-detail-body .author-line {margin-top:0; margin-bottom:18px}
 .note-detail-body h2 {font-size:clamp(23px,3vw,32px); line-height:1.35}
 .note-detail-body p {margin-top:14px; line-height:1.8; white-space:pre-wrap}
-.note-detail-body > a, .note-detail-body footer a {display:inline-block; margin-top:16px; color:#72501e; text-decoration:underline; text-underline-offset:3px}
+.note-detail-body > a {display:inline-block; margin-top:16px; color:#72501e; text-decoration:underline; text-underline-offset:3px}
 .note-detail-actions {padding:20px clamp(18px,4vw,38px) 30px; border-top:1px solid var(--line)}
 .note-reactions {display:flex; flex-wrap:wrap; gap:10px}
 .note-toggle[aria-pressed="true"] {color:#67471c; border-color:#b98a41; background:#fff1cb; font-weight:650}
 .note-toggle:hover {border-color:#a77d36}
-.note-storage-hint,.note-comment-status {margin:8px 0; color:#706657; font-size:13px; overflow-wrap:anywhere}
-.note-comments {margin-top:20px; padding-top:18px; border-top:1px solid var(--line)}
-.note-comments-head, .note-comment-meta {display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:8px}
-.note-comments-head h3 {margin:0; font-size:19px; font-weight:660}
-.note-comment-link {display:inline-flex; align-items:center; color:#514023; background:#f8e9c0}
-.note-comment-link:hover {background:#f4d985}
-.note-comment-list {margin:10px 0 0; padding:0; list-style:none}
-.note-comment-list li {padding:12px 0; border-top:1px solid var(--line)}
-.note-comment-meta {font-size:13px; color:var(--muted); overflow-wrap:anywhere}
-.note-comment-meta b {color:var(--ink)}
-.note-comment-list p {margin-top:6px; line-height:1.65; white-space:pre-wrap; overflow-wrap:anywhere}
-.note-more-comments {margin-top:8px}
+.note-storage-hint {margin:8px 0; color:#706657; font-size:13px; overflow-wrap:anywhere}
+.note-toggle-icon {margin-right:5px}
+.note-reactions .forum-link {display:inline-flex; align-items:center; margin-left:auto}
 
 @media (max-width:640px) {
   .note-dialog {width:calc(100% - 16px); max-height:calc(100dvh - 16px); border-radius:14px}
@@ -258,40 +230,15 @@ html:has(.note-dialog[open]) {overflow:hidden}
   .note-detail-media {padding:10px; min-height:80px}
   .note-detail-media img {max-height:50dvh}
   .note-detail-body {padding:20px 18px}
-  .note-text-only .note-detail-body {padding-top:62px}
   .note-detail-body .author-line {margin-bottom:12px}
   .note-detail-actions {padding:16px 18px 24px}
-  .note-detail-body .author-line img,.note-detail-body .initial {width:32px; height:32px}
+  .note-reactions {gap:6px}
+  .note-reactions .note-toggle {padding:8px 10px}
+  .note-detail-body .author-line img {width:32px; height:32px}
 }
 
-.older-saved {list-style:none; padding:0; margin:8px 0 20px}
-.older-saved a {display:inline-block; padding:8px 0; color:#72501e; text-decoration:underline}
-.note-toggle-icon {margin-right:5px}
-.note-comment-compose {margin:14px 0 18px}
-.note-comment-compose label {display:block; margin-bottom:5px; font-size:14px; font-weight:620}
-.note-comment-input {
-  display:block;
-  width:100%;
-  min-height:84px;
-  resize:vertical;
-  padding:10px 12px;
-  border:1px solid #d9cdb4;
-  border-radius:10px;
-  background:white;
-  color:inherit;
-  font:inherit;
-}
-.note-compose-actions {display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:8px}
-.note-copy-comment {min-height:42px; padding:7px 14px; border-radius:24px; border:1px solid #d9cdb4; background:#fffefb; cursor:pointer}
-.note-copy-comment:disabled {opacity:.6; cursor:default}
-.note-draft-status {display:block; margin-top:6px; color:var(--muted); font-size:13px}
-
-/* With just the four opening notes, keep the tall timeline in its own column. */
-@media (min-width:741px) {
-  .notes-grid:has(> .post:nth-child(4):last-child):not(:has(> [hidden])) > .post {
-    display:block;
-  }
-  .notes-grid:has(> .post:nth-child(4):last-child):not(:has(> [hidden])) > .post:nth-child(n+3) {
-    break-before:column;
-  }
+@media (max-width:360px) {
+  .note-detail-actions {padding-inline:12px}
+  .note-reactions .note-toggle, .note-reactions .forum-link {padding-inline:7px; font-size:13px}
+  .note-toggle-icon {margin-right:3px}
 }

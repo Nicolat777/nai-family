@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fcfbf7">
+  <meta name="description" content="奶神教论坛，讨论奶家角色、考证图鉴、分享创作与站务建议。">
+  <title>论坛 · 奶神教</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css?v=forum-1">
+  <link rel="stylesheet" href="forum.css?v=forum-1">
+  <script defer src="forum.js?v=forum-1"></script>
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="31" height="31" alt="">奶神教</a>
+    <nav aria-label="站点导航">
+      <a href="map.html">家族导图</a><a href="wiki.html">百科</a><a href="wiki.html?view=gallery">图像档案</a>
+      <a href="daily.html">奶家人日常</a><a href="forum.html" aria-current="page">论坛</a><a href="village.html">加入奶神教</a>
+    </nav>
+  </header>
+  <main class="forum">
+    <noscript>请启用 JavaScript，或<a href="https://github.com/Nicolat777/nai-family/issues?q=is%3Aissue+in%3Atitle+%22论坛%22">前往 GitHub 查看讨论</a>。</noscript>
+    <section id="board" aria-labelledby="board-title">
+      <header class="board-head">
+        <div><h1 id="board-title">论坛</h1><p>聊聊你喜欢的奶家角色，分享新发现和创作。</p></div>
+        <button type="button" class="primary" id="create" aria-haspopup="dialog">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 16 16 4a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg>
+          发起话题
+        </button>
+      </header>
+      <div class="filters">
+        <div id="categories" role="group" aria-label="筛选话题"></div>
+        <label class="topic-search">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+          <input type="search" aria-label="搜索话题或作者" id="query" placeholder="搜索话题或作者">
+        </label>
+      </div>
+      <div id="topics"></div>
+      <section class="welcome" id="empty" hidden>
+        <div class="pair" aria-hidden="true">
+          <img src="assets/portraits/mouse.webp" alt="">
+          <span><i></i><i></i><i></i></span>
+          <img src="assets/portraits/little.webp" alt="">
+        </div>
+        <h2>第一个话题，聊点什么？</h2>
+        <p>从下面选个开头，或写下你自己的问题。</p>
+        <div class="prompts">
+          <button type="button" data-kind="闲聊">你最早认识的奶家成员是谁？</button>
+          <button type="button" data-kind="图鉴考据">奶豆和奶跳蛙怎么区分？</button>
+          <button type="button" data-kind="创作分享">晒晒我画的奶蛙</button>
+        </div>
+      </section>
+    </section>
+    <section id="thread" hidden>
+      <a class="back" href="forum.html">← 返回论坛</a>
+      <div id="discussion"></div>
+    </section>
+    <div class="feedback" role="status" id="feedback"></div>
+    <footer class="board-footer">
+      <span>所有人均可阅读。发帖和回复需登录 <a id="github" href="https://github.com/Nicolat777/nai-family/issues?q=is%3Aissue+in%3Atitle+%22论坛%22" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+      <button type="button" id="refresh">刷新讨论</button>
+    </footer>
+  </main>
+  <dialog id="composer" aria-labelledby="compose-title">
+    <form id="draft">
+      <header><h2 id="compose-title">发起话题</h2><button type="button" id="close" aria-label="关闭">×</button></header>
+      <label>分类<select id="kind"></select></label>
+      <label>话题标题<input id="headline" required maxlength="70" placeholder="想和大家聊什么？"></label>
+      <label>正文<textarea id="body" rows="6" required maxlength="600" placeholder="补充细节、图片出处或你的看法……"></textarea></label>
+      <p>下一步会在 GitHub 打开草稿，可继续编辑和添加图片。请保留标题开头的「【论坛】」和分类，确认提交后话题才会公开。</p>
+      <footer><button type="button" id="cancel">取消</button><button class="primary" type="submit">前往 GitHub 发布 ↗</button></footer>
+    </form>
+  </dialog>
+</body>
+</html>

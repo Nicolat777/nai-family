@@ -75,10 +75,7 @@ h1 {font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;color:#392f1f;fon
 .tools output {min-width:40px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums}
 #fit {border-left:1px solid var(--line);border-radius:0;margin-left:3px}
 @media(max-width:690px) {
-  .mast {flex-wrap:wrap;gap:6px 15px;padding:12px 16px 0}
   .brand {font-size:18px}
-  .mast nav {order:2;width:100%;gap:clamp(9px,3vw,23px)}
-  .mast nav a {padding:8px 0}
   .finder {width:auto;flex:1;min-width:120px}
   .finder kbd {display:none}
   #matches {left:auto;min-width:min(280px,calc(100vw - 32px))}
@@ -95,7 +92,20 @@ h1 {font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;color:#392f1f;fon
   .legend span::before {width:12px}
 }
 
-@media (max-width:420px) {
-  .mast nav[aria-label="站点导航"] {flex-wrap:wrap;column-gap:9px;row-gap:0}
-  .mast nav[aria-label="站点导航"] a {font-size:13px}
+@media (max-width:970px) {
+  .mast {flex-wrap:wrap;gap:6px 15px;padding:12px 16px 0}
+  .mast nav {order:2;width:100%;gap:clamp(9px,3vw,24px)}
+  .mast nav a {padding:9px 0;font-size:14px}
+  .mast .finder {flex:1;max-width:390px}
+}
+@media (max-width:460px) {
+  .mast nav[aria-label="站点导航"] {gap:0;justify-content:space-between}
+  .mast nav a {font-size:13px}
+}
+@media (max-width:365px) {
+  .mast nav {display:grid;grid-template-columns:repeat(3,1fr)}
+  .mast nav a {justify-content:center;padding:6px 0}
+}
+@media (max-width:500px) {
+  .cover-foot {flex-wrap:wrap;gap:10px 16px}
 }
