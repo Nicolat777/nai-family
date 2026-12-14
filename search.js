@@ -7,9 +7,19 @@
   const aliases = {sigma:["奶格玛"]};
   const branches = [{id:"family",name:"家族成员"}, ...window.worldBranches];
   const branchNames = new Map(branches.map(branch => [branch.id,branch.name]));
+  const remix = (name,hash,aliases) => ({
+    name,aliases,kind:"二创观察",href:"wiki.html?view=remix"+hash,portrait:"assets/plates/11.jpg"
+  });
   const catalog = [
-    {name:"奶蛙专题", aliases:["认识奶蛙"], kind:"专题", href:"wiki.html?view=naiwa", portrait:"assets/portraits/founder.jpg"},
-    {name:"奶蛙的历史", aliases:["奶蛙历史","奶蛙起源"], kind:"专题", href:"wiki.html?view=naiwa#history", portrait:"assets/portraits/founder.jpg"},
+    {name:"奶蛙专题", aliases:["认识奶蛙","奶蛙是谁","奶蛙简介","奶蛙介绍","奶蛙是什么"], kind:"专题", href:"wiki.html?view=naiwa", portrait:"assets/portraits/founder.jpg"},
+    {name:"奶蛙的历史", aliases:["奶蛙历史","奶蛙起源","星野","奶龙","奶蛙出处"], kind:"专题", href:"wiki.html?view=naiwa#history", portrait:"assets/portraits/founder.jpg"},
+    remix("奶蛙的六张面孔","",["奶蛙二创","二创","B站二创观察","奶蛙文化","笑料","怪物","圣王","奶蛙学院","商品"]),
+    remix("躲猫猫与等妈妈","#seeking",["亲情","妈妈","寻找","捉迷藏","孩子","身世","归属感","望子成龙"]),
+    remix("从奶家人到奶国","#world",["世界观","奶国","奶化","奶蛙大学","奶家人","奶蛙世界观"]),
+    remix("谁能代表奶家人","#making",["商标","归属权","版权","手作","AI创作","共创"]),
+    remix("给奶蛙写个故事","#creation",["创作手记","写故事","全家福","奶蛙故事"]),
+    remix("B 站代表作品","#works",["片单","视频","代表作","二创作品","B站"]),
+    remix("样本与播放量","#sample",["二创数据","播放量","样本","877"]),
     {name:"论坛", aliases:["讨论","发帖","网友交流","回复","评论","话题"], kind:"社区", href:"forum.html", portrait:"assets/portraits/mouse.webp"},
     {name:"奶家生物30强", aliases:["30强","全员图鉴","奶家生物","三十强","图鉴编号"], kind:"图鉴", href:"wiki.html?view=top30", portrait:"assets/atlas/angel.webp"},
     {name:"奶家人日常", aliases:["日常","动态","梗图","群像","成长年表"], kind:"图像动态", href:"daily.html", portrait:"assets/imports/crowd.png"},
@@ -27,6 +37,10 @@
       kind:branchNames.get(entry.branch) || entry.familyType,
       keywords:[...(entry.keywords || []),...(entry.id === "soy" ? ["豆包"] : []),"家族成员",entry.familyType,branchNames.get(entry.branch) || "家族角色"],
       href:"wiki.html?entry="+entry.id
+    })),
+    ...Object.entries(window.remixWorks || {}).map(([key,work]) => ({
+      name:work.title, aliases:[work.author,work.id], keywords:[work.group],
+      kind:"B 站作品", href:"wiki.html?view=remix#work-"+key, portrait:"assets/portraits/founder.jpg"
     }))
   ];
 
@@ -75,6 +89,9 @@
   input.addEventListener("focus", showResults);
   input.addEventListener("input", showResults);
   input.addEventListener("click", showResults);
+  matches.addEventListener("click", e => {
+    if (e.target.closest("a")) matches.hidden = true;
+  });
   finder.addEventListener("focusout", e => {
     if (!finder.contains(e.relatedTarget)) matches.hidden = true;
   });

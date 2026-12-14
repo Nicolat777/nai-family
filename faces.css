@@ -1,0 +1,11 @@
+/* The original report sheet is 1920 × 1100. Show one still at a time, without its printed caption. */
+.still {
+  display:block;aspect-ratio:600/336;overflow:hidden;
+  background-image:url("assets/remix-faces.jpg");background-repeat:no-repeat;
+  background-size:320% auto;background-position:var(--column) var(--row);
+}
+.still-laugh,.still-home,.still-monster {--row:23.82%}
+.still-supper,.still-trademark,.still-academy {--row:78.8%}
+.still-laugh,.still-supper {--column:3.11%}
+.still-home,.still-trademark {--column:50%}
+.still-monster,.still-academy {--column:96.89%}

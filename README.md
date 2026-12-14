@@ -4,6 +4,8 @@
 
 奶神教是围绕奶蛙形象整理的爱好者介绍站。[家族成员总图](https://nicolat777.github.io/nai-family/index.html?branch=family#map-area)收录 44 个角色和 2 个文化条目，点头像即可阅读百科。也可以单独浏览[额外分支](https://nicolat777.github.io/nai-family/index.html?branch=new-members#map-area)和文化图录。红脸皱眉、低头握拳与 mj奶蛙收在[奶蛙词条的「表情与姿态」](https://nicolat777.github.io/nai-family/wiki.html?view=naiwa#expressions)。
 
+[奶蛙的六张面孔](https://nicolat777.github.io/nai-family/wiki.html?view=remix)从六幅视频画面讲起，介绍奶蛙的民间身世、奶家人的创作和商标讨论。[B 站片单](https://nicolat777.github.io/nai-family/wiki.html?view=remix#works)可按题材筛选，也可以从全站搜索框查找片名、UP 主或视频编号。播放量来自 2026 年 12 月 14 日的检索记录，详见[样本说明](https://nicolat777.github.io/nai-family/wiki.html?view=remix#sample)。
+
 [奶家生物30强](https://nicolat777.github.io/nai-family/wiki.html?view=top30)按「美胃蟹皇饱」视频图版的编号排列。可用角色名或编号搜索。豆奶捧碗、奶蛇盘身和奶兔屈爪的姿态分别收在原词条中。
 
 [奶家人日常](https://nicolat777.github.io/nai-family/daily.html)只展示站方编写的角色笔记。点赞和收藏保存在浏览器中。网友的投稿和评论不会出现在日常页面。
