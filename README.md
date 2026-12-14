@@ -2,13 +2,15 @@
 
 [逛奶神教](https://nicolat777.github.io/nai-family/) · [认识奶蛙](https://nicolat777.github.io/nai-family/wiki.html?view=naiwa) · [查看教材笔记](https://nicolat777.github.io/nai-family/wiki.html#textbook) · [浏览图像档案](https://nicolat777.github.io/nai-family/wiki.html?view=gallery)
 
-奶神教是围绕奶蛙形象整理的爱好者介绍站。[家族成员总图](https://nicolat777.github.io/nai-family/index.html?branch=family#map-area)收录 43 个角色和 2 个文化条目，点头像即可阅读百科。也可以单独浏览[额外分支](https://nicolat777.github.io/nai-family/index.html?branch=new-members#map-area)和文化图录。红脸皱眉、低头握拳与 mj奶蛙收在[奶蛙词条的「表情与姿态」](https://nicolat777.github.io/nai-family/wiki.html?view=naiwa#expressions)。
+奶神教是围绕奶蛙形象整理的爱好者介绍站。[家族成员总图](https://nicolat777.github.io/nai-family/index.html?branch=family#map-area)收录 44 个角色和 2 个文化条目，点头像即可阅读百科。也可以单独浏览[额外分支](https://nicolat777.github.io/nai-family/index.html?branch=new-members#map-area)和文化图录。红脸皱眉、低头握拳与 mj奶蛙收在[奶蛙词条的「表情与姿态」](https://nicolat777.github.io/nai-family/wiki.html?view=naiwa#expressions)。
 
 [奶家生物30强](https://nicolat777.github.io/nai-family/wiki.html?view=top30)按「美胃蟹皇饱」视频图版的编号排列。可用角色名或编号搜索。豆奶捧碗、奶蛇盘身和奶兔屈爪的姿态分别收在原词条中。
 
 [奶家人日常](https://nicolat777.github.io/nai-family/daily.html)只展示站方编写的角色笔记。点赞和收藏保存在浏览器中。网友的投稿和评论不会出现在日常页面。
 
 [论坛](https://nicolat777.github.io/nai-family/forum.html)开放阅读，发帖和回复需登录 GitHub。发起话题时，网站会填写 GitHub Issue 草稿，提交前可编辑正文或添加图片。请保留标题前缀，如 `【论坛】[图鉴考据]`。论坛只展示带有 `【论坛】` 前缀的开放 Issue 和相应回复，关闭 Issue 即可从论坛撤下话题。
+
+点击各页右上角的音符即可播放[《奶家人族谱之歌》](https://kandian.sina.cn/article_7785421853_m1d00c1c1d03301c72g.html)。展开旁边的箭头可调整进度和音量。音乐默认关闭，开启后单曲循环。同一标签页内切换页面会保留进度和音量，浏览器限制自动播放时可再次点按音符继续。
 
 首页可按名字或别名搜索，点选头像就能阅读该成员的词条。百科总览与奶蛙词条引用了《奶蛙学·必修第一册》，每段笔记都列有书页和对应的 PDF 页码。
 
@@ -51,7 +53,7 @@ flowchart LR
 
 | 主题 | 图鉴归类 | 条目 |
 | --- | --- | --- |
-| 额外分支 | 生物 | 电锯奶豆、奶蛇、奶脚、奶灵、大耳奶兜、奶跳蛙、奶水豚、奶企鹅、奶蟹、奶龟、奶鸟、奶象、奶蝎、奶虾 |
+| 额外分支 | 生物 | 电锯奶豆、奶蛇、奶脚、奶灵、大耳奶兜、奶跳蛙、奶水豚、奶企鹅、奶蟹、奶龟、奶鸟、奶象、奶蝎、奶虾、[奶线](https://nicolat777.github.io/nai-family/wiki.html?entry=naixian) |
 | 额外分支 | 造型分支 | 大脚奶蛙、轮椅奶蛋、长尾奶蛙、奶神、奶天使 |
 | 额外分支 | 食物造型、器物造型 | 奶寿司、奶蛋包饭、奶蛙咖啡杯、奶蛋挞、奶汉堡、奶蕉、奶茶、奶灯、奶茶包 |
 | 文化图录 | 文化图录 | 奶蛙王国国民身份证、奶蛙的十六种艺术风格 |

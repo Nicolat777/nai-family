@@ -57,6 +57,18 @@ const worldPlates = [
     details: ["前肢抬至下颌处，形成与奶蛙托腮像相似的姿态。"]
   },
   {
+    id: "naixian", name: "奶线", branch: "new-members", familyType: "生物", provisional: false,
+    aliases: [], keywords: ["细长", "线状", "长颈", "长腿", "环形躯干", "三足"],
+    portrait: "assets/world/naixian.png",
+    caption: "奶线的颈部向上弯起，躯干呈环状，图中可见三条细长的腿。",
+    description: "奶线是奶家族中以线状躯体为特征的生物。其身体呈黄色，头部与长颈连成一体。躯干自颈部下方向后延伸，在末端折回，形成横向的环状轮廓。",
+    details: [
+      "图中奶线侧身站立，头部转向画面正前方。双眼呈椭圆形，口部为一道略向上弯的短线。颈部在接近躯干处逐渐加宽。",
+      "躯干下方可辨认出三条近乎平行的长腿，足端落在同一平面上。奶蛇的躯体也呈弯曲的线形，但其下段盘绕在地面上，奶线的环状躯干则由长腿支撑。"
+    ],
+    source: "本站收录的奶线原图，名称由图鉴维护者指定。"
+  },
+  {
     id: "kingdom-card", familyType: "文化图录", branch: "culture", name: "奶蛙王国国民身份证", aliases: ["奶蛙王國國民身分證", "奶蛙王国身份证", "国民身份证"], provisional: false,
     caption: "奶黄色卡面右边印着奶蛙的托腮照。", description: "这张虚构证件把奶蛙写进姓名栏，配上肖像、编号、印章和签发日期。日期使用了画中虚构的“天奶”纪年。",
     source: "用户提供的证件插图，卡面题名为「奶蛙王國國民身分證」。",
