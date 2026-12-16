@@ -5,26 +5,28 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fbfaf5">
   <meta name="description" content="奶蛙的来历、家族成员与二创文化。按图查找角色、阅读《奶蛙学》笔记，了解奶蛙在亲情短剧、捉迷藏和名画改编中的故事。">
-  <title>奶神教 · 百科总览</title>
+  <title>奶蛙百科 · 奶站</title>
   <link rel="icon" href="assets/mark.svg">
-  <link rel="stylesheet" href="encyclopedia.css?v=remix-1">
+  <link rel="stylesheet" href="encyclopedia.css?v=naizhan-1">
   <link rel="stylesheet" href="faces.css?v=remix-1">
   <link rel="stylesheet" href="remix.css?v=remix-1">
   <link rel="stylesheet" href="music.css?v=music-1">
+  <link rel="stylesheet" href="explore.css?v=naizhan-1">
   <script defer src="music.js?v=music-1"></script>
-  <script defer src="members.js?v=naiwa-20261212"></script>
-  <script defer src="world.js?v=music-1"></script>
+  <script defer src="members.js?v=naizhan-1"></script>
+  <script defer src="world.js?v=naizhan-1"></script>
   <script defer src="articles.js?v=naiwa-20261212"></script>
   <script defer src="textbook.js?v=collection-2"></script>
   <script defer src="remix-works.js?v=remix-1"></script>
-  <script defer src="search.js?v=remix-1"></script>
+  <script defer src="search.js?v=naizhan-1"></script>
   <script defer src="remix.js?v=remix-1"></script>
-  <script defer src="encyclopedia.js?v=remix-1"></script>
+  <script defer src="encyclopedia.js?v=naizhan-1"></script>
+  <script defer src="explore.js?v=naizhan-1"></script>
 </head>
 <body>
-  <a class="skip" href="#article">跳到条目正文</a>
+  <a class="skip" href="#article">跳到正文</a>
   <header class="masthead">
-    <a class="wordmark" href="index.html"><img src="assets/mark.svg" width="31" height="31" alt=""><b>奶神教</b></a>
+    <a class="wordmark" href="index.html"><img src="assets/mark.svg" width="31" height="31" alt=""><b>奶站</b></a>
     <nav aria-label="站点导航">
       <a href="map.html">家族导图</a>
       <a id="tab-entry" href="wiki.html">百科</a>
@@ -35,14 +37,15 @@
     </nav>
     <div class="finder" role="search">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
-      <input type="search" id="find" placeholder="搜索图鉴" aria-label="搜索角色、造型或二创" autocomplete="off" aria-controls="matches"><kbd>/</kbd><div id="matches" hidden></div>
+      <input type="search" id="find" enterkeyhint="search" placeholder="搜索百科" aria-label="搜索条目、别名、图鉴编号或二创作品" aria-keyshortcuts="/" autocomplete="off" aria-controls="matches"><kbd>/</kbd><div id="matches" hidden></div>
     </div>
   </header>
+  <noscript>请启用 JavaScript 以阅读条目和搜索百科。</noscript>
   <div class="layout">
     <aside class="contents"><details class="sticky" id="article-menu" open><summary>本文目录</summary><nav aria-label="本文目录" id="toc"></nav></details></aside>
     <main id="article" tabindex="-1"></main>
   </div>
-  <footer><span>奶神教</span><a href="https://github.com/Nicolat777/nai-family">GitHub 仓库</a></footer>
+  <footer><a href="index.html">奶站</a><a href="https://github.com/Nicolat777/nai-family">GitHub 仓库</a></footer>
   <dialog id="viewer" aria-labelledby="viewer-title"><header><b id="viewer-title"></b><button id="close-view" aria-label="关闭图片" type="button">×</button></header><img id="viewer-img" alt=""><p id="viewer-caption"></p></dialog>
 </body>
 </html>

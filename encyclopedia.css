@@ -3,8 +3,8 @@
   --paper: #fcfbf7;
   --ink: #312e25;
   --subtle: #716d5f;
-  --link: #72521e;
-  --line: #dad6c9;
+  --link: #315e8b;
+  --line: #ddd9cf;
   --serif: "Songti SC","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
   font: 16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
   color: var(--ink);
@@ -21,14 +21,14 @@ button {cursor:pointer}
 .skip:focus {top:8px}
 .masthead {
   display:flex;align-items:center;gap:clamp(24px,4vw,74px);
-  padding:0 max(3.8vw,18px);min-height:68px;
+  padding:0 clamp(18px,4.2vw,80px);min-height:68px;
   background:#fffefb;border-bottom:1px solid var(--line);
 }
-.wordmark {display:inline-flex;align-items:center;gap:12px;color:#302b20;white-space:nowrap}
+.wordmark {display:inline-flex;align-items:center;gap:10px;color:#393327;white-space:nowrap}
 .wordmark:hover {text-decoration:none}
-.wordmark b {font:680 20px/1.3 system-ui,sans-serif;letter-spacing:.07em}
-.masthead nav {display:flex;align-self:stretch;align-items:stretch;gap:28px}
-.masthead nav a {display:flex;align-items:center;font-size:15px;color:#605b4e;white-space:nowrap;border-bottom:3px solid transparent;padding-top:3px}
+.wordmark b {font-size:20px;font-weight:680}
+.masthead nav {display:flex;align-self:stretch;align-items:stretch;gap:clamp(15px,2.2vw,34px)}
+.masthead nav a {line-height:1.55;display:flex;align-items:center;font-size:14px;color:#676153;white-space:nowrap;border-bottom:2px solid transparent;padding-top:2px}
 .masthead nav a[aria-current] {color:#75531e;border-bottom-color:#ae852c;font-weight:650}
 .finder {margin-left:auto;position:relative;display:flex;align-items:center;gap:10px;height:39px;width:clamp(175px,23vw,325px);padding:0 12px;border:1px solid #d6d0c1;border-radius:5px;background:#fff;color:#746f60}
 .finder input {min-width:0;flex:1;outline:0;border:0;background:none;font-size:14px}
@@ -51,13 +51,14 @@ button {cursor:pointer}
 .directory-link {border-top:1px solid var(--line);padding-top:13px;margin-top:17px}
 .directory-link a {color:var(--link)}
 main {min-width:0;display:flow-root}
-.crumb {display:flex;gap:8px;align-items:center;font-size:13px;color:var(--subtle)}
-.crumb a {color:#776b55}
+.crumb {display:flex;gap:12px;align-items:center;font-size:14px;color:var(--line)}
+.crumb a {color:var(--link)}
+.crumb button {margin-left:auto}
 h1 {font:700 clamp(38px,4vw,60px)/1.25 var(--serif);letter-spacing:.03em;border-bottom:1px solid var(--line);margin:6px 0 23px;padding-bottom:13px}
-.lead p,.chapter>p {line-height:1.95;margin-bottom:.85em}
+.lead p,.chapter>p {line-height:1.9;margin-bottom:.85em;overflow-wrap:anywhere}
 .lead p {font-size:17px}
 sup {line-height:0;margin-left:2px;font:10px/0 system-ui;vertical-align:super}
-sup a {color:#765724}
+sup a {color:var(--link)}
 .infobox {float:right;width:clamp(225px,22vw,315px);margin:0 0 30px clamp(25px,3vw,48px);border:1px solid #d9cfb8;background:#fffefb;padding:7px;break-inside:avoid}
 .infobox h2 {text-align:center;background:#f2e5bd;padding:6px 10px;font:700 23px/1.6 var(--serif)}
 .infobox figure {text-align:center}
@@ -73,11 +74,7 @@ sup a {color:#765724}
 .chapter h2 {display:flow-root;font:650 clamp(23px,2vw,29px)/1.45 var(--serif);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:12px}
 .relations,.sources {padding-left:1.6em}
 .relations li,.sources li {margin:3px 0}
-#members,#expressions,#illustrations,#sources,.see {clear:both}
-.member-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:1px;border:1px solid var(--line);background:var(--line)}
-.member-list a {min-height:60px;display:flex;align-items:center;gap:8px;padding:6px 12px;background:#fffdf8}
-.member-list a:hover {background:#f7f0dc}
-.member-list img {width:42px;height:45px;object-fit:contain;mix-blend-mode:multiply}
+#expressions,#illustrations,#sources,#branches {clear:both}
 .plates {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .plate {border:1px solid var(--line);background:#fffefb;padding:7px;display:flex;flex-direction:column}
 .plate img {display:block;width:100%;height:clamp(165px,14vw,230px);object-fit:contain}
@@ -121,6 +118,7 @@ dialog p {padding:10px 16px;max-width:68ch;font-size:14px}
   h1 {margin-bottom:13px}
   .lead {order:-1}
   .crumb,h1 {order:-2}
+  .crumb {gap:8px;font-size:13px}
   .infobox {float:none;width:100%;margin:10px 0;display:grid;grid-template-columns:1fr 1fr;align-items:center}
   .infobox h2 {grid-column:1/-1;font-size:20px}
   .infobox figure img {height:165px}
@@ -171,12 +169,6 @@ dialog p {padding:10px 16px;max-width:68ch;font-size:14px}
   .branch-catalog {grid-template-columns:1fr}
 }
 
-.member-list small {
-  display:block;
-  color:var(--subtle);
-  font-size:12px;
-  line-height:1.4;
-}
 .pose-studies figcaption p + p {margin-top:.6em}
 @media(max-width:540px) {
   .pose-studies {grid-template-columns:1fr;gap:16px}

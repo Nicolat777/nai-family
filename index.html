@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fcfbf7">
-  <meta name="description" content="认识捧腹大笑的奶蛙，追溯它从 AI 头像到奶家族开创者的故事。查阅家族导图、图像档案与 B 站代表性二创。">
-  <title>奶神教 · 奶蛙图鉴</title>
+  <meta name="description" content="奶站是关于奶蛙和奶家族的主题百科。查阅家族导图、成员条目与图像档案，了解奶蛙的起源和二次创作。">
+  <title>奶站</title>
   <link rel="icon" href="assets/mark.svg">
   <script>
     function followBookmark() {
@@ -20,18 +20,20 @@
     followBookmark();
     addEventListener("hashchange",followBookmark);
   </script>
-  <link rel="stylesheet" href="style.css?v=remix-1">
+  <link rel="stylesheet" href="style.css?v=naizhan-1">
   <link rel="stylesheet" href="faces.css?v=remix-1">
   <link rel="stylesheet" href="music.css?v=music-1">
+  <link rel="stylesheet" href="explore.css?v=naizhan-1">
   <script defer src="music.js?v=music-1"></script>
-  <script defer src="members.js?v=naiwa-20261212"></script>
-  <script defer src="world.js?v=music-1"></script>
+  <script defer src="members.js?v=naizhan-1"></script>
+  <script defer src="world.js?v=naizhan-1"></script>
   <script defer src="remix-works.js?v=remix-1"></script>
-  <script defer src="search.js?v=remix-1"></script>
+  <script defer src="search.js?v=naizhan-1"></script>
+  <script defer src="explore.js?v=naizhan-1"></script>
 </head>
 <body>
   <header class="mast">
-    <a class="brand" href="index.html"><img src="assets/mark.svg" width="31" height="31" alt="">奶神教</a>
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="31" height="31" alt="">奶站</a>
     <nav aria-label="站点导航">
       <a href="map.html">家族导图</a>
       <a href="wiki.html">百科</a>
@@ -40,26 +42,29 @@
       <a href="forum.html">论坛</a>
       <a href="village.html">加入奶神教</a>
     </nav>
-
   </header>
-  <main class="cover">
-    <div class="cover-copy">
-      <h1>奶蛙图鉴</h1>
-      <p>从捧腹大笑的奶蛙，认识整个奶家族。</p>
-    <div class="finder" role="search">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
-      <input type="search" id="find" placeholder="搜索角色、造型或二创" aria-label="搜索角色、造型或二创" autocomplete="off" aria-controls="matches"><kbd>/</kbd><div id="matches" hidden></div>
-    </div>
-      <div class="cover-links">
-        <a class="read-first" href="map.html">打开家族导图 <span aria-hidden="true">→</span></a>
-        <a href="wiki.html?view=naiwa">认识奶蛙</a>
-        <a href="wiki.html?view=naiwa#history">奶蛙的历史</a>
+  <main class="home">
+    <div class="cover">
+      <div class="cover-copy">
+        <h1>奶站</h1>
+        <p>从一张表情包，认识奶蛙和它的家族。</p>
+        <div class="finder main-search" role="search">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+          <input type="search" id="find" enterkeyhint="search" placeholder="搜索奶蛙、家族成员或二创作品" aria-label="搜索条目、别名、图鉴编号或二创作品" aria-keyshortcuts="/" autocomplete="off" aria-controls="matches"><kbd>/</kbd><div id="matches" hidden></div>
+        </div>
+        <nav class="cover-links" aria-label="首页指引">
+          <a class="read-first" href="wiki.html">浏览百科 <span aria-hidden="true">→</span></a>
+          <a href="map.html">家族导图</a>
+          <button type="button" data-random>随机条目</button>
+        </nav>
+      </div>
+      <div class="cover-portrait">
+        <a href="wiki.html?entry=little" aria-label="阅读小奶蛙条目"><img src="assets/portraits/little.webp" alt="小奶蛙"></a>
+        <a href="wiki.html?entry=founder" aria-label="阅读奶蛙条目"><img src="assets/portraits/founder.jpg" alt="奶蛙"></a>
+        <a href="wiki.html?entry=egg" aria-label="阅读奶蛋条目"><img src="assets/portraits/egg.webp" alt="奶蛋"></a>
       </div>
     </div>
-    <a class="cover-portrait" href="wiki.html?entry=founder" aria-label="阅读奶蛙词条">
-      <img src="assets/portraits/founder.jpg" alt="奶蛙侧身站立，双手扶着肚子">
-      <span>奶蛙 · 家族开创者 ↗</span>
-    </a>
+    <section data-recommendations aria-label="推荐条目"></section>
   </main>
   <aside class="cover-story" aria-label="专题推荐">
     <a href="wiki.html?view=remix">
@@ -75,7 +80,7 @@
       </div>
     </a>
   </aside>
-  <footer class="cover-foot"><a href="wiki.html#members">全部成员</a><a href="wiki.html?view=top30">奶家生物30强</a><a href="wiki.html#family-stories">家族小记</a><a href="wiki.html#textbook">《奶蛙学》笔记</a></footer>
+  <footer class="cover-foot"><a href="wiki.html?view=naiwa">认识奶蛙</a><a href="wiki.html?view=naiwa#history">奶蛙的历史</a><a href="wiki.html#members">全部成员</a><a href="wiki.html?view=top30">奶家生物30强</a><a href="wiki.html?view=family#family-stories">家族小记</a><a href="wiki.html?view=family#textbook">《奶蛙学》笔记</a></footer>
   <noscript>请启用 JavaScript 以使用互动导图和百科搜索。</noscript>
 </body>
 </html>

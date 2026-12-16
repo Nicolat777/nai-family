@@ -101,7 +101,7 @@
   function post(item, topic) {
     const article = make("article", topic ? "original" : "reply");
     if (topic) {
-      document.title = item.title+" · 奶神教论坛";
+      document.title = item.title+" · 奶站论坛";
       article.append(make("span","category",item.category),make("h1","",item.title));
     }
     const byline = make("div","byline");

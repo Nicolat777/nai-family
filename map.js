@@ -51,31 +51,29 @@
     .map-chief .map-face:after{content:"";position:absolute;pointer-events:none;inset:-8px;border:1px solid #e9d29f;border-radius:50%}
     .map-chief .map-face img{width:82%;height:85%;border-radius:29%}
     .map-chief strong{font-size:23px;letter-spacing:.08em;background:#fff5d9}
-    .map-chief small{margin-top:-4px;padding:0 5px;color:#76592f;background:#fff5d9;font:500 12px/1.3 system-ui,sans-serif;letter-spacing:.09em}
     .map-link-label{fill:#825722;stroke:#fff9e9;stroke-width:6;stroke-linejoin:round;paint-order:stroke fill;font:550 14px/1 system-ui,-apple-system,"PingFang SC",sans-serif;letter-spacing:.04em}
-    #viewport.map-narrow .map-chip:not(.map-chief){--face:37px;min-height:44px;flex-direction:row;gap:5px;transform:translate(-50%,-50%)}
     #viewport.map-narrow .map-chip:not(.map-chief) strong{font-size:15px;padding:2px 0;letter-spacing:0}
     #viewport.map-narrow .map-chief{--face:65px;gap:3px}
     #viewport.map-narrow .map-chief .map-face:after{inset:-5px}
     #viewport.map-narrow .map-chief strong{font-size:19px}
-    #viewport.map-narrow .map-chief small{font-size:12px;margin-top:0}
     .map-topic .map-chip:not(.map-chief){--face:66px;width:max-content}
     .map-topic .map-chip:not(.map-chief) strong{max-width:9em;text-align:center;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
     .map-topic .map-chip:not(.map-chief) img{border-radius:19%;mix-blend-mode:normal}
-    #viewport.map-narrow.map-topic .map-chip:not(.map-chief){--face:50px;min-height:0;flex-direction:column;gap:4px;transform:translate(-50%,calc(var(--face) / -2))}
-    #viewport.map-narrow.map-topic .map-chip:not(.map-chief) strong{max-width:6em;text-align:center;line-height:1.28}
+    #viewport.map-narrow.map-topic .map-chip:not(.map-chief){--face:50px;gap:4px}
+    #viewport.map-narrow.map-topic .map-chip:not(.map-chief) strong{max-width:6em;line-height:1.28}
     .canvas-wrap.map-overview{height:var(--family-map-height,785px)}
-    #viewport.map-overview .map-chip:not(.map-chief){--face:38px;display:grid;grid-template-columns:var(--face) minmax(0,max-content);align-content:center;align-items:center;gap:0 6px;width:max-content;max-width:var(--chip-limit);min-height:46px;transform:translate(-50%,-50%);text-align:left}
-    #viewport.map-overview .map-chip:not(.map-chief) .map-face{grid-column:1;grid-row:1/3}
-    #viewport.map-overview .map-chip:not(.map-chief) strong{grid-column:2;grid-row:1;padding:1px 2px;font:560 15px/1.26 system-ui,-apple-system,"PingFang SC",sans-serif;white-space:normal;word-break:break-word;text-wrap:balance}
-    #viewport.map-overview .map-chip:not(.map-chief) .family-type{grid-column:2;grid-row:2;justify-self:start;margin:1px 0 0 2px}
-    .map-chip .family-type{color:#665d46;background:#f2eddc;padding:1px 5px;border-radius:5px;font:500 12px/1.3 system-ui,sans-serif;white-space:nowrap}
+    #viewport.map-overview .map-chip:not(.map-chief){--face:40px;flex-direction:row;gap:7px;width:max-content;max-width:var(--chip-limit);min-height:46px;transform:translate(-50%,-50%);text-align:left}
+    #viewport.map-overview .map-chip:not(.map-chief) strong{min-width:0;padding:1px 2px;font-size:15px;line-height:1.3;white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
+    @media(max-width:380px){
+      #viewport.map-overview .map-chip:not(.map-chief){--face:34px;gap:4px}
+      #viewport.map-overview .map-chip:not(.map-chief) strong{font-size:14px}
+      .map-link-label{font-size:12px}
+    }
     .map-figure-link{position:absolute;transform:translateY(-50%);display:inline-flex;align-items:center;min-height:44px;color:#705027;font:550 13px/1.3 system-ui,-apple-system,"PingFang SC",sans-serif;text-underline-offset:4px;white-space:nowrap}
     .map-figure-link:hover,.map-figure-link:focus-visible{color:#4b3112}
     .map-group-title{position:absolute;transform:translate(-50%,-50%);padding:4px 11px;border:1px solid #e4d6ae;background:#fff8e6;border-radius:18px;color:#715624;font:650 15px/1.2 system-ui,-apple-system,"PingFang SC",sans-serif;white-space:nowrap}
     #viewport.map-overview .map-chief{--face:67px;gap:3px}
     #viewport.map-overview .map-chief strong{font-size:19px}
-    #viewport.map-overview .map-chief small{margin:0}
     @media(pointer:coarse){#viewport,#viewport .map-chip{touch-action:pan-y}}
     .map-face .map-initial{font:600 20px/1 serif;color:#89653a}
     #branch-nav{display:flex;align-items:center;gap:4px;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#dfd2b5 transparent;padding:5px 2px 7px}
@@ -127,18 +125,6 @@
     const name = document.createElement("strong");
     name.textContent = member.name;
     link.append(face,name);
-    if (member.branch === "new-members" && member.familyType) {
-      const kind = document.createElement("small");
-      kind.className = "family-type";
-      kind.textContent = member.familyType;
-      link.append(kind);
-      link.setAttribute("aria-label",member.name + "，" + member.familyType + "，阅读百科条目");
-    }
-    if (member.id === founder) {
-      const role = document.createElement("small");
-      role.textContent = currentBranch === "family" ? "开创者" : "主题索引";
-      link.append(role);
-    }
     link.addEventListener("click", suppressDragClick);
     link.addEventListener("focus", () => {
       if (link.matches(":focus-visible")) focusMember(member.id);
@@ -188,102 +174,81 @@
   }
 
   function layoutOverview() {
-    const width=boardWidth, stacked=width<820, middle=width/2;
+    const width=boardWidth, middle=width/2, isFamily=currentBranch==="family";
+    const stacked=isFamily && width<820;
     positions={founder:[middle,44]};
-    const groups=[{id:"classic",name:"经典成员",rows:familyRows}, ...[...branches.values()]
-      .filter(branch=>branch.id!=="family")
-      .map(branch=>({id:branch.id,name:branch.name,rows:groupedRows(guide.filter(e=>e.branch===branch.id))}))];
-    addPoseLink(middle,44);
-    const gutter=18;
-    const lanes=group=>group.rows.length>1 ? 2 : 1;
-    const totalLanes=groups.reduce((sum,group)=>sum+lanes(group),0);
+    if (isFamily) addPoseLink(middle,44);
+    const groups=isFamily
+      ? [{name:"经典成员",rows:familyRows}, ...[...branches.values()]
+        .filter(branch=>branch.id!=="family")
+        .map(branch=>({name:branch.name,rows:groupedRows(guide.filter(e=>e.branch===branch.id))}))]
+      : [{rows:groupedRows(branchEntries)}];
+
+    // Split long branches into two parallel trunks only when each pair has room.
+    const split=width>=(isFamily && !stacked ? 1140 : 650);
+    const lanes=group=>split && group.rows.length>8 ? 4 : !stacked && group.rows.length===1 ? 1 : 2;
+    const gutter=18, totalLanes=groups.reduce((sum,group)=>sum+lanes(group),0);
     const laneWidth=(width-(groups.length-1)*gutter)/totalLanes;
-    let top=153, start=0;
-    const drawn=[];
-    for (const group of groups) {
-      const singleColumn=!stacked && lanes(group)===1;
-      const area=stacked ? width : laneWidth*lanes(group);
-      const hub=start+area/2;
-      const label=document.createElement("span");
-      label.className="map-group-title";
-      label.setAttribute("role","heading");
-      label.setAttribute("aria-level","3");
-      label.textContent=group.name;
-      label.style.left=hub+"px"; label.style.top=top+"px";
-      world.append(label);
-      const rows=singleColumn ? group.rows.flat().map(id=>[id]) : group.rows;
-      const slots=rows.map((row,index)=>{
-        const rowY=top+54+index*(stacked ? 69 : 61);
-        row.forEach((id,col)=>{
-          const cx=singleColumn ? hub+6 : row.length===1 ? hub : start+area*(col===0 ? .245 : .755);
-          positions[id]=[cx,rowY];
-          chips.get(id).style.setProperty("--chip-limit",Math.floor(singleColumn ? area-26 : area*.46)+"px");
-        });
-        return {ids:row,y:rowY};
-      });
-      drawn.push({x:hub,y:top,rows:slots,rail:singleColumn?start+4:null});
-      if (stacked) top=(slots.at(-1)?.y || top)+84;
-      else start+=area+gutter;
-    }
-    boardHeight=Math.max(...Object.values(positions).map(p=>p[1]))+64;
-    const spineX=stacked?3:middle, spineStart=123;
+    const rootBase=106, spineX=3;
+    const connectors=[];
+    let top=isFamily ? 153 : rootBase, start=0;
     if (stacked) {
-      path(`M ${middle} ${spineStart} C ${middle} ${spineStart+15}, ${spineX} ${spineStart-5}, ${spineX} ${spineStart+20} V ${drawn.at(-1).y}`,branchColor,1.4);
-    } else {
-      path(`M ${middle} ${spineStart} V ${drawn[0].y-23}`,branchColor,1.4);
+      path(`M ${middle} ${rootBase} C ${middle} 128, ${spineX} 110, ${spineX} 138 V ${top}`,branchColor,1.4);
+    } else if (isFamily) {
+      path(`M ${middle} ${rootBase} V ${top-26}`,branchColor,1.4);
     }
-    for (const group of drawn) {
-      const end=group.x, gy=group.y;
-      if (stacked) path(`M ${spineX} ${gy} H ${end}`,branchColor,1.3);
-      else path(`M ${middle} ${gy-23} C ${middle} ${gy-10}, ${end} ${gy-26}, ${end} ${gy}`,branchColor,1.4);
-      const finalSlot=group.rows.at(-1);
-      if (!finalSlot) continue;
-      const rail=group.rail ?? end;
-      if (group.rail!==null) {
-        path(`M ${end} ${gy+12} C ${end} ${gy+28}, ${rail} ${gy+14}, ${rail} ${gy+38} V ${finalSlot.y-17}`,branchColor,1.2);
-      } else {
-        path(`M ${rail} ${gy+12} V ${finalSlot.y-20}`,branchColor,1.2);
+
+    for (const group of groups) {
+      const count=lanes(group);
+      const area=stacked ? width : laneWidth*count;
+      const hub=start+area/2;
+      if (isFamily) {
+        const label=document.createElement("span");
+        label.className="map-group-title";
+        label.setAttribute("role","heading");
+        label.setAttribute("aria-level","3");
+        label.textContent=group.name;
+        label.style.left=hub+"px"; label.style.top=top+"px";
+        world.append(label);
+        if (stacked) path(`M ${spineX} ${top} H ${hub}`,branchColor,1.3);
+        else path(`M ${middle} ${top-26} C ${middle} ${top-12}, ${hub} ${top-30}, ${hub} ${top}`,branchColor,1.4);
       }
-      for (const row of group.rows) {
-        for (const id of row.ids) {
-          const [ax,ay]=positions[id];
-          if (Math.abs(ax-rail)<1) continue;
-          const direction=Math.sign(ax-rail);
-          const endpoint=ax-direction*(chips.get(id).offsetWidth/2+2);
-          path(`M ${rail} ${ay-20} Q ${rail} ${ay}, ${endpoint} ${ay}`,branchColor,1.2);
-        }
+
+      const rows=count===1 ? group.rows.flat().map(id=>[id]) : group.rows;
+      const trunks=count===4 ? 2 : 1;
+      const sectionWidth=area/trunks, sectionRows=Math.ceil(rows.length/trunks);
+      const firstY=top+(isFamily ? 68 : 64);
+      const spacing=isFamily ? 68 : 78;
+      const lastY=firstY+(sectionRows-1)*spacing;
+      for (let i=0;i<trunks;i++) {
+        const left=start+i*sectionWidth;
+        const rail=count===1 ? left+4 : left+sectionWidth/2;
+        const section=rows.slice(i*sectionRows,(i+1)*sectionRows);
+        const railEnd=firstY+(section.length-1)*spacing-20;
+        const railStart=top+(isFamily ? 13 : 0);
+        path(`M ${hub} ${railStart} C ${hub} ${railStart+18}, ${rail} ${railStart+8}, ${rail} ${railStart+32} V ${railEnd}`,branchColor,1.2);
+        section.forEach((row,index)=>{
+          const rowY=firstY+index*spacing;
+          row.forEach((id,col)=>{
+            const cx=count===1 ? hub+6 : row.length===1 ? rail : left+sectionWidth*(col===0 ? .245 : .755);
+            positions[id]=[cx,rowY];
+            const chip=chips.get(id);
+            chip.style.setProperty("--chip-limit",Math.floor(count===1 ? area-26 : sectionWidth*.46)+"px");
+            if (cx!==rail) connectors.push({chip,cx,rail,rowY});
+          });
+        });
       }
+      if (stacked && group!==groups.at(-1)) {
+        path(`M ${spineX} ${top} V ${lastY+80}`,branchColor,1.3);
+        top=lastY+80;
+      } else start+=area+gutter;
     }
-    wrap.style.setProperty("--family-map-height",Math.ceil(boardHeight+24)+"px");
-  }
-  function layoutNewMembers() {
-    const width=boardWidth, middle=width/2, narrow=width<650;
-    const rows=groupedRows(branchEntries);
-    const spacing=narrow ? 78 : 83;
-    const first=narrow ? 167 : 70;
-    const last=first+Math.max(0,rows.length-1)*spacing;
-    const rootY=narrow ? 45 : (first+last)/2;
-    positions={founder:[middle,rootY]};
-    // On small screens a vertical trunk leaves room on either side for readable two-line labels.
-    if (narrow && rows.length) path(`M ${middle} 125 V ${last-20}`,branchColor,1.4);
-    rows.forEach((row,index)=>{
-      const rowY=first+index*spacing;
-      row.forEach((id,col)=>{
-        const dir=col===0 ? -1 : 1;
-        const cx=middle+dir*width*(narrow ? .256 : .265);
-        const chip=chips.get(id);
-        chip.style.setProperty("--chip-limit",Math.floor(width*(narrow ? .46 : .36))+"px");
-        positions[id]=[cx,rowY];
-        const tip=cx-dir*(chip.offsetWidth/2+3);
-        if (narrow) {
-          path(`M ${middle} ${rowY-20} Q ${middle} ${rowY}, ${tip} ${rowY}`,branchColor,1.3);
-        } else {
-          const from=middle+dir*42, bend=middle+dir*width*.11;
-          path(`M ${from} ${rootY} C ${bend} ${rootY}, ${bend} ${rowY}, ${tip} ${rowY}`,branchColor,1.4);
-        }
-      });
-    });
-    boardHeight=last+72;
+    // Measure chips together once the width limits for all branches are in place.
+    for (const {chip,cx,rail,rowY} of connectors) {
+      const endpoint=cx-Math.sign(cx-rail)*(chip.offsetWidth/2+2);
+      path(`M ${rail} ${rowY-20} Q ${rail} ${rowY}, ${endpoint} ${rowY}`,branchColor,1.2);
+    }
+    boardHeight=Math.max(...Object.values(positions).map(p=>p[1]))+46;
     wrap.style.setProperty("--family-map-height",Math.ceil(boardHeight+24)+"px");
   }
   function layout() {
@@ -293,10 +258,8 @@
     viewport.classList.toggle("map-overview",expandedMap());
     world.querySelectorAll(".map-group-title,.map-figure-link").forEach(label=>label.remove());
     lines.replaceChildren();
-    if (isFamily) {
+    if (expandedMap()) {
       layoutOverview();
-    } else if (currentBranch==="new-members") {
-      layoutNewMembers();
     } else {
       const count = branchEntries.length;
       positions = {founder:[boardWidth*(count === 1 ? .32 : .5),boardHeight*.47]};
